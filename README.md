@@ -2,7 +2,7 @@
 
 > **Target Role:** MoMo Data Analyst — Data & AI Department  
 > **GitHub Repository:** [hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio](https://github.com/hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio)  
-> **Live Demo:** [https://phong-tranh-thien-phu-analytics-portfolio.vercel.app](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app)
+> **Live Demo:** [https://phong-tranh-thien-phu-analytics-por.vercel.app](https://phong-tranh-thien-phu-analytics-por.vercel.app)
 
 [![Non-Commercial Sandbox](https://img.shields.io/badge/Mode-Non--Commercial%20Sandbox-181A1F?style=flat-square)](#0-zero-pii--non-commercial-declaration)
 [![Zero-PII](https://img.shields.io/badge/PII%20Exposure-0%20bytes-C8282B?style=flat-square)](#0-zero-pii--non-commercial-declaration)
@@ -15,12 +15,12 @@
 
 | Route | Module | What Recruiters & Hiring Managers Can Try |
 | :--- | :--- | :--- |
-| [`/`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/) | **Minimal Gallery** | Dual-Tone Rice Paper & Charcoal gallery showcasing `24` real calligraphy artworks (`79` WebP assets, `10.5 MB` bundle) |
-| [`/insights`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/insights) | **4-Chapter Analytics & AI Agent** | Real GA4 & Olist benchmarks, A/B Test Readouts, SRM/HTE visuals, and the interactive **Safe Read-Only Text-to-SQL Mini-MOAT** (`30`-question eval) |
-| [`/visualizer`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/visualizer) | **2D Room Visualizer** | Try `22` Visualizer-enabled RGBA/WebP calligraphy cutouts across `7` calibrated rooms with a 2-second Apple-style ruler |
-| [`/configure`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/configure) | **Real-Time Configurator** | Live pricing & size/frame configurator plus Blind-box RAM-only consent (`consent_timestamp`) flow |
-| [`/ops`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/ops) | **DQ, SRM & Ops Console** | Automated Data Quality checks, SRM anomaly log, duplicate webhook blocker, and monthly SLA capacity monitor |
-| [`/catalog`](https://phong-tranh-thien-phu-analytics-portfolio.vercel.app/catalog) | **Filterable Catalog** | Browse artworks by occasion, orientation, frame style, and inner-glass dimension rule |
+| [`/`](https://phong-tranh-thien-phu-analytics-por.vercel.app/) | **Minimal Gallery** | Dual-Tone Rice Paper & Charcoal gallery showcasing `24` real calligraphy artworks (`79` WebP assets, `10.5 MB` bundle) |
+| [`/insights`](https://phong-tranh-thien-phu-analytics-por.vercel.app/insights) | **4-Chapter Analytics & AI Agent** | Real GA4 & Olist benchmarks, A/B Test Readouts, SRM/HTE visuals, and the interactive **Safe Read-Only Text-to-SQL Mini-MOAT** (`30`-question eval) |
+| [`/visualizer`](https://phong-tranh-thien-phu-analytics-por.vercel.app/visualizer) | **2D Room Visualizer** | Try `22` Visualizer-enabled RGBA/WebP calligraphy cutouts across `7` calibrated rooms with a 2-second Apple-style ruler |
+| [`/configure`](https://phong-tranh-thien-phu-analytics-por.vercel.app/configure) | **Real-Time Configurator** | Live pricing & size/frame configurator plus Blind-box RAM-only consent (`consent_timestamp`) flow |
+| [`/ops`](https://phong-tranh-thien-phu-analytics-por.vercel.app/ops) | **DQ, SRM & Ops Console** | Automated Data Quality checks, SRM anomaly log, duplicate webhook blocker, and monthly SLA capacity monitor |
+| [`/catalog`](https://phong-tranh-thien-phu-analytics-por.vercel.app/catalog) | **Filterable Catalog** | Browse artworks by occasion, orientation, frame style, and inner-glass dimension rule |
 
 ---
 
