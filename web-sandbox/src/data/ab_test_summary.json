@@ -1,0 +1,114 @@
+{
+  "exp_visualizer_cta_v1": {
+    "srm": {
+      "full_window_control": 5135,
+      "full_window_treatment": 4732,
+      "full_window_p_value": 4.9692229647144404e-05,
+      "bug_window_2027_03_01_to_03_control": 944,
+      "bug_window_2027_03_01_to_03_treatment": 523,
+      "bug_window_p_value": 4.1870432314666715e-28,
+      "clean_window_control": 4191,
+      "clean_window_treatment": 4209,
+      "clean_window_p_value": 0.8443001476220315
+    },
+    "power_at_2pp_mde": 0.9123,
+    "primary_visualizer_adoption": {
+      "control_rate": 0.13267,
+      "treatment_rate": 0.22476,
+      "diff_pp": 9.209,
+      "ci95_low_pp": 7.583,
+      "ci95_high_pp": 10.835,
+      "z_stat": 11.0131,
+      "p_value": 0.0
+    },
+    "primary_session_to_order_overall": {
+      "control_rate": 0.07325,
+      "treatment_rate": 0.0986,
+      "diff_pp": 2.535,
+      "ci95_low_pp": 1.337,
+      "ci95_high_pp": 3.732,
+      "z_stat": 4.1439,
+      "p_value": 3.415049339650089e-05
+    },
+    "segment_non_low_end_order": {
+      "control_rate": 0.07646,
+      "treatment_rate": 0.10852,
+      "diff_pp": 3.206,
+      "ci95_low_pp": 1.775,
+      "ci95_high_pp": 4.638,
+      "z_stat": 4.3829,
+      "p_value": 1.1711949115200682e-05
+    },
+    "guardrail_low_end_mobile_lcp": {
+      "control_mean_lcp_ms": 2117.2,
+      "treatment_mean_lcp_ms": 2763.6,
+      "delta_lcp_ms": 646.3,
+      "t_stat": 68.686,
+      "p_value": 0.0
+    },
+    "guardrail_low_end_mobile_bounce": {
+      "control_rate": 0.27186,
+      "treatment_rate": 0.32621,
+      "diff_pp": 5.435,
+      "ci95_low_pp": 1.552,
+      "ci95_high_pp": 9.317,
+      "z_stat": 2.7369,
+      "p_value": 0.006203
+    },
+    "decision": "CONDITIONAL SHIP — Roll out prominent Visualizer CTA ONLY after lazy-loading canvas assets to eliminate the +600ms LCP penalty on low-end mobile."
+  },
+  "exp_prepaid_freeship_copy_v1": {
+    "srm": {
+      "control_sessions": 5749,
+      "treatment_sessions": 5695,
+      "p_value": 0.6137111634724937,
+      "status": "PASS"
+    },
+    "external_prepaid_100_share": {
+      "control_rate": 0.33577,
+      "treatment_rate": 0.58278,
+      "diff_pp": 24.702,
+      "ci95_low_pp": 13.548,
+      "ci95_high_pp": 35.855,
+      "z_stat": 4.1972,
+      "p_value": 2.7028181388777384e-05
+    },
+    "external_cod_refusal_rate": {
+      "control_rate": 0.0292,
+      "treatment_rate": 0.01987,
+      "diff_pp": -0.933,
+      "ci95_low_pp": -4.525,
+      "ci95_high_pp": 2.659,
+      "z_stat": -0.5135,
+      "p_value": 0.6076328922029743
+    },
+    "guardrail_checkout_to_order_overall": {
+      "control_rate": 0.45843,
+      "treatment_rate": 0.45248,
+      "diff_pp": -0.595,
+      "ci95_low_pp": -5.209,
+      "ci95_high_pp": 4.02,
+      "z_stat": -0.2526,
+      "p_value": 0.8006054330901216
+    },
+    "hte_checkout_new_visitors": {
+      "control_rate": 0.44105,
+      "treatment_rate": 0.3655,
+      "diff_pp": -7.554,
+      "ci95_low_pp": -13.797,
+      "ci95_high_pp": -1.312,
+      "z_stat": -2.367,
+      "p_value": 0.017931794704575177
+    },
+    "hte_checkout_returning_visitors": {
+      "control_rate": 0.47794,
+      "treatment_rate": 0.54897,
+      "diff_pp": 7.103,
+      "ci95_low_pp": 0.383,
+      "ci95_high_pp": 13.824,
+      "z_stat": 2.0668,
+      "p_value": 0.03875018524993834
+    },
+    "decision": "TARGETED ROLLOUT — Do NOT ship aggressively to all visitors. Show 100%-Prepaid Freeship comparison card for Outer-Province Returning customers; pair with 48h Warranty & Trust Badges for First-time buyers."
+  }
+}

@@ -1,0 +1,8 @@
+# Ignore large raw Kaggle Olist CSVs & zip archives from git
+data/olist/*.csv
+data/olist/*.zip
+
+# Keep small aggregated GA4 CSVs (<50KB) & generated validation reports
+!data/olist/.gitkeep
+!data/ga4/.gitkeep
+!reports/.gitkeep

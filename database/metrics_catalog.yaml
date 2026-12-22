@@ -1,0 +1,125 @@
+version: "1.0"
+project: "Phòng tranh thư pháp Thiên Phú — Consumer E-commerce & DA/AI Foundation"
+currency: "VND"
+timezone: "Asia/Ho_Chi_Minh"
+sla_target:
+  min_days: 2
+  max_days: 4
+  target_hours: 96
+monthly_capacity_cap: 25
+
+forbidden_data:
+  pii_columns_never_exposed:
+    - "full_name"
+    - "phone_normalized"
+    - "email"
+    - "address_detail"
+    - "shipping_address_detail"
+    - "blindbox_photo_object_key"
+  financial_mode: "Revenue-only (NO cost of goods or profit margin columns exist in the database)"
+  ai_agent_role: "ai_analyst_readonly (SELECT only on schema analytics.*)"
+
+star_schema:
+  facts:
+    - "analytics.fact_orders"
+    - "analytics.fact_events"
+    - "analytics.fact_marketing_spend"
+  dimensions:
+    - "analytics.dim_customers_anon"
+    - "analytics.dim_products"
+    - "analytics.dim_date"
+
+metrics:
+  - name: "session_to_order_rate"
+    label: "Conversion Funnel (Session -> Order)"
+    source_view: "analytics.sem_funnel_daily"
+    sql_expression: "SUM(order_sessions)::numeric / NULLIF(SUM(total_sessions), 0)"
+    dimensions: ["event_date", "vn_season_tag", "utm_source", "visualizer_mode", "experiment_id", "variant"]
+    notes: "So sánh trực tiếp user_wall_photo vs preset_wall vs none để đo Room Visualizer Uplift."
+
+  - name: "b2b_cta_ctr"
+    label: "On-site B2B Consultation CTA CTR"
+    source_view: "analytics.sem_funnel_daily"
+    sql_expression: "SUM(b2b_cta_sessions)::numeric / NULLIF(SUM(total_sessions), 0)"
+    dimensions: ["event_date", "utm_source"]
+
+  - name: "retention_7d_web"
+    label: "7-Day Web Return Retention"
+    source_view: "analytics.sem_cohort_retention_web"
+    sql_expression: "SUM(retained_7d_users)::numeric / NULLIF(SUM(cohort_users), 0)"
+    dimensions: ["cohort_week"]
+    notes: "Đo người dùng quay lại web trong vòng 7 ngày sau lần ghé thăm đầu tiên."
+
+  - name: "retention_30d_web"
+    label: "30-Day Web Return Retention"
+    source_view: "analytics.sem_cohort_retention_web"
+    sql_expression: "SUM(retained_30d_users)::numeric / NULLIF(SUM(cohort_users), 0)"
+    dimensions: ["cohort_week"]
+
+  - name: "repeat_90d_purchase_rate"
+    label: "90-Day Order Repeat Purchase Rate"
+    source_view: "analytics.sem_cohort_retention_orders"
+    sql_expression: "SUM(repeat_90d_customers)::numeric / NULLIF(SUM(cohort_customers), 0)"
+    dimensions: ["cohort_month"]
+    notes: "Tách riêng khỏi Web Return Retention vì tranh treo tường có chu kỳ mua lặp dài."
+
+  - name: "blended_cac_vnd"
+    label: "Blended CAC (VND)"
+    source_view: "analytics.sem_unit_economics_monthly"
+    sql_expression: "(SUM(marketing_spend_vnd) + SUM(discount_amount_vnd))::numeric / NULLIF(SUM(new_customers), 0)"
+    dimensions: ["metric_month"]
+
+  - name: "avg_revenue_ltv_vnd"
+    label: "Revenue-based Customer LTV (VND)"
+    source_view: "analytics.sem_unit_economics_monthly"
+    sql_expression: "cumulative_avg_revenue_ltv_vnd"
+    dimensions: ["metric_month"]
+    notes: "Cũng có thể theo dõi LTV theo cohort tháng tại analytics.sem_cohort_retention_orders (avg_cohort_revenue_ltv_vnd)."
+    guardrail: "Revenue LTV >= 3 * Blended CAC"
+
+  - name: "aov_vnd"
+    label: "Average Order Value (VND)"
+    source_view: "analytics.sem_unit_economics_monthly"
+    sql_expression: "SUM(realized_revenue_vnd)::numeric / NULLIF(SUM(valid_orders_count), 0)"
+    dimensions: ["metric_month"]
+    notes: "Khi cần tách AOV theo service_type hoặc experiment, truy vấn trực tiếp analytics.fact_orders hoặc analytics.sem_experiment_readout."
+
+  - name: "cod_refusal_rate"
+    label: "COD Refusal Rate"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "SUM(cod_refused_count)::numeric / NULLIF(SUM(cod_orders_count), 0)"
+    dimensions: ["metric_month"]
+    notes: "Khi cần cắt theo province hoặc service_type, truy vấn analytics.fact_orders."
+
+  - name: "deposit_qr_abandonment_rate"
+    label: "Deposit 30% QR Abandonment Rate"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "SUM(qr_expired_count)::numeric / NULLIF(SUM(qr_deposit_orders_count), 0)"
+    dimensions: ["metric_month"]
+
+  - name: "revenue_at_risk_vnd"
+    label: "Revenue at Risk (Pending Uncollected COD, VND)"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "revenue_at_risk_vnd"
+    dimensions: ["metric_month"]
+
+  - name: "external_prepaid_100_share"
+    label: "Outer-Province 100%-Prepaid Freeship Share"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "external_prepaid_100_share"
+    dimensions: ["metric_month"]
+    notes: "Khi so sánh theo A/B test (experiment_id, variant), truy vấn analytics.sem_experiment_readout."
+
+  - name: "sla_breach_rate"
+    label: "SLA Breach Rate (> 4 Days / 96 Hours)"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "sla_breach_rate"
+    dimensions: ["metric_month"]
+
+  - name: "capacity_utilization_rate"
+    label: "Monthly Production Capacity Utilization (/25 orders)"
+    source_view: "analytics.sem_risk_sla_monthly"
+    sql_expression: "capacity_utilization_rate"
+    dimensions: ["metric_month"]
+    alert_threshold: 0.80
+    notes: "Chỉ đếm đơn cần viết mới & đóng khung (requires_production = true: custom_text, blindbox_reading, b2b_bulk); loại trừ hàng Catalog có sẵn (service_type = 'catalog') khỏi trần công suất 25 đơn/tháng."

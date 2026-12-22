@@ -1,0 +1,1066 @@
+{
+  "status": "ok",
+  "dataset": "GA4 Google Merchandise Store (BigQuery Public Events)",
+  "volume": {
+    "days_covered": 92,
+    "total_sessions": 359847,
+    "total_purchases": 4848,
+    "overall_session_to_purchase_pct": 1.35,
+    "total_cohort_users": 270154
+  },
+  "device_funnel": [
+    {
+      "device_category": "desktop",
+      "total_sessions": 208781,
+      "traffic_share_pct": 58.02,
+      "view_item_rate_pct": 21.47,
+      "add_to_cart_rate_pct": 4.21,
+      "checkout_rate_pct": 3.06,
+      "session_to_purchase_pct": 1.32,
+      "checkout_to_purchase_pct": 43.01
+    },
+    {
+      "device_category": "mobile",
+      "total_sessions": 143071,
+      "traffic_share_pct": 39.76,
+      "view_item_rate_pct": 21.32,
+      "add_to_cart_rate_pct": 4.25,
+      "checkout_rate_pct": 3.13,
+      "session_to_purchase_pct": 1.39,
+      "checkout_to_purchase_pct": 44.59
+    },
+    {
+      "device_category": "tablet",
+      "total_sessions": 7995,
+      "traffic_share_pct": 2.22,
+      "view_item_rate_pct": 21.26,
+      "add_to_cart_rate_pct": 4.02,
+      "checkout_rate_pct": 3.0,
+      "session_to_purchase_pct": 1.3,
+      "checkout_to_purchase_pct": 43.33
+    }
+  ],
+  "desktop_minus_mobile_pp": -0.07,
+  "traffic_medium_top": [
+    {
+      "traffic_medium": "organic",
+      "total_sessions": 122781,
+      "purchase_sessions": 1347,
+      "session_to_purchase_pct": 1.1
+    },
+    {
+      "traffic_medium": "(none)",
+      "total_sessions": 83398,
+      "purchase_sessions": 1079,
+      "session_to_purchase_pct": 1.29
+    },
+    {
+      "traffic_medium": "referral",
+      "total_sessions": 63456,
+      "purchase_sessions": 1056,
+      "session_to_purchase_pct": 1.66
+    },
+    {
+      "traffic_medium": "<Other>",
+      "total_sessions": 52046,
+      "purchase_sessions": 506,
+      "session_to_purchase_pct": 0.97
+    },
+    {
+      "traffic_medium": "(data deleted)",
+      "total_sessions": 22556,
+      "purchase_sessions": 707,
+      "session_to_purchase_pct": 3.13
+    },
+    {
+      "traffic_medium": "cpc",
+      "total_sessions": 15610,
+      "purchase_sessions": 153,
+      "session_to_purchase_pct": 0.98
+    }
+  ],
+  "web_retention": {
+    "mature_7d_retention_pct": 8.56,
+    "mature_30d_retention_pct": 11.82,
+    "cohorts_count": 14
+  },
+  "weekly_retention_series": [
+    {
+      "cohort_week": "2020-10-26",
+      "cohort_users": 2365,
+      "retained_7d_users": 256,
+      "retained_30d_users": 320,
+      "retention_7d_pct": 10.82,
+      "retention_30d_pct": 13.53,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-11-02",
+      "cohort_users": 19374,
+      "retained_7d_users": 2337,
+      "retained_30d_users": 3190,
+      "retention_7d_pct": 12.06,
+      "retention_30d_pct": 16.47,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-11-09",
+      "cohort_users": 16232,
+      "retained_7d_users": 1953,
+      "retained_30d_users": 2728,
+      "retention_7d_pct": 12.03,
+      "retention_30d_pct": 16.81,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-11-16",
+      "cohort_users": 18167,
+      "retained_7d_users": 2085,
+      "retained_30d_users": 2882,
+      "retention_7d_pct": 11.48,
+      "retention_30d_pct": 15.86,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-11-23",
+      "cohort_users": 20072,
+      "retained_7d_users": 2030,
+      "retained_30d_users": 2661,
+      "retention_7d_pct": 10.11,
+      "retention_30d_pct": 13.26,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-11-30",
+      "cohort_users": 22034,
+      "retained_7d_users": 2272,
+      "retained_30d_users": 2799,
+      "retention_7d_pct": 10.31,
+      "retention_30d_pct": 12.7,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-12-07",
+      "cohort_users": 28545,
+      "retained_7d_users": 2239,
+      "retained_30d_users": 2756,
+      "retention_7d_pct": 7.84,
+      "retention_30d_pct": 9.65,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-12-14",
+      "cohort_users": 24839,
+      "retained_7d_users": 1728,
+      "retained_30d_users": 2211,
+      "retention_7d_pct": 6.96,
+      "retention_30d_pct": 8.9,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-12-21",
+      "cohort_users": 17430,
+      "retained_7d_users": 972,
+      "retained_30d_users": 1304,
+      "retention_7d_pct": 5.58,
+      "retention_30d_pct": 7.48,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2020-12-28",
+      "cohort_users": 16615,
+      "retained_7d_users": 864,
+      "retained_30d_users": 1100,
+      "retention_7d_pct": 5.2,
+      "retention_30d_pct": 6.62,
+      "is_mature_7d": true,
+      "is_mature_30d": true
+    },
+    {
+      "cohort_week": "2021-01-04",
+      "cohort_users": 22908,
+      "retained_7d_users": 1565,
+      "retained_30d_users": 1926,
+      "retention_7d_pct": 6.83,
+      "retention_30d_pct": 8.41,
+      "is_mature_7d": true,
+      "is_mature_30d": false
+    },
+    {
+      "cohort_week": "2021-01-11",
+      "cohort_users": 21433,
+      "retained_7d_users": 1480,
+      "retained_30d_users": 1790,
+      "retention_7d_pct": 6.91,
+      "retention_30d_pct": 8.35,
+      "is_mature_7d": true,
+      "is_mature_30d": false
+    },
+    {
+      "cohort_week": "2021-01-18",
+      "cohort_users": 20698,
+      "retained_7d_users": 1673,
+      "retained_30d_users": 1771,
+      "retention_7d_pct": 8.08,
+      "retention_30d_pct": 8.56,
+      "is_mature_7d": true,
+      "is_mature_30d": false
+    },
+    {
+      "cohort_week": "2021-01-25",
+      "cohort_users": 19442,
+      "retained_7d_users": 1044,
+      "retained_30d_users": 1044,
+      "retention_7d_pct": 5.37,
+      "retention_30d_pct": 5.37,
+      "is_mature_7d": false,
+      "is_mature_30d": false
+    }
+  ],
+  "daily_peak": {
+    "date": "2020-12-08",
+    "sessions": 7548,
+    "session_to_purchase_pct": 1.47,
+    "daily_avg_sessions": 3879.9,
+    "daily_total_purchases": 4851
+  },
+  "daily_traffic_series": [
+    {
+      "event_date": "2020-11-01",
+      "users": 2348,
+      "sessions": 2603,
+      "view_item_sessions": 537,
+      "checkout_sessions": 95,
+      "purchase_sessions": 13,
+      "session_to_purchase_pct": 0.5
+    },
+    {
+      "event_date": "2020-11-02",
+      "users": 3230,
+      "sessions": 3689,
+      "view_item_sessions": 819,
+      "checkout_sessions": 130,
+      "purchase_sessions": 40,
+      "session_to_purchase_pct": 1.08
+    },
+    {
+      "event_date": "2020-11-03",
+      "users": 4617,
+      "sessions": 5300,
+      "view_item_sessions": 1007,
+      "checkout_sessions": 141,
+      "purchase_sessions": 46,
+      "session_to_purchase_pct": 0.87
+    },
+    {
+      "event_date": "2020-11-04",
+      "users": 3705,
+      "sessions": 4301,
+      "view_item_sessions": 888,
+      "checkout_sessions": 121,
+      "purchase_sessions": 30,
+      "session_to_purchase_pct": 0.7
+    },
+    {
+      "event_date": "2020-11-05",
+      "users": 3243,
+      "sessions": 3804,
+      "view_item_sessions": 877,
+      "checkout_sessions": 126,
+      "purchase_sessions": 26,
+      "session_to_purchase_pct": 0.68
+    },
+    {
+      "event_date": "2020-11-06",
+      "users": 2781,
+      "sessions": 3282,
+      "view_item_sessions": 858,
+      "checkout_sessions": 155,
+      "purchase_sessions": 48,
+      "session_to_purchase_pct": 1.46
+    },
+    {
+      "event_date": "2020-11-07",
+      "users": 1988,
+      "sessions": 2256,
+      "view_item_sessions": 593,
+      "checkout_sessions": 111,
+      "purchase_sessions": 28,
+      "session_to_purchase_pct": 1.24
+    },
+    {
+      "event_date": "2020-11-08",
+      "users": 1902,
+      "sessions": 2146,
+      "view_item_sessions": 496,
+      "checkout_sessions": 100,
+      "purchase_sessions": 31,
+      "session_to_purchase_pct": 1.44
+    },
+    {
+      "event_date": "2020-11-09",
+      "users": 2778,
+      "sessions": 3243,
+      "view_item_sessions": 793,
+      "checkout_sessions": 137,
+      "purchase_sessions": 42,
+      "session_to_purchase_pct": 1.3
+    },
+    {
+      "event_date": "2020-11-10",
+      "users": 3238,
+      "sessions": 3802,
+      "view_item_sessions": 954,
+      "checkout_sessions": 172,
+      "purchase_sessions": 64,
+      "session_to_purchase_pct": 1.68
+    },
+    {
+      "event_date": "2020-11-11",
+      "users": 3257,
+      "sessions": 3778,
+      "view_item_sessions": 943,
+      "checkout_sessions": 163,
+      "purchase_sessions": 63,
+      "session_to_purchase_pct": 1.67
+    },
+    {
+      "event_date": "2020-11-12",
+      "users": 3157,
+      "sessions": 3670,
+      "view_item_sessions": 951,
+      "checkout_sessions": 170,
+      "purchase_sessions": 51,
+      "session_to_purchase_pct": 1.39
+    },
+    {
+      "event_date": "2020-11-13",
+      "users": 2837,
+      "sessions": 3313,
+      "view_item_sessions": 856,
+      "checkout_sessions": 186,
+      "purchase_sessions": 69,
+      "session_to_purchase_pct": 2.08
+    },
+    {
+      "event_date": "2020-11-14",
+      "users": 2056,
+      "sessions": 2340,
+      "view_item_sessions": 586,
+      "checkout_sessions": 107,
+      "purchase_sessions": 29,
+      "session_to_purchase_pct": 1.24
+    },
+    {
+      "event_date": "2020-11-15",
+      "users": 1947,
+      "sessions": 2199,
+      "view_item_sessions": 496,
+      "checkout_sessions": 109,
+      "purchase_sessions": 21,
+      "session_to_purchase_pct": 0.95
+    },
+    {
+      "event_date": "2020-11-16",
+      "users": 3058,
+      "sessions": 3508,
+      "view_item_sessions": 875,
+      "checkout_sessions": 163,
+      "purchase_sessions": 69,
+      "session_to_purchase_pct": 1.97
+    },
+    {
+      "event_date": "2020-11-17",
+      "users": 3417,
+      "sessions": 4027,
+      "view_item_sessions": 1085,
+      "checkout_sessions": 203,
+      "purchase_sessions": 85,
+      "session_to_purchase_pct": 2.11
+    },
+    {
+      "event_date": "2020-11-18",
+      "users": 3478,
+      "sessions": 4100,
+      "view_item_sessions": 1028,
+      "checkout_sessions": 158,
+      "purchase_sessions": 50,
+      "session_to_purchase_pct": 1.22
+    },
+    {
+      "event_date": "2020-11-19",
+      "users": 3547,
+      "sessions": 4165,
+      "view_item_sessions": 1062,
+      "checkout_sessions": 126,
+      "purchase_sessions": 44,
+      "session_to_purchase_pct": 1.06
+    },
+    {
+      "event_date": "2020-11-20",
+      "users": 3449,
+      "sessions": 4104,
+      "view_item_sessions": 1099,
+      "checkout_sessions": 164,
+      "purchase_sessions": 64,
+      "session_to_purchase_pct": 1.56
+    },
+    {
+      "event_date": "2020-11-21",
+      "users": 2731,
+      "sessions": 3162,
+      "view_item_sessions": 818,
+      "checkout_sessions": 126,
+      "purchase_sessions": 35,
+      "session_to_purchase_pct": 1.11
+    },
+    {
+      "event_date": "2020-11-22",
+      "users": 2336,
+      "sessions": 2657,
+      "view_item_sessions": 668,
+      "checkout_sessions": 109,
+      "purchase_sessions": 29,
+      "session_to_purchase_pct": 1.09
+    },
+    {
+      "event_date": "2020-11-23",
+      "users": 3385,
+      "sessions": 3923,
+      "view_item_sessions": 951,
+      "checkout_sessions": 169,
+      "purchase_sessions": 62,
+      "session_to_purchase_pct": 1.58
+    },
+    {
+      "event_date": "2020-11-24",
+      "users": 3715,
+      "sessions": 4317,
+      "view_item_sessions": 1130,
+      "checkout_sessions": 210,
+      "purchase_sessions": 97,
+      "session_to_purchase_pct": 2.25
+    },
+    {
+      "event_date": "2020-11-25",
+      "users": 3879,
+      "sessions": 4479,
+      "view_item_sessions": 1196,
+      "checkout_sessions": 227,
+      "purchase_sessions": 86,
+      "session_to_purchase_pct": 1.92
+    },
+    {
+      "event_date": "2020-11-26",
+      "users": 3598,
+      "sessions": 4109,
+      "view_item_sessions": 898,
+      "checkout_sessions": 190,
+      "purchase_sessions": 55,
+      "session_to_purchase_pct": 1.34
+    },
+    {
+      "event_date": "2020-11-27",
+      "users": 3477,
+      "sessions": 3943,
+      "view_item_sessions": 877,
+      "checkout_sessions": 195,
+      "purchase_sessions": 90,
+      "session_to_purchase_pct": 2.28
+    },
+    {
+      "event_date": "2020-11-28",
+      "users": 2979,
+      "sessions": 3356,
+      "view_item_sessions": 759,
+      "checkout_sessions": 160,
+      "purchase_sessions": 75,
+      "session_to_purchase_pct": 2.23
+    },
+    {
+      "event_date": "2020-11-29",
+      "users": 2851,
+      "sessions": 3214,
+      "view_item_sessions": 706,
+      "checkout_sessions": 125,
+      "purchase_sessions": 49,
+      "session_to_purchase_pct": 1.52
+    },
+    {
+      "event_date": "2020-11-30",
+      "users": 3931,
+      "sessions": 4535,
+      "view_item_sessions": 1194,
+      "checkout_sessions": 243,
+      "purchase_sessions": 127,
+      "session_to_purchase_pct": 2.8
+    },
+    {
+      "event_date": "2020-12-01",
+      "users": 4256,
+      "sessions": 4934,
+      "view_item_sessions": 1265,
+      "checkout_sessions": 229,
+      "purchase_sessions": 100,
+      "session_to_purchase_pct": 2.03
+    },
+    {
+      "event_date": "2020-12-02",
+      "users": 4072,
+      "sessions": 4775,
+      "view_item_sessions": 1215,
+      "checkout_sessions": 212,
+      "purchase_sessions": 75,
+      "session_to_purchase_pct": 1.57
+    },
+    {
+      "event_date": "2020-12-03",
+      "users": 4428,
+      "sessions": 5151,
+      "view_item_sessions": 1345,
+      "checkout_sessions": 226,
+      "purchase_sessions": 86,
+      "session_to_purchase_pct": 1.67
+    },
+    {
+      "event_date": "2020-12-04",
+      "users": 4104,
+      "sessions": 4686,
+      "view_item_sessions": 1188,
+      "checkout_sessions": 197,
+      "purchase_sessions": 86,
+      "session_to_purchase_pct": 1.84
+    },
+    {
+      "event_date": "2020-12-05",
+      "users": 3052,
+      "sessions": 3474,
+      "view_item_sessions": 825,
+      "checkout_sessions": 175,
+      "purchase_sessions": 77,
+      "session_to_purchase_pct": 2.22
+    },
+    {
+      "event_date": "2020-12-06",
+      "users": 2927,
+      "sessions": 3311,
+      "view_item_sessions": 770,
+      "checkout_sessions": 138,
+      "purchase_sessions": 40,
+      "session_to_purchase_pct": 1.21
+    },
+    {
+      "event_date": "2020-12-07",
+      "users": 4681,
+      "sessions": 5423,
+      "view_item_sessions": 1215,
+      "checkout_sessions": 203,
+      "purchase_sessions": 91,
+      "session_to_purchase_pct": 1.68
+    },
+    {
+      "event_date": "2020-12-08",
+      "users": 6659,
+      "sessions": 7548,
+      "view_item_sessions": 1451,
+      "checkout_sessions": 271,
+      "purchase_sessions": 111,
+      "session_to_purchase_pct": 1.47
+    },
+    {
+      "event_date": "2020-12-09",
+      "users": 5484,
+      "sessions": 6230,
+      "view_item_sessions": 1269,
+      "checkout_sessions": 258,
+      "purchase_sessions": 131,
+      "session_to_purchase_pct": 2.1
+    },
+    {
+      "event_date": "2020-12-10",
+      "users": 5137,
+      "sessions": 5882,
+      "view_item_sessions": 1420,
+      "checkout_sessions": 268,
+      "purchase_sessions": 129,
+      "session_to_purchase_pct": 2.19
+    },
+    {
+      "event_date": "2020-12-11",
+      "users": 4897,
+      "sessions": 5545,
+      "view_item_sessions": 1286,
+      "checkout_sessions": 262,
+      "purchase_sessions": 148,
+      "session_to_purchase_pct": 2.67
+    },
+    {
+      "event_date": "2020-12-12",
+      "users": 3721,
+      "sessions": 4103,
+      "view_item_sessions": 878,
+      "checkout_sessions": 192,
+      "purchase_sessions": 99,
+      "session_to_purchase_pct": 2.41
+    },
+    {
+      "event_date": "2020-12-13",
+      "users": 3379,
+      "sessions": 3685,
+      "view_item_sessions": 724,
+      "checkout_sessions": 135,
+      "purchase_sessions": 63,
+      "session_to_purchase_pct": 1.71
+    },
+    {
+      "event_date": "2020-12-14",
+      "users": 4521,
+      "sessions": 5069,
+      "view_item_sessions": 1065,
+      "checkout_sessions": 185,
+      "purchase_sessions": 86,
+      "session_to_purchase_pct": 1.7
+    },
+    {
+      "event_date": "2020-12-15",
+      "users": 4952,
+      "sessions": 5710,
+      "view_item_sessions": 1249,
+      "checkout_sessions": 195,
+      "purchase_sessions": 119,
+      "session_to_purchase_pct": 2.08
+    },
+    {
+      "event_date": "2020-12-16",
+      "users": 4790,
+      "sessions": 5501,
+      "view_item_sessions": 1186,
+      "checkout_sessions": 184,
+      "purchase_sessions": 117,
+      "session_to_purchase_pct": 2.13
+    },
+    {
+      "event_date": "2020-12-17",
+      "users": 4683,
+      "sessions": 5306,
+      "view_item_sessions": 1251,
+      "checkout_sessions": 156,
+      "purchase_sessions": 91,
+      "session_to_purchase_pct": 1.72
+    },
+    {
+      "event_date": "2020-12-18",
+      "users": 4233,
+      "sessions": 4807,
+      "view_item_sessions": 1066,
+      "checkout_sessions": 154,
+      "purchase_sessions": 79,
+      "session_to_purchase_pct": 1.64
+    },
+    {
+      "event_date": "2020-12-19",
+      "users": 3217,
+      "sessions": 3573,
+      "view_item_sessions": 727,
+      "checkout_sessions": 91,
+      "purchase_sessions": 40,
+      "session_to_purchase_pct": 1.12
+    },
+    {
+      "event_date": "2020-12-20",
+      "users": 2942,
+      "sessions": 3265,
+      "view_item_sessions": 558,
+      "checkout_sessions": 51,
+      "purchase_sessions": 19,
+      "session_to_purchase_pct": 0.58
+    },
+    {
+      "event_date": "2020-12-21",
+      "users": 3589,
+      "sessions": 3971,
+      "view_item_sessions": 823,
+      "checkout_sessions": 90,
+      "purchase_sessions": 48,
+      "session_to_purchase_pct": 1.21
+    },
+    {
+      "event_date": "2020-12-22",
+      "users": 3376,
+      "sessions": 3811,
+      "view_item_sessions": 914,
+      "checkout_sessions": 97,
+      "purchase_sessions": 57,
+      "session_to_purchase_pct": 1.5
+    },
+    {
+      "event_date": "2020-12-23",
+      "users": 3099,
+      "sessions": 3422,
+      "view_item_sessions": 729,
+      "checkout_sessions": 93,
+      "purchase_sessions": 53,
+      "session_to_purchase_pct": 1.55
+    },
+    {
+      "event_date": "2020-12-24",
+      "users": 2577,
+      "sessions": 2777,
+      "view_item_sessions": 478,
+      "checkout_sessions": 39,
+      "purchase_sessions": 22,
+      "session_to_purchase_pct": 0.79
+    },
+    {
+      "event_date": "2020-12-25",
+      "users": 2475,
+      "sessions": 2629,
+      "view_item_sessions": 361,
+      "checkout_sessions": 36,
+      "purchase_sessions": 17,
+      "session_to_purchase_pct": 0.65
+    },
+    {
+      "event_date": "2020-12-26",
+      "users": 2453,
+      "sessions": 2654,
+      "view_item_sessions": 409,
+      "checkout_sessions": 25,
+      "purchase_sessions": 16,
+      "session_to_purchase_pct": 0.6
+    },
+    {
+      "event_date": "2020-12-27",
+      "users": 2476,
+      "sessions": 2659,
+      "view_item_sessions": 413,
+      "checkout_sessions": 39,
+      "purchase_sessions": 20,
+      "session_to_purchase_pct": 0.75
+    },
+    {
+      "event_date": "2020-12-28",
+      "users": 3026,
+      "sessions": 3338,
+      "view_item_sessions": 538,
+      "checkout_sessions": 47,
+      "purchase_sessions": 32,
+      "session_to_purchase_pct": 0.96
+    },
+    {
+      "event_date": "2020-12-29",
+      "users": 3096,
+      "sessions": 3407,
+      "view_item_sessions": 532,
+      "checkout_sessions": 43,
+      "purchase_sessions": 22,
+      "session_to_purchase_pct": 0.65
+    },
+    {
+      "event_date": "2020-12-30",
+      "users": 2933,
+      "sessions": 3190,
+      "view_item_sessions": 512,
+      "checkout_sessions": 37,
+      "purchase_sessions": 21,
+      "session_to_purchase_pct": 0.66
+    },
+    {
+      "event_date": "2020-12-31",
+      "users": 2416,
+      "sessions": 2596,
+      "view_item_sessions": 388,
+      "checkout_sessions": 43,
+      "purchase_sessions": 22,
+      "session_to_purchase_pct": 0.85
+    },
+    {
+      "event_date": "2021-01-01",
+      "users": 2146,
+      "sessions": 2296,
+      "view_item_sessions": 321,
+      "checkout_sessions": 27,
+      "purchase_sessions": 12,
+      "session_to_purchase_pct": 0.52
+    },
+    {
+      "event_date": "2021-01-02",
+      "users": 2566,
+      "sessions": 2716,
+      "view_item_sessions": 407,
+      "checkout_sessions": 31,
+      "purchase_sessions": 14,
+      "session_to_purchase_pct": 0.52
+    },
+    {
+      "event_date": "2021-01-03",
+      "users": 2556,
+      "sessions": 2765,
+      "view_item_sessions": 422,
+      "checkout_sessions": 32,
+      "purchase_sessions": 14,
+      "session_to_purchase_pct": 0.51
+    },
+    {
+      "event_date": "2021-01-04",
+      "users": 3046,
+      "sessions": 3334,
+      "view_item_sessions": 525,
+      "checkout_sessions": 31,
+      "purchase_sessions": 16,
+      "session_to_purchase_pct": 0.48
+    },
+    {
+      "event_date": "2021-01-05",
+      "users": 4049,
+      "sessions": 4430,
+      "view_item_sessions": 702,
+      "checkout_sessions": 54,
+      "purchase_sessions": 27,
+      "session_to_purchase_pct": 0.61
+    },
+    {
+      "event_date": "2021-01-06",
+      "users": 5456,
+      "sessions": 5968,
+      "view_item_sessions": 801,
+      "checkout_sessions": 65,
+      "purchase_sessions": 28,
+      "session_to_purchase_pct": 0.47
+    },
+    {
+      "event_date": "2021-01-07",
+      "users": 4140,
+      "sessions": 4623,
+      "view_item_sessions": 773,
+      "checkout_sessions": 61,
+      "purchase_sessions": 25,
+      "session_to_purchase_pct": 0.54
+    },
+    {
+      "event_date": "2021-01-08",
+      "users": 3775,
+      "sessions": 4228,
+      "view_item_sessions": 671,
+      "checkout_sessions": 63,
+      "purchase_sessions": 34,
+      "session_to_purchase_pct": 0.8
+    },
+    {
+      "event_date": "2021-01-09",
+      "users": 2938,
+      "sessions": 3243,
+      "view_item_sessions": 522,
+      "checkout_sessions": 38,
+      "purchase_sessions": 18,
+      "session_to_purchase_pct": 0.56
+    },
+    {
+      "event_date": "2021-01-10",
+      "users": 2751,
+      "sessions": 2983,
+      "view_item_sessions": 451,
+      "checkout_sessions": 34,
+      "purchase_sessions": 14,
+      "session_to_purchase_pct": 0.47
+    },
+    {
+      "event_date": "2021-01-11",
+      "users": 3579,
+      "sessions": 3928,
+      "view_item_sessions": 682,
+      "checkout_sessions": 56,
+      "purchase_sessions": 27,
+      "session_to_purchase_pct": 0.69
+    },
+    {
+      "event_date": "2021-01-12",
+      "users": 4155,
+      "sessions": 4684,
+      "view_item_sessions": 847,
+      "checkout_sessions": 79,
+      "purchase_sessions": 43,
+      "session_to_purchase_pct": 0.92
+    },
+    {
+      "event_date": "2021-01-13",
+      "users": 4055,
+      "sessions": 4494,
+      "view_item_sessions": 771,
+      "checkout_sessions": 84,
+      "purchase_sessions": 35,
+      "session_to_purchase_pct": 0.78
+    },
+    {
+      "event_date": "2021-01-14",
+      "users": 3875,
+      "sessions": 4331,
+      "view_item_sessions": 850,
+      "checkout_sessions": 82,
+      "purchase_sessions": 47,
+      "session_to_purchase_pct": 1.09
+    },
+    {
+      "event_date": "2021-01-15",
+      "users": 3522,
+      "sessions": 3902,
+      "view_item_sessions": 719,
+      "checkout_sessions": 71,
+      "purchase_sessions": 38,
+      "session_to_purchase_pct": 0.97
+    },
+    {
+      "event_date": "2021-01-16",
+      "users": 2873,
+      "sessions": 3154,
+      "view_item_sessions": 534,
+      "checkout_sessions": 52,
+      "purchase_sessions": 24,
+      "session_to_purchase_pct": 0.76
+    },
+    {
+      "event_date": "2021-01-17",
+      "users": 2695,
+      "sessions": 2967,
+      "view_item_sessions": 455,
+      "checkout_sessions": 35,
+      "purchase_sessions": 14,
+      "session_to_purchase_pct": 0.47
+    },
+    {
+      "event_date": "2021-01-18",
+      "users": 3196,
+      "sessions": 3577,
+      "view_item_sessions": 518,
+      "checkout_sessions": 47,
+      "purchase_sessions": 18,
+      "session_to_purchase_pct": 0.5
+    },
+    {
+      "event_date": "2021-01-19",
+      "users": 3687,
+      "sessions": 4157,
+      "view_item_sessions": 838,
+      "checkout_sessions": 83,
+      "purchase_sessions": 47,
+      "session_to_purchase_pct": 1.13
+    },
+    {
+      "event_date": "2021-01-20",
+      "users": 4160,
+      "sessions": 4742,
+      "view_item_sessions": 1194,
+      "checkout_sessions": 144,
+      "purchase_sessions": 94,
+      "session_to_purchase_pct": 1.98
+    },
+    {
+      "event_date": "2021-01-21",
+      "users": 4162,
+      "sessions": 4653,
+      "view_item_sessions": 1411,
+      "checkout_sessions": 106,
+      "purchase_sessions": 49,
+      "session_to_purchase_pct": 1.05
+    },
+    {
+      "event_date": "2021-01-22",
+      "users": 3570,
+      "sessions": 4058,
+      "view_item_sessions": 1152,
+      "checkout_sessions": 156,
+      "purchase_sessions": 88,
+      "session_to_purchase_pct": 2.17
+    },
+    {
+      "event_date": "2021-01-23",
+      "users": 2800,
+      "sessions": 3105,
+      "view_item_sessions": 740,
+      "checkout_sessions": 79,
+      "purchase_sessions": 43,
+      "session_to_purchase_pct": 1.38
+    },
+    {
+      "event_date": "2021-01-24",
+      "users": 2669,
+      "sessions": 2938,
+      "view_item_sessions": 644,
+      "checkout_sessions": 68,
+      "purchase_sessions": 35,
+      "session_to_purchase_pct": 1.19
+    },
+    {
+      "event_date": "2021-01-25",
+      "users": 3473,
+      "sessions": 3877,
+      "view_item_sessions": 948,
+      "checkout_sessions": 85,
+      "purchase_sessions": 58,
+      "session_to_purchase_pct": 1.5
+    },
+    {
+      "event_date": "2021-01-26",
+      "users": 3554,
+      "sessions": 4063,
+      "view_item_sessions": 967,
+      "checkout_sessions": 89,
+      "purchase_sessions": 51,
+      "session_to_purchase_pct": 1.26
+    },
+    {
+      "event_date": "2021-01-27",
+      "users": 3911,
+      "sessions": 4465,
+      "view_item_sessions": 1190,
+      "checkout_sessions": 119,
+      "purchase_sessions": 50,
+      "session_to_purchase_pct": 1.12
+    },
+    {
+      "event_date": "2021-01-28",
+      "users": 3671,
+      "sessions": 4146,
+      "view_item_sessions": 1035,
+      "checkout_sessions": 89,
+      "purchase_sessions": 56,
+      "session_to_purchase_pct": 1.35
+    },
+    {
+      "event_date": "2021-01-29",
+      "users": 3350,
+      "sessions": 3757,
+      "view_item_sessions": 884,
+      "checkout_sessions": 92,
+      "purchase_sessions": 51,
+      "session_to_purchase_pct": 1.36
+    },
+    {
+      "event_date": "2021-01-30",
+      "users": 2544,
+      "sessions": 2834,
+      "view_item_sessions": 608,
+      "checkout_sessions": 53,
+      "purchase_sessions": 28,
+      "session_to_purchase_pct": 0.99
+    },
+    {
+      "event_date": "2021-01-31",
+      "users": 2489,
+      "sessions": 2780,
+      "view_item_sessions": 571,
+      "checkout_sessions": 56,
+      "purchase_sessions": 18,
+      "session_to_purchase_pct": 0.65
+    }
+  ]
+}

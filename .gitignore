@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env*
+.vercel/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.sqlite
+*.db
+analytics-engine/data/generated/*.csv
+real-world-validation/data/olist/*.csv
+real-world-validation/data/olist/*.zip

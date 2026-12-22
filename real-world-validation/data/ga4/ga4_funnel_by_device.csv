@@ -1,0 +1,19 @@
+device_category,traffic_medium,total_sessions,page_view_sessions,view_item_sessions,add_to_cart_sessions,checkout_sessions,purchase_sessions
+desktop,organic,71032,67532,14906,2699,1915,744
+mobile,organic,49026,46523,10264,1935,1425,580
+desktop,(none),48611,45344,10402,2087,1464,619
+desktop,referral,36805,32829,8172,1667,1276,595
+mobile,(none),32948,30763,6910,1359,994,435
+desktop,<Other>,30169,29337,6116,1164,803,289
+mobile,referral,25259,22570,5604,1192,883,438
+mobile,<Other>,20682,20099,4211,765,548,203
+desktop,(data deleted),13049,9716,3346,841,702,404
+desktop,cpc,9115,8909,1877,332,232,98
+mobile,(data deleted),9023,6671,2296,609,476,287
+mobile,cpc,6133,5980,1216,217,148,52
+tablet,organic,2723,2606,570,101,71,23
+tablet,(none),1839,1696,366,66,57,25
+tablet,referral,1392,1249,314,63,44,23
+tablet,<Other>,1195,1161,262,54,32,14
+tablet,(data deleted),484,345,113,21,25,16
+tablet,cpc,362,353,75,16,11,3

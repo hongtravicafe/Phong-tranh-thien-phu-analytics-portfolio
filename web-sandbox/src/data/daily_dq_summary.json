@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-14T05:53:10.562677+00:00",
+  "counts": {
+    "total_web_events": 118053,
+    "total_sessions": 44078,
+    "total_orders": 3346,
+    "realized_revenue_vnd": 2630340000
+  },
+  "checks": {
+    "pk_and_referential_integrity": true,
+    "duplicate_event_uuids": 0,
+    "revenue_reconciliation_ok": true,
+    "zero_pii_leak_ok": true,
+    "forbidden_col_hits": [],
+    "regex_pii_hits": 0,
+    "business_constraints_ok": true
+  },
+  "messiness_and_anomalies": {
+    "webhook_attempts_total": 2162,
+    "duplicate_webhook_retries_blocked": 31,
+    "webhook_retry_rate": 0.0143,
+    "null_utm_sessions": 1551,
+    "null_utm_rate": 0.0352,
+    "srm_checks": [
+      {
+        "experiment_id": "exp_prepaid_freeship_copy_v1",
+        "control_sessions": 5750,
+        "treatment_sessions": 5696,
+        "control_share": 0.5024,
+        "overall_chi2": 0.2548,
+        "overall_p_value": 0.613742143695492,
+        "anomalous_days": [],
+        "status": "PASS"
+      },
+      {
+        "experiment_id": "exp_visualizer_cta_v1",
+        "control_sessions": 5136,
+        "treatment_sessions": 4733,
+        "control_share": 0.5204,
+        "overall_chi2": 16.4565,
+        "overall_p_value": 4.977974013154091e-05,
+        "anomalous_days": [
+          {
+            "date": "2027-03-01",
+            "control": 310,
+            "treatment": 167,
+            "control_share": 0.6499,
+            "p_value": 5.850030452469456e-11
+          },
+          {
+            "date": "2027-03-02",
+            "control": 311,
+            "treatment": 173,
+            "control_share": 0.6426,
+            "p_value": 3.547780353143539e-10
+          },
+          {
+            "date": "2027-03-03",
+            "control": 323,
+            "treatment": 183,
+            "control_share": 0.6383,
+            "p_value": 4.8538204497737e-10
+          }
+        ],
+        "status": "FAIL"
+      }
+    ],
+    "overloaded_capacity_months": [
+      {
+        "metric_month": "2027-01-01",
+        "active_production_orders": 124,
+        "monthly_capacity_cap": 120,
+        "capacity_utilization_rate": 1.0333,
+        "sla_breach_rate": 0.2562,
+        "avg_hours_to_deliver": 70.01
+      },
+      {
+        "metric_month": "2027-03-01",
+        "active_production_orders": 133,
+        "monthly_capacity_cap": 120,
+        "capacity_utilization_rate": 1.1083,
+        "sla_breach_rate": 0.1834,
+        "avg_hours_to_deliver": 62.24
+      },
+      {
+        "metric_month": "2028-01-01",
+        "active_production_orders": 142,
+        "monthly_capacity_cap": 120,
+        "capacity_utilization_rate": 1.1833,
+        "sla_breach_rate": 0.3019,
+        "avg_hours_to_deliver": 70.97
+      }
+    ]
+  }
+}

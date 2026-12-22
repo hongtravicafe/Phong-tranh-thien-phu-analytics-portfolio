@@ -1,0 +1,1500 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-20T13:36:11+07:00",
+  "dimension_rule": "inner_width_cm x inner_height_cm measure artwork behind glass (excluding outer frame moulding); Room Visualizer scales using outer_est dimensions.",
+  "total_artworks": 24,
+  "total_rooms": 7,
+  "total_webp_files": 79,
+  "total_bundle_mb": 10.5,
+  "rooms": [
+    {
+      "bg_id": "bg_living_room_sofa",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "name": "Phòng khách hiện đại tường kem + sofa vải lanh 220cm",
+      "webp_file": "web-ready/rooms/bg_living_room_sofa.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 5.682,
+      "reference_width_cm": 220,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 800,
+        "y_center_px": 490,
+        "max_w_px": 1060,
+        "max_h_px": 560,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 89.8
+    },
+    {
+      "bg_id": "bg_desk_tabletop",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "name": "Mặt bàn làm việc gỗ sồi sáng sát tường kem mịn + chậu cây",
+      "webp_file": "web-ready/rooms/bg_desk_tabletop.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 18.0,
+      "reference_width_cm": 120,
+      "hang_zone": {
+        "mode": "tabletop_rest",
+        "x_center_px": 780,
+        "y_center_px": null,
+        "max_w_px": 920,
+        "max_h_px": 740,
+        "desk_surface_y_px": 948
+      },
+      "file_size_kb": 47.2
+    },
+    {
+      "bg_id": "bg_office_opening",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "name": "Quầy lễ tân / văn phòng hiện đại sáng tối giản",
+      "webp_file": "web-ready/rooms/bg_office_opening.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 5.5,
+      "reference_width_cm": 200,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 800,
+        "y_center_px": 515,
+        "max_w_px": 1060,
+        "max_h_px": 560,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 80.5
+    },
+    {
+      "bg_id": "bg_gallery_wall_clean",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "name": "Tường Gallery vữa kem tinh khiết ánh đèn rọi trần",
+      "webp_file": "web-ready/rooms/bg_gallery_wall_clean.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 8.889,
+      "reference_width_cm": 180,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 800,
+        "y_center_px": 510,
+        "max_w_px": 1180,
+        "max_h_px": 840,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 35.7
+    },
+    {
+      "bg_id": "bg_tea_room_zen",
+      "tone": "warm_east_asian",
+      "tone_label": "Tông 2 — Phòng Trà Á Đông Gỗ Trầm Ấm",
+      "name": "Phòng trà / Góc thiền Á Đông gỗ óc chó trầm ấm + tủ console cao 80cm",
+      "webp_file": "web-ready/rooms/bg_tea_room_zen.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 6.133,
+      "reference_width_cm": 180,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 800,
+        "y_center_px": 475,
+        "max_w_px": 1080,
+        "max_h_px": 620,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 96.9
+    },
+    {
+      "bg_id": "bg_hallway_scroll",
+      "tone": "warm_east_asian",
+      "tone_label": "Tông 2 — Phòng Trà Á Đông Gỗ Trầm Ấm",
+      "name": "Mảng tường hành lang Á Đông vữa ấm có ánh nắng xiên nhẹ",
+      "webp_file": "web-ready/rooms/bg_hallway_scroll.webp",
+      "width_px": 1200,
+      "height_px": 1600,
+      "px_per_cm": 8.218,
+      "reference_width_cm": 110,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 600,
+        "y_center_px": 670,
+        "max_w_px": 780,
+        "max_h_px": 1120,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 97.0
+    },
+    {
+      "bg_id": "bg_tea_tabletop_zen",
+      "tone": "warm_east_asian",
+      "tone_label": "Tông 2 — Phòng Trà Á Đông Gỗ Trầm Ấm",
+      "name": "Mặt bàn trà gỗ óc chó cận cảnh (Tông 2 — dành cho tranh để bàn)",
+      "webp_file": "web-ready/rooms/bg_tea_tabletop_zen.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 18.0,
+      "reference_width_cm": 89,
+      "hang_zone": {
+        "mode": "tabletop_rest",
+        "x_center_px": 785,
+        "y_center_px": null,
+        "max_w_px": 940,
+        "max_h_px": 720,
+        "desk_surface_y_px": 928
+      },
+      "file_size_kb": 98.8
+    }
+  ],
+  "artworks": [
+    {
+      "stt": 1,
+      "slug": "gia_hoa_van_su_hung",
+      "display_title": "Gia Hòa Vạn Sự Hưng",
+      "calligraphy_text": "Gia Hòa Vạn Sự Hưng",
+      "sub_text_meaning": "Gia Hòa Vạn Sự An",
+      "has_question_mark": false,
+      "occasion_category": "tan_gia",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 90,
+      "inner_height_cm": 45,
+      "outer_est_width_cm": 100,
+      "outer_est_height_cm": 55,
+      "material": "giay_bo_thuong",
+      "frame_style": "double_frame",
+      "frame_color": "den",
+      "selling_price_vnd": 1100000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_living_room_sofa",
+      "primary_webp": "web-ready/gia_hoa_van_su_hung__primary.webp",
+      "alt_webp": "web-ready/gia_hoa_van_su_hung__alt.webp",
+      "cutout_webp": "web-ready/gia_hoa_van_su_hung__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        747
+      ],
+      "sizes_kb": {
+        "primary": 134.9,
+        "alt": 129.9,
+        "cutout": 223.6
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 494,
+          "py": 312,
+          "w": 613,
+          "h": 327,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 516,
+          "py": 338,
+          "w": 568,
+          "h": 303,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 2,
+      "slug": "img_2648",
+      "display_title": "An (Khung Nhỏ Để Bàn)",
+      "calligraphy_text": "An",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 15,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 18,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "custom",
+      "selling_price_vnd": 110000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2648__primary.webp",
+      "alt_webp": "web-ready/img_2648__alt.webp",
+      "cutout_webp": "web-ready/img_2648__cutout.webp",
+      "cutout_size_px": [
+        1077,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 64.9,
+        "alt": 113.4,
+        "cutout": 251.8
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 620,
+          "w": 252,
+          "h": 328,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 600,
+          "w": 252,
+          "h": 328,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 3,
+      "slug": "img_2649",
+      "display_title": "Lộc — Phúc Sinh Phú Quý",
+      "calligraphy_text": "Lộc",
+      "sub_text_meaning": "Phúc sinh phú quý gia đình thịnh / Lộc tấn vinh hoa tử tôn hưng",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 80,
+      "inner_height_cm": 40,
+      "outer_est_width_cm": 86,
+      "outer_est_height_cm": 46,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 1600000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_living_room_sofa",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2649__primary.webp",
+      "alt_webp": "web-ready/img_2649__alt.webp",
+      "cutout_webp": "web-ready/img_2649__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        895
+      ],
+      "sizes_kb": {
+        "primary": 121.8,
+        "alt": 126.6,
+        "cutout": 211.3
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 556,
+          "py": 334,
+          "w": 489,
+          "h": 312,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 536,
+          "py": 306,
+          "w": 527,
+          "h": 337,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 4,
+      "slug": "img_2650",
+      "display_title": "An — Tặng Người Một Đóa Hoa Tâm",
+      "calligraphy_text": "An",
+      "sub_text_meaning": "Tặng người một đóa hoa Tâm / Mỗi khi thức giấc mỉm cười an yên",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 68,
+      "inner_height_cm": 32,
+      "outer_est_width_cm": 74,
+      "outer_est_height_cm": 38,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 1000000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_living_room_sofa",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2650__primary.webp",
+      "alt_webp": "web-ready/img_2650__alt.webp",
+      "cutout_webp": "web-ready/img_2650__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        761
+      ],
+      "sizes_kb": {
+        "primary": 108.0,
+        "alt": 112.5,
+        "cutout": 145.1
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 590,
+          "py": 376,
+          "w": 420,
+          "h": 228,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 573,
+          "py": 352,
+          "w": 454,
+          "h": 247,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 5,
+      "slug": "img_2651",
+      "display_title": "An — Tâm An Vạn Sự An",
+      "calligraphy_text": "An",
+      "sub_text_meaning": "Tâm an vạn sự an / Tâm bình thế giới bình",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "L",
+      "inner_width_cm": 54,
+      "inner_height_cm": 40,
+      "outer_est_width_cm": 60,
+      "outer_est_height_cm": 46,
+      "material": "giay_bo_thuong",
+      "frame_style": "classic_ornate",
+      "frame_color": "custom",
+      "selling_price_vnd": 700000,
+      "use_in_visualizer": "yes",
+      "display_group": "mid_square_vertical",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_living_room_sofa",
+      "primary_webp": "web-ready/img_2651__primary.webp",
+      "alt_webp": "web-ready/img_2651__alt.webp",
+      "cutout_webp": "web-ready/img_2651__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        1076
+      ],
+      "sizes_kb": {
+        "primary": 116.0,
+        "alt": 113.3,
+        "cutout": 290.4
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 616,
+          "py": 334,
+          "w": 368,
+          "h": 283,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 630,
+          "py": 359,
+          "w": 341,
+          "h": 262,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 6,
+      "slug": "img_2652",
+      "display_title": "Thuận — Khai Cát Vận",
+      "calligraphy_text": "Thuận",
+      "sub_text_meaning": "Thuận thiên ứng thời khai cát vận",
+      "has_question_mark": false,
+      "occasion_category": "khai_truong",
+      "orientation": "horizontal",
+      "size_code": "L",
+      "inner_width_cm": 54,
+      "inner_height_cm": 40,
+      "outer_est_width_cm": 60,
+      "outer_est_height_cm": 46,
+      "material": "giay_bo_nhu",
+      "frame_style": "classic_ornate",
+      "frame_color": "custom",
+      "selling_price_vnd": 700000,
+      "use_in_visualizer": "yes",
+      "display_group": "mid_square_vertical",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_office_opening",
+      "primary_webp": "web-ready/img_2652__primary.webp",
+      "alt_webp": "web-ready/img_2652__alt.webp",
+      "cutout_webp": "web-ready/img_2652__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        1075
+      ],
+      "sizes_kb": {
+        "primary": 113.9,
+        "alt": 98.7,
+        "cutout": 349.0
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 616,
+          "py": 334,
+          "w": 368,
+          "h": 283,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 635,
+          "py": 388,
+          "w": 330,
+          "h": 253,
+          "px_per_cm": 5.5,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      },
+      "occasion_tags": [
+        "khai_truong",
+        "trang_tri"
+      ]
+    },
+    {
+      "stt": 7,
+      "slug": "img_2653",
+      "display_title": "Gia Đình — Vạn Sự Bình An",
+      "calligraphy_text": "Gia Đình",
+      "sub_text_meaning": "Gia đình vạn sự bình an / Tài vô lộc đến / Phúc duyên tràn đầy",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 77,
+      "inner_height_cm": 45,
+      "outer_est_width_cm": 83,
+      "outer_est_height_cm": 51,
+      "material": "giay_bo_thuong",
+      "frame_style": "classic_ornate",
+      "frame_color": "den",
+      "selling_price_vnd": 1800000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_living_room_sofa",
+      "primary_webp": "web-ready/img_2653__primary.webp",
+      "alt_webp": "web-ready/img_2653__alt.webp",
+      "cutout_webp": "web-ready/img_2653__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        850
+      ],
+      "sizes_kb": {
+        "primary": 137.8,
+        "alt": 132.2,
+        "cutout": 315.6
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 546,
+          "py": 320,
+          "w": 509,
+          "h": 309,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 564,
+          "py": 346,
+          "w": 472,
+          "h": 287,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 8,
+      "slug": "img_2654",
+      "display_title": "Cha Mẹ — Bóng Mát & Điểm Tựa",
+      "calligraphy_text": "Cha Mẹ",
+      "sub_text_meaning": "Cha là bóng mát giữa trời / Mẹ là điểm tựa muôn đời của con",
+      "has_question_mark": false,
+      "occasion_category": "tri_an",
+      "orientation": "vertical",
+      "size_code": "XL",
+      "inner_width_cm": 40,
+      "inner_height_cm": 72,
+      "outer_est_width_cm": 46,
+      "outer_est_height_cm": 78,
+      "material": "giay_bo_thuong",
+      "frame_style": "classic_ornate",
+      "frame_color": "vang",
+      "selling_price_vnd": 900000,
+      "use_in_visualizer": "yes",
+      "display_group": "mid_square_vertical",
+      "primary_bg": "bg_hallway_scroll",
+      "alt_bg": "bg_gallery_wall_clean",
+      "primary_webp": "web-ready/img_2654__primary.webp",
+      "alt_webp": "web-ready/img_2654__alt.webp",
+      "cutout_webp": "web-ready/img_2654__cutout.webp",
+      "cutout_size_px": [
+        1002,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 155.9,
+        "alt": 103.6,
+        "cutout": 348.1
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 391,
+          "py": 378,
+          "w": 418,
+          "h": 584,
+          "px_per_cm": 8.218,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 574,
+          "py": 194,
+          "w": 453,
+          "h": 633,
+          "px_per_cm": 8.889,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 9,
+      "slug": "img_2655",
+      "display_title": "Phật — Buông Đi Lời Nói Sắc Gai",
+      "calligraphy_text": "Phật",
+      "sub_text_meaning": "Buông đi lời nói sắc gai / Để nghe lòng nhẹ như ai vừa cười",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 46,
+      "inner_height_cm": 46,
+      "outer_est_width_cm": 52,
+      "outer_est_height_cm": 52,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 800000,
+      "use_in_visualizer": "yes",
+      "display_group": "mid_square_vertical",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_gallery_wall_clean",
+      "primary_webp": "web-ready/img_2655__primary.webp",
+      "alt_webp": "web-ready/img_2655__alt.webp",
+      "cutout_webp": "web-ready/img_2655__cutout.webp",
+      "cutout_size_px": [
+        1398,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 118.8,
+        "alt": 80.5,
+        "cutout": 386.6
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 640,
+          "py": 316,
+          "w": 319,
+          "h": 319,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 569,
+          "py": 278,
+          "w": 462,
+          "h": 463,
+          "px_per_cm": 8.889,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 10,
+      "slug": "img_2656",
+      "display_title": "Tân gia — Sơn Thủy Hữu Tình",
+      "calligraphy_text": "Tân gia",
+      "sub_text_meaning": "Tân gia tân phúc tân phú quý/ Tấn tài tấn lộc tấn bình an",
+      "has_question_mark": false,
+      "occasion_category": "tan_gia",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 90,
+      "inner_height_cm": 35,
+      "outer_est_width_cm": 96,
+      "outer_est_height_cm": 41,
+      "material": "giay_bo_thuong",
+      "frame_style": "classic_ornate",
+      "frame_color": "vang",
+      "selling_price_vnd": 900000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_office_opening",
+      "primary_webp": "web-ready/img_2656__primary.webp",
+      "alt_webp": "web-ready/img_2656__alt.webp",
+      "cutout_webp": "web-ready/img_2656__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        595
+      ],
+      "sizes_kb": {
+        "primary": 132.8,
+        "alt": 114.3,
+        "cutout": 196.5
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 506,
+          "py": 350,
+          "w": 589,
+          "h": 250,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 536,
+          "py": 403,
+          "w": 528,
+          "h": 224,
+          "px_per_cm": 5.5,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 11,
+      "slug": "img_2657",
+      "display_title": "Lộc — Hoa Mai Vàng (Khổ Vuông)",
+      "calligraphy_text": "Lộc",
+      "sub_text_meaning": "Lộc tấn vinh hoa tử tôn hưng",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 46,
+      "inner_height_cm": 46,
+      "outer_est_width_cm": 52,
+      "outer_est_height_cm": 52,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 800000,
+      "use_in_visualizer": "yes",
+      "display_group": "mid_square_vertical",
+      "primary_bg": "bg_living_room_sofa",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2657__primary.webp",
+      "alt_webp": "web-ready/img_2657__alt.webp",
+      "cutout_webp": "web-ready/img_2657__cutout.webp",
+      "cutout_size_px": [
+        1393,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 110.3,
+        "alt": 112.7,
+        "cutout": 242.3
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 652,
+          "py": 342,
+          "w": 295,
+          "h": 296,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 640,
+          "py": 314,
+          "w": 319,
+          "h": 321,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 12,
+      "slug": "img_2658",
+      "display_title": "Hộp Gỗ & Chú Tiểu — Tự Tại",
+      "calligraphy_text": "Tự tại",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "khac",
+      "orientation": "horizontal",
+      "size_code": "ITEM",
+      "inner_width_cm": 11,
+      "inner_height_cm": 11,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 14,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "vang",
+      "selling_price_vnd": 160000,
+      "use_in_visualizer": "no",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2658__primary.webp",
+      "alt_webp": "web-ready/img_2658__alt.webp",
+      "cutout_webp": "web-ready/img_2658__cutout.webp",
+      "cutout_size_px": [
+        1398,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 55.2,
+        "alt": 104.0,
+        "cutout": 158.8
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 696,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 676,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 13,
+      "slug": "img_2659",
+      "display_title": "An Yên — Đóa Hoa Tâm (Hoa Sen Vàng)",
+      "calligraphy_text": "An Yên",
+      "sub_text_meaning": "Tặng người một đóa hoa Tâm / Mỗi khi thức giấc mỉm cười An Yên",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 75,
+      "inner_height_cm": 60,
+      "outer_est_width_cm": 81,
+      "outer_est_height_cm": 66,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 1000000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_living_room_sofa",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2659__primary.webp",
+      "alt_webp": "web-ready/img_2659__alt.webp",
+      "cutout_webp": "web-ready/img_2659__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        1206
+      ],
+      "sizes_kb": {
+        "primary": 113.1,
+        "alt": 114.8,
+        "cutout": 163.6
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 570,
+          "py": 292,
+          "w": 460,
+          "h": 396,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 552,
+          "py": 261,
+          "w": 497,
+          "h": 428,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 14,
+      "slug": "img_2660",
+      "display_title": "Như Ý (Khung Vuông Trắng Để Bàn)",
+      "calligraphy_text": "Như Ý",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 11,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 14,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "trang",
+      "selling_price_vnd": 100000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2660__primary.webp",
+      "alt_webp": "web-ready/img_2660__alt.webp",
+      "cutout_webp": "web-ready/img_2660__cutout.webp",
+      "cutout_size_px": [
+        1398,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 59.4,
+        "alt": 108.7,
+        "cutout": 183.5
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 696,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 676,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 15,
+      "slug": "img_2661",
+      "display_title": "Cát Tường (Đính Lá Bồ Đề Ánh Vàng)",
+      "calligraphy_text": "Cát tường",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 15,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 18,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "custom",
+      "selling_price_vnd": 110000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2661__primary.webp",
+      "alt_webp": "web-ready/img_2661__alt.webp",
+      "cutout_webp": "web-ready/img_2661__cutout.webp",
+      "cutout_size_px": [
+        1095,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 66.0,
+        "alt": 114.8,
+        "cutout": 268.3
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 626,
+          "w": 252,
+          "h": 322,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 606,
+          "w": 252,
+          "h": 322,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 16,
+      "slug": "img_2662",
+      "display_title": "Hiểu và Thương (Khung Nhỏ Trắng)",
+      "calligraphy_text": "Hiểu và Thương",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 15,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 18,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "trang",
+      "selling_price_vnd": 110000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2662__primary.webp",
+      "alt_webp": "web-ready/img_2662__alt.webp",
+      "cutout_webp": "web-ready/img_2662__cutout.webp",
+      "cutout_size_px": [
+        1083,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 61.4,
+        "alt": 110.3,
+        "cutout": 188.1
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 622,
+          "w": 252,
+          "h": 326,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 602,
+          "w": 252,
+          "h": 326,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 17,
+      "slug": "img_2663",
+      "display_title": "Duyên (Khung Vuông Trắng Để Bàn)",
+      "calligraphy_text": "Duyên",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 11,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 14,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "trang",
+      "selling_price_vnd": 100000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2663__primary.webp",
+      "alt_webp": "web-ready/img_2663__alt.webp",
+      "cutout_webp": "web-ready/img_2663__cutout.webp",
+      "cutout_size_px": [
+        1398,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 59.6,
+        "alt": 108.8,
+        "cutout": 227.7
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 696,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 676,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 18,
+      "slug": "img_2664",
+      "display_title": "An Lành (Khung Vuông Trắng Để Bàn)",
+      "calligraphy_text": "An Lành",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "S",
+      "inner_width_cm": 11,
+      "inner_height_cm": 11,
+      "outer_est_width_cm": 14,
+      "outer_est_height_cm": 14,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "trang",
+      "selling_price_vnd": 100000,
+      "use_in_visualizer": "yes",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2664__primary.webp",
+      "alt_webp": "web-ready/img_2664__alt.webp",
+      "cutout_webp": "web-ready/img_2664__cutout.webp",
+      "cutout_size_px": [
+        1398,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 58.1,
+        "alt": 107.5,
+        "cutout": 208.5
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 654,
+          "py": 696,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 659,
+          "py": 676,
+          "w": 252,
+          "h": 252,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 19,
+      "slug": "img_2665",
+      "display_title": "Hộp Gỗ & Chú Tiểu — Mỉm Cười",
+      "calligraphy_text": "Mỉm Cười",
+      "sub_text_meaning": "Thức dậy mỉm miệng cười / Hai bốn giờ tinh khôi / Xin nguyện sống trọn vẹn / Mắt thương nhìn cuộc đời.",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 42,
+      "inner_height_cm": 21,
+      "outer_est_width_cm": 45,
+      "outer_est_height_cm": 24,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "vang",
+      "selling_price_vnd": 350000,
+      "use_in_visualizer": "no",
+      "display_group": "tabletop_box",
+      "primary_bg": "bg_desk_tabletop",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2665__primary.webp",
+      "alt_webp": "web-ready/img_2665__alt.webp",
+      "cutout_webp": "web-ready/img_2665__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        876
+      ],
+      "sizes_kb": {
+        "primary": 103.5,
+        "alt": 140.4,
+        "cutout": 161.8
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 375,
+          "py": 441,
+          "w": 810,
+          "h": 507,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": null
+        },
+        "alt": {
+          "px": 380,
+          "py": 421,
+          "w": 810,
+          "h": 507,
+          "px_per_cm": 18.0,
+          "mode": "tabletop_rest",
+          "is_closeup_crop": false,
+          "bg_rendered": "bg_tea_tabletop_zen"
+        }
+      }
+    },
+    {
+      "stt": 20,
+      "slug": "img_2666",
+      "display_title": "Tâm — Hoa Sen & Trúc Xanh (Khung Trắng Cổ Điển)",
+      "calligraphy_text": "Tâm",
+      "sub_text_meaning": "Hồng phúc ân tình lưu sáng mãi/ Tâm thành nghĩa trọng vững bền lâu",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 90,
+      "inner_height_cm": 35,
+      "outer_est_width_cm": 96,
+      "outer_est_height_cm": 41,
+      "material": "giay_bo_thuong",
+      "frame_style": "classic_ornate",
+      "frame_color": "trang",
+      "selling_price_vnd": 900000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_living_room_sofa",
+      "alt_bg": "bg_tea_room_zen",
+      "primary_webp": "web-ready/img_2666__primary.webp",
+      "alt_webp": "web-ready/img_2666__alt.webp",
+      "cutout_webp": "web-ready/img_2666__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        607
+      ],
+      "sizes_kb": {
+        "primary": 120.9,
+        "alt": 125.7,
+        "cutout": 205.2
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 528,
+          "py": 372,
+          "w": 545,
+          "h": 236,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 506,
+          "py": 347,
+          "w": 589,
+          "h": 256,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 21,
+      "slug": "tam",
+      "display_title": "Tâm — Chữ Tâm Độc Tự Thế Mà Hay",
+      "calligraphy_text": "Tâm",
+      "sub_text_meaning": "Chữ Tâm độc tự thế mà hay / Thành bại nên hư bởi chữ này / Tuổi trẻ gắng rèn già cố giữ / Cuộc đời gói trọn cả vào đây!",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "horizontal",
+      "size_code": "CUSTOM",
+      "inner_width_cm": 96,
+      "inner_height_cm": 59,
+      "outer_est_width_cm": 102,
+      "outer_est_height_cm": 65,
+      "material": "giay_bo_thuong",
+      "frame_style": "modern_wood",
+      "frame_color": "den",
+      "selling_price_vnd": 2500000,
+      "use_in_visualizer": "yes",
+      "display_group": "wide_horizontal",
+      "primary_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_living_room_sofa",
+      "primary_webp": "web-ready/tam__primary.webp",
+      "alt_webp": "web-ready/tam__alt.webp",
+      "cutout_webp": "web-ready/tam__cutout.webp",
+      "cutout_size_px": [
+        1400,
+        919
+      ],
+      "sizes_kb": {
+        "primary": 125.4,
+        "alt": 123.4,
+        "cutout": 169.4
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 487,
+          "py": 270,
+          "w": 626,
+          "h": 411,
+          "px_per_cm": 6.133,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 510,
+          "py": 300,
+          "w": 580,
+          "h": 381,
+          "px_per_cm": 5.682,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 22,
+      "slug": "truc_boi_lua_01_tam_do",
+      "display_title": "Trục Bồi Lụa Đỏ — Tâm (Hoa Sen)",
+      "calligraphy_text": "Tâm",
+      "sub_text_meaning": "An vạn sự an",
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "TRUC_BOI",
+      "inner_width_cm": 30,
+      "inner_height_cm": 80,
+      "outer_est_width_cm": 30,
+      "outer_est_height_cm": 80,
+      "material": "truc_boi_vai",
+      "frame_style": "unframed",
+      "frame_color": "none",
+      "selling_price_vnd": 200000,
+      "use_in_visualizer": "yes",
+      "display_group": "silk_scroll",
+      "primary_bg": "bg_hallway_scroll",
+      "alt_bg": "bg_gallery_wall_clean",
+      "primary_webp": "web-ready/truc_boi_lua_01_tam_do__primary.webp",
+      "alt_webp": "web-ready/truc_boi_lua_01_tam_do__alt.webp",
+      "cutout_webp": "web-ready/truc_boi_lua_01_tam_do__cutout.webp",
+      "cutout_size_px": [
+        729,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 113.6,
+        "alt": 55.3,
+        "cutout": 81.9
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 429,
+          "py": 342,
+          "w": 342,
+          "h": 657,
+          "px_per_cm": 8.218,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 615,
+          "py": 154,
+          "w": 370,
+          "h": 711,
+          "px_per_cm": 8.889,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 23,
+      "slug": "truc_boi_lua_02_phoi_nau_maudon",
+      "display_title": "Trục Bồi Lụa Nâu Đồng — Phôi Hoa Mẫu Đơn",
+      "calligraphy_text": "(Phôi trống — đặt viết chữ theo yêu cầu)",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "TRUC_BOI",
+      "inner_width_cm": 30,
+      "inner_height_cm": 80,
+      "outer_est_width_cm": 30,
+      "outer_est_height_cm": 80,
+      "material": "truc_boi_vai",
+      "frame_style": "unframed",
+      "frame_color": "none",
+      "selling_price_vnd": 200000,
+      "use_in_visualizer": "yes",
+      "display_group": "silk_scroll",
+      "primary_bg": "bg_hallway_scroll",
+      "alt_bg": "bg_gallery_wall_clean",
+      "primary_webp": "web-ready/truc_boi_lua_02_phoi_nau_maudon__primary.webp",
+      "alt_webp": "web-ready/truc_boi_lua_02_phoi_nau_maudon__alt.webp",
+      "cutout_webp": "web-ready/truc_boi_lua_02_phoi_nau_maudon__cutout.webp",
+      "cutout_size_px": [
+        758,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 120.9,
+        "alt": 62.9,
+        "cutout": 107.5
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 422,
+          "py": 342,
+          "w": 356,
+          "h": 657,
+          "px_per_cm": 8.218,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 608,
+          "py": 154,
+          "w": 385,
+          "h": 711,
+          "px_per_cm": 8.889,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    },
+    {
+      "stt": 24,
+      "slug": "truc_boi_lua_03_phoi_vangkem_sendo",
+      "display_title": "Trục Bồi Lụa Vàng Kem — Phôi Hoa Sen Đỏ",
+      "calligraphy_text": "(Phôi trống — đặt viết chữ theo yêu cầu)",
+      "sub_text_meaning": null,
+      "has_question_mark": false,
+      "occasion_category": "trang_tri",
+      "orientation": "vertical",
+      "size_code": "TRUC_BOI",
+      "inner_width_cm": 30,
+      "inner_height_cm": 80,
+      "outer_est_width_cm": 30,
+      "outer_est_height_cm": 80,
+      "material": "truc_boi_vai",
+      "frame_style": "unframed",
+      "frame_color": "none",
+      "selling_price_vnd": 200000,
+      "use_in_visualizer": "yes",
+      "display_group": "silk_scroll",
+      "primary_bg": "bg_hallway_scroll",
+      "alt_bg": "bg_gallery_wall_clean",
+      "primary_webp": "web-ready/truc_boi_lua_03_phoi_vangkem_sendo__primary.webp",
+      "alt_webp": "web-ready/truc_boi_lua_03_phoi_vangkem_sendo__alt.webp",
+      "cutout_webp": "web-ready/truc_boi_lua_03_phoi_vangkem_sendo__cutout.webp",
+      "cutout_size_px": [
+        752,
+        1400
+      ],
+      "sizes_kb": {
+        "primary": 111.6,
+        "alt": 52.9,
+        "cutout": 74.5
+      },
+      "render_boxes": {
+        "primary": {
+          "px": 424,
+          "py": 342,
+          "w": 353,
+          "h": 657,
+          "px_per_cm": 8.218,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        },
+        "alt": {
+          "px": 609,
+          "py": 154,
+          "w": 382,
+          "h": 711,
+          "px_per_cm": 8.889,
+          "mode": "wall_center",
+          "is_closeup_crop": false
+        }
+      }
+    }
+  ],
+  "visualizer_yes_count": 22,
+  "phase1_web_decisions": {
+    "visualizer_policy": "1A_22_of_24_yes_exclude_2_tabletop_chutieu_boxes",
+    "catalog_small_items_policy": "2A_24_real_photos_only_lien_giay_in_configurator",
+    "insights_chapter1_policy": "3A_real_analytics_engine_json_plus_pending_m3_scaffold",
+    "admin_ops_sandbox_policy": "4A_include_3_role_sandbox_ops_panel_tentative"
+  }
+}

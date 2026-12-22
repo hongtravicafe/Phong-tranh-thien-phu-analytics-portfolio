@@ -1,0 +1,12 @@
+# Core runtime & verification (all installed & verified on Python 3.13)
+numpy>=2.0.0
+pandas>=2.2.0
+scipy>=1.13.0
+pyyaml>=6.0.0
+pytest>=8.0.0
+
+# Optional: Live PostgreSQL 16 Docker connection
+# psycopg[binary]>=3.2.0
+
+# Optional: Live LLM mode for Mini-MOAT Text-to-SQL (offline semantic_baseline needs 0 extra deps)
+# openai>=1.50.0
