@@ -107,7 +107,7 @@ export function EventInspectorDrawer() {
         type="button"
         onClick={toggleInspector}
         aria-label="Mở Live Event Inspector"
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2.5 rounded-full border border-ink/20 bg-ink px-4 py-2.5 text-xs font-medium text-ricePaper shadow-lg transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-sealVermilion/50 sm:bottom-5 sm:right-5"
+        className="fixed bottom-4 right-4 z-40 hidden items-center gap-2.5 rounded-full border border-ink/20 bg-ink px-4 py-2.5 text-xs font-medium text-ricePaper shadow-lg transition hover:bg-ink/90 focus:outline-none focus:ring-2 focus:ring-sealVermilion/50 md:flex sm:bottom-5 sm:right-5"
       >
         <Activity className="h-4 w-4 text-parchment" />
         <span className="hidden sm:inline">Event Inspector</span>

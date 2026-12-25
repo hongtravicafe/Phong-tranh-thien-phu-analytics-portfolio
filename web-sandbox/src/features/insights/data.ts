@@ -10,6 +10,7 @@ export const olistSummary = olistJson;
 export const dailyDq = dailyDqJson;
 export const abTestSummary = abTestJson;
 export const miniMoatEval = miniMoatEvalJson;
+export const miniMoatExtended6 = miniMoatEvalJson.extended_robustness_6;
 export const evalSet30 = evalSet30Json;
 
 export type EvalTierFilter = 'ALL' | 'Easy' | 'Medium' | 'Hard' | 'Adversarial';

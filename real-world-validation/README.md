@@ -1,6 +1,6 @@
 # `real-world-validation/` — Chương 1: Khám Phá Điểm Đau Thị Trường Thật (GA4 + Olist)
 
-Thư mục này là **Chương 1 trong mạch kể chuyện 4 Chương** cho CV **MoMo Data Analyst (Q4/2027)**: dùng **2 bộ dữ liệu E-commerce thật 100% ngoài thị trường** để làm sạch dữ liệu bẩn thực tế và rút ra các **điểm đau (pain points) thực nghiệm** làm cơ sở thiết kế cho hệ thống Thiên Phú ở Chương 2–4:
+Thư mục này là **Chương 1 trong mạch kể chuyện 4 Chương** cho **Product & Data Analytics Portfolio**: dùng **2 bộ dữ liệu E-commerce thật 100% ngoài thị trường** để làm sạch dữ liệu bẩn thực tế và rút ra các **điểm đau (pain points) thực nghiệm** làm cơ sở thiết kế cho hệ thống Thiên Phú ở Chương 2–4:
 
 - **GA4 Google Merchandise Store (BigQuery Public Events):** Bao phủ **nửa đầu phễu (Pre-purchase / Clickstream)**: tỷ lệ xem → giỏ hàng → checkout → mua theo thiết bị (`Mobile` vs `Desktop`), nguồn traffic và `7d/30d` Web Return Retention.
 - **Olist Brazilian E-Commerce (~100k đơn thật):** Bao phủ **nửa sau phễu (Post-purchase / Fulfillment / Risk)**: thời gian duyệt & giao hàng so với cam kết (**SLA Delivery Delay Cliff**), phương thức thanh toán & AOV lệch đuôi dài, hủy đơn, đánh giá 1–5⭐ và tỷ lệ mua lặp (`customer_unique_id`). *(Lưu ý kỹ thuật: Olist bắt đầu từ lúc tạo đơn nên **không có dữ liệu hàng tồn kho / HTK**.)*

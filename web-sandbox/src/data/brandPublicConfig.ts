@@ -4,8 +4,9 @@ export const BRAND_PUBLIC_CONFIG = {
   brandName: 'Phòng tranh thư pháp Thiên Phú',
   shortName: 'Thiên Phú',
   sealText: 'Thiên Đức',
-  maskedPhone: '0900 xxx xxx',
+  maskedPhone: 'Demo phi thương mại · Không nhận đơn thật',
   maskedAddress: 'TP.HCM — Non-Commercial Sandbox',
+  githubRepoUrl: 'https://github.com/hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio',
   bannerText:
     'Non-Commercial Portfolio & Analytics Sandbox — Không thu tiền thật / 0 byte PII rời trình duyệt',
   dimensionRuleNote:

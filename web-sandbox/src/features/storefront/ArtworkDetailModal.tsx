@@ -18,6 +18,7 @@ import {
   getArtworkWebpForTone,
   resolveAssetUrl,
 } from '../../data/brandPublicConfig';
+import { CrossfadeImage } from '../../components/CrossfadeImage';
 import { eventBus } from '../../lib/eventBus';
 import { formatVnd } from '../../lib/pricing';
 import { useGalleryTone } from '../../lib/storage';
@@ -123,26 +124,37 @@ export function ArtworkDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/70 p-0 backdrop-blur-sm md:items-center md:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="artwork-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-cloudBorder bg-ricePaper shadow-2xl lg:flex-row"
+        className="tp-bottom-sheet-in relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl rounded-b-none border border-cloudBorder bg-ricePaper shadow-2xl md:max-h-[92vh] md:max-w-5xl md:rounded-3xl lg:flex-row"
         onClick={(event) => event.stopPropagation()}
       >
+        {/* Mobile Bottom Sheet Handle */}
+        <div
+          aria-hidden="true"
+          className="flex shrink-0 justify-center bg-[#EDE6D8] pb-1 pt-2.5 md:hidden"
+        >
+          <span className="h-1 w-10 rounded-full bg-ink/25" />
+        </div>
+
         {/* Close Button */}
         <button
           ref={closeButtonRef}
           type="button"
           onClick={onClose}
           aria-label="Đóng cửa sổ chi tiết"
-          className="absolute right-3.5 top-3.5 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-cloudBorder bg-ricePaper/95 text-ink shadow-sm transition hover:bg-ink hover:text-ricePaper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sealVermilion"
+          className="absolute right-3.5 top-3.5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-cloudBorder bg-ricePaper/95 text-ink shadow-sm transition hover:bg-ink hover:text-ricePaper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sealVermilion md:h-9 md:w-9"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
+
+        {/* Scrollable inner wrapper on mobile so image + details flow smoothly */}
+        <div className="flex flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
 
         {/* Left: Visual Preview Pane */}
         <div className="flex flex-col justify-between border-b border-cloudBorder bg-[#EDE6D8] p-4 sm:p-6 lg:w-[56%] lg:border-b-0 lg:border-r">
@@ -176,7 +188,7 @@ export function ArtworkDetailModal({
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                Tách nền RGBA
+                Ảnh tách nền
               </button>
             </div>
 
@@ -191,19 +203,19 @@ export function ArtworkDetailModal({
             }`}
           >
             {viewMode === 'room' ? (
-              <img
-                key={`${artwork.slug}-modal-${tone}`}
+              <CrossfadeImage
                 src={roomImageUrl}
                 alt={artwork.display_title}
                 width={1600}
                 height={1200}
                 decoding="async"
-                className="h-full w-full object-cover"
+                durationMs={300}
+                imgClassName="h-full w-full object-cover"
               />
             ) : (
               <img
                 src={cutoutUrl}
-                alt={`${artwork.display_title} — ảnh tách nền RGBA`}
+                alt={`${artwork.display_title} — ảnh tách nền`}
                 width={artwork.cutout_size_px[0]}
                 height={artwork.cutout_size_px[1]}
                 decoding="async"
@@ -225,7 +237,7 @@ export function ArtworkDetailModal({
                 ? tone === 'bright_minimalist'
                   ? 'Đang xem: Tông 1 — Sáng Tối Giản (ảnh WebP đã căn tỷ lệ cm)'
                   : 'Đang xem: Tông 2 — Phòng Trà Á Đông (ảnh WebP đã căn tỷ lệ cm)'
-                : `Ảnh cutout RGBA ${artwork.cutout_size_px[0]}×${artwork.cutout_size_px[1]} px · ${artwork.sizes_kb.cutout} KB`}
+                : `Ảnh tách nền ${artwork.cutout_size_px[0]}×${artwork.cutout_size_px[1]} px · ${artwork.sizes_kb.cutout} KB`}
             </span>
             <span className="hidden font-medium text-ink/70 sm:inline">
               Mã: {artwork.slug}
@@ -389,11 +401,12 @@ export function ArtworkDetailModal({
                 </button>
                 <p className="mt-1.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-ink/75">
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sealVermilion" aria-hidden="true" />
-                  Chính sách 1A: Hộp gỗ chú tiểu để bàn 3D không áp dụng ướm phẳng 2D lên tường.
+                  Lưu ý trưng bày: Hộp gỗ chú tiểu để bàn 3D không áp dụng ướm phẳng 2D lên tường.
                 </p>
               </div>
             )}
           </div>
+        </div>
         </div>
       </div>
     </div>

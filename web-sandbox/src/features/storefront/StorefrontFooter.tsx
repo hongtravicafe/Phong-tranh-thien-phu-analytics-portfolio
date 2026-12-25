@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, ShieldCheck, Truck } from 'lucide-react';
+import { Clock, ExternalLink, ShieldCheck, Truck } from 'lucide-react';
 import { BRAND_PUBLIC_CONFIG } from '../../data/brandPublicConfig';
 import {
   formatVnd,
@@ -52,10 +52,20 @@ export function StorefrontFooter() {
               và thử nghiệm phân tích sản phẩm end-to-end.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-parchment">
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-parchment">
               <span>{BRAND_PUBLIC_CONFIG.maskedPhone}</span>
               <span aria-hidden="true">•</span>
               <span>{BRAND_PUBLIC_CONFIG.maskedAddress}</span>
+              <span aria-hidden="true">•</span>
+              <a
+                href={BRAND_PUBLIC_CONFIG.githubRepoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 underline decoration-parchment/50 underline-offset-4 transition-colors hover:text-ricePaper hover:decoration-ricePaper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-parchment"
+              >
+                Mã nguồn &amp; Phương pháp
+                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+              </a>
             </div>
           </div>
 

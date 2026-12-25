@@ -1,6 +1,6 @@
 # Daily Data Quality, Zero-PII & Anomaly Report (Thiên Phú Sandbox)
 
-- **Run timestamp (UTC):** `2026-12-14T05:53:10.562677+00:00`
+- **Run timestamp (UTC):** `2026-12-25T00:04:41.812945+00:00`
 - **Dataset Volume:** `118,053` web events | `44,078` sessions | `3,346` orders | Realized Revenue: `2,630,340,000 VNĐ`
 
 ## 1. Core Data Quality & Security Gates

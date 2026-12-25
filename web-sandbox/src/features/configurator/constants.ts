@@ -71,7 +71,7 @@ export const CUSTOM_SIZE_OPTIONS: Array<{
     shortLabel: 'Tự chọn cm',
     dimLabel: 'Kích thước theo yêu cầu',
     priceLabel: 'Chờ tư vấn',
-    note: 'Trạng thái pending_consultation',
+    note: 'Cần tư vấn báo giá riêng',
   },
 ];
 

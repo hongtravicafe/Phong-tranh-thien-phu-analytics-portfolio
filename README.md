@@ -1,50 +1,27 @@
-# Phòng Tranh Thư Pháp Thiên Phú — 4-Chapter End-to-End Product & Data Analytics Portfolio
+# Thiên Phú Calligraphy Gallery — Product & Data Analytics Portfolio
 
-> **Target Role:** MoMo Data Analyst — Data & AI Department  
-> **GitHub Repository:** [hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio](https://github.com/hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio)  
-> **Live Demo:** [https://phong-tranh-thien-phu-analytics-por.vercel.app](https://phong-tranh-thien-phu-analytics-por.vercel.app)
+### A four-chapter end-to-end case study
 
-[![Non-Commercial Sandbox](https://img.shields.io/badge/Mode-Non--Commercial%20Sandbox-181A1F?style=flat-square)](#0-zero-pii--non-commercial-declaration)
-[![Zero-PII](https://img.shields.io/badge/PII%20Exposure-0%20bytes-C8282B?style=flat-square)](#0-zero-pii--non-commercial-declaration)
-[![SQL Semantic Layer](https://img.shields.io/badge/Semantic%20Layer-14%20Metrics%20%7C%206%20Views-2F6F4E?style=flat-square)](#chương-2--zero-pii-web-sandbox--3-tier-postgres-warehouse)
-[![Mini-MOAT Eval](https://img.shields.io/badge/Text--to--SQL%20Eval-30%2F30%20Pass%20(100%25)-2F6F4E?style=flat-square)](#chương-4--safe-read-only-text-to-sql-ai-agent)
+**Target roles:** Data Analyst / Product Analyst — Fintech & E-commerce  
+**Live Demo:** [https://phong-tranh-thien-phu-analytics-por.vercel.app](https://phong-tranh-thien-phu-analytics-por.vercel.app) · **Repository:** [GitHub Public Portfolio](https://github.com/hongtravicafe/Phong-tranh-thien-phu-analytics-portfolio)
 
 ---
 
-## Live Interactive Demo Routes
+## Product Preview
 
-| Route | Module | What Recruiters & Hiring Managers Can Try |
-| :--- | :--- | :--- |
-| [`/`](https://phong-tranh-thien-phu-analytics-por.vercel.app/) | **Minimal Gallery** | Dual-Tone Rice Paper & Charcoal gallery showcasing `24` real calligraphy artworks (`79` WebP assets, `10.5 MB` bundle) |
-| [`/insights`](https://phong-tranh-thien-phu-analytics-por.vercel.app/insights) | **4-Chapter Analytics & AI Agent** | Real GA4 & Olist benchmarks, A/B Test Readouts, SRM/HTE visuals, and the interactive **Safe Read-Only Text-to-SQL Mini-MOAT** (`30`-question eval) |
-| [`/visualizer`](https://phong-tranh-thien-phu-analytics-por.vercel.app/visualizer) | **2D Room Visualizer** | Try `22` Visualizer-enabled RGBA/WebP calligraphy cutouts across `7` calibrated rooms with a 2-second Apple-style ruler |
-| [`/configure`](https://phong-tranh-thien-phu-analytics-por.vercel.app/configure) | **Real-Time Configurator** | Live pricing & size/frame configurator plus Blind-box RAM-only consent (`consent_timestamp`) flow |
-| [`/ops`](https://phong-tranh-thien-phu-analytics-por.vercel.app/ops) | **DQ, SRM & Ops Console** | Automated Data Quality checks, SRM anomaly log, duplicate webhook blocker, and monthly SLA capacity monitor |
-| [`/catalog`](https://phong-tranh-thien-phu-analytics-por.vercel.app/catalog) | **Filterable Catalog** | Browse artworks by occasion, orientation, frame style, and inner-glass dimension rule |
+| Mobile Gallery (`390×844`) | 2D Room Visualizer (2s Scale Calibration) | 4-Chapter Analytics Dashboard (`/insights`) |
+| :---: | :---: | :---: |
+| ![Mobile Gallery Home](docs/screenshots/mobile-home.png) | ![2D Room Visualizer](docs/screenshots/visualizer-2d.png) | ![Insights Dashboard](docs/screenshots/insights-dashboard.png) |
 
----
+## 20-Second Executive Summary
 
-## 0. Zero-PII & Non-Commercial Declaration
+- **Problem:** Online buyers of bespoke framed calligraphy hesitate over real wall scale, shipping damage, and delivery SLA delays — while portfolio analytics projects often suffer from circular reasoning ("mock data proving mock hypotheses").
+- **What I Built:** An interactive non-commercial web gallery (`web-sandbox/`) with 24 real photographed artworks, a 2D Room Visualizer with 2-second reference-object scale calibration, a 3-tier Zero-PII PostgreSQL star schema (`database/`), an adversarial experimentation lab (`analytics-engine/`), and a read-only Text-to-SQL agent hardened with `sqlglot` AST guardrails.
+- **Real Public Data (Chapter 1):** Grounded business pain points in **359,847 real GA4 BigQuery sessions** (92 days; Mobile 39.76% share, mature 30d web return 11.82%) and **99,441 real Olist orders** (SLA cliff: 4–7d late drops average review `4.294★ → 2.316★` and spikes 1★ reviews `6.59% → 53.02%`; true repeat rate `3.04%` via `customer_unique_id`). *Olist has no inventory/stock (HTK) table.*
+- **Simulated Sandbox Data (Chapters 2–4):** Built an 18-month Structural Causal Model (**Seed 2027**: `44,078` sessions, `118,053` `web_events`, `3,346` orders, `1.43% [31/2,162]` duplicate webhook retries, `3.52% [1,551]` null-UTM sessions) with 4 adversarial traps (SRM Safari bug, +646.3ms Mobile LCP penalty, session-level Simpson's Paradox HTE, and SLA >96h peak capacity cascade).
+- **How to Run & Live Demo:** Explore the live deployment at [https://phong-tranh-thien-phu-analytics-por.vercel.app](https://phong-tranh-thien-phu-analytics-por.vercel.app), inspect telemetry via the Header **Inspector** button, review operations via `/insights` → Sandbox Operations Demo, or run `pytest` & `npm run build` locally (commands below).
 
-- **100% Non-Commercial Sandbox:** `0` real transactions, `0` payment gateway calls, and `0` real customer orders leave the browser.
-- **Zero-PII Architecture:** `0` bytes of personal identifiers collected or stored. Public contact footer is strictly masked as **`0900 xxx xxx • TP.HCM — Non-Commercial Sandbox`**.
-- **Privacy & Business Boundaries Enforced Across SQL, ETL, and AI Agent:**
-  - **Revenue-only mode** (no COGS / net profit calculations exposed or fabricated).
-  - **Single-artisan schema** (no `artist_id` revenue split).
-  - **Blind-box portrait safety:** user photos remain RAM-only inside the browser; only `consent_timestamp` metadata is logged in the event payload.
-- **Anti-Bias Disclosure:** Real-world market insights come **strictly** from public datasets (Chapter 1: GA4 BigQuery & Kaggle Olist). Data engineering, statistical rigor (SRM, LCP guardrail, HTE/Simpson's Paradox), and Text-to-SQL safety are tested via an Adversarial SCM harness (Chapters 2–4). See [`METHODOLOGY_ANTI_BIAS.md`](./METHODOLOGY_ANTI_BIAS.md).
-
----
-
-## Executive Summary: 4-Chapter Storyline & Verified Metrics
-
-| Chapter | Folder | Core Question Answered | Key Verified Metrics |
-| :--- | :--- | :--- | :--- |
-| **Ch. 1A — Real Pre-Purchase Clickstream** | [`real-world-validation/`](./real-world-validation/) | What friction exists on real web funnels and mobile retention? | **GA4 Google Merchandise Store (92 days):** `359,847` sessions, `4,848` purchases (`1.35%` CR), `270,154` cohort users (`14` weekly cohorts), Desktop `58.02%` (`1.32%` CR) vs Mobile `39.76%` (`1.39%` CR, gap `-0.07pp`), mature Web Return `7d = 8.56%` & `30d = 11.82%`, holiday peak `2020-12-08` (`7,548` sessions). |
-| **Ch. 1B — Real Fulfillment & Post-Purchase** | [`real-world-validation/`](./real-world-validation/) | What breaks buyer trust, satisfaction, and repeat orders in real e-commerce? | **Olist Brazilian E-Commerce (`99,441` orders):** `96,470` delivered, `94,990` unique buyers (`customer_unique_id`), `1.24%` unfulfilled (`1,234`), `8.11%` late delivery (**SLA Cliff:** `4.294★` / `6.59%` 1★ on-time → `2.316★` / `53.02%` 1★ at 4–7d late → `1.709★` / `69.55%` 1★ at >14d late), Repeat `3.04%` overall (`1.31%` 30d, `2.03%` 90d), AOV Mean `160.27 BRL` vs Median `105.28 BRL` (`P95 449.49 BRL`). *No inventory / HTK table in Olist.* |
-| **Ch. 2 — Product & Data Warehouse** | [`web-sandbox/`](./web-sandbox/) + [`database/`](./database/) | How do we instrument Zero-PII events and model a governed analytics warehouse? | `24` real artworks, `22` Visualizer cutouts, `7` calibrated rooms, live `8`-event JSON Inspector; PostgreSQL `01`–`05` (`public`/`private` salted SHA-256 vault → `analytics.*` Star Schema → `14`-metric Semantic Layer across `6` views + `metrics_catalog.yaml`). |
-| **Ch. 3 — Adversarial SCM Lab & A/B Rigor** | [`analytics-engine/`](./analytics-engine/) | Can our ETL and experimentation stack catch real-world statistical & operational traps? | 18-month SCM lab: `118,053` `web_events`, `44,078` sessions, `3,346` orders, `2,630,340,000 VND` realized revenue. Caught **4 Traps**: SRM Safari cache bug (`p = 4.97e-5` → clean `p = 0.8443`), low-end Mobile LCP `+646.3ms` / bounce `+5.44pp` (`CONDITIONAL SHIP`), Simpson's Paradox/HTE New `-7.55pp` vs Returning `+7.10pp` (`TARGETED ROLLOUT`), `31` duplicate webhooks (`1.43%`), `3.52%` null UTM, & 3 overloaded peak months (`>120` cap, SLA `>96h` breach `18.34%–30.19%`). |
-| **Ch. 4 — Safe Read-Only AI Analyst** | [`analytics-engine/mini_moat/`](./analytics-engine/mini_moat/) | Can stakeholders query governed metrics safely in natural language? | `ai_analyst_readonly` (`SELECT` + `LIMIT` + `5s` timeout): **`100%` SQL Execution / `100%` Answer Accuracy / `100%` Safety Guardrail Pass Rate** across `30` eval questions (`25` analytical + `5` adversarial attacks blocked). |
+> **Non-Commercial & Zero-PII Declaration:** This portfolio sandbox processes no real payments and collects no customer names, phone numbers, emails, street addresses, or portrait uploads. The browser demo stores only anonymous identifiers (`anonymous_user_id`, `session_id`) in `localStorage`/`sessionStorage` to demonstrate live event telemetry. The sandbox generator uses **Deterministic Demo Pseudonymization** (a public salt strictly for reproducible synthetic Seed 2027 data); production deployments must load the secret salt from outside the repository (e.g., `private.app_secrets` or environment secrets).
 
 ---
 
@@ -52,205 +29,129 @@
 
 ```mermaid
 flowchart LR
-    subgraph CH1["Chapter 1: Real-World Anchor"]
-        GA4["GA4 BigQuery Public\n(359,847 sessions)"]
-        OLIST["Kaggle Olist\n(99,441 orders)"]
-    end
-
-    subgraph CH2["Chapter 2: Zero-PII Sandbox & Warehouse"]
-        WEB["React + Vite Web Sandbox\n(Gallery, Configurator, 2D Visualizer)"]
-        EVT["Live 8-Event JSON Inspector\n(RAM-only Blind-box Consent)"]
-        OLTP["Postgres OLTP + Private Vault\n(01-02 SQL, Salted SHA-256)"]
-        DW["Star Schema analytics.*\n(03 SQL)"]
-        SEM["Semantic Layer: 6 Views\n14 Metrics (04-05 SQL + YAML)"]
-    end
-
-    subgraph CH3["Chapter 3: Adversarial SCM Lab & CI"]
-        SCM["18-Month SCM Generator\n(4 Traps, 5x Power Scaling)"]
-        DQ["Automated DQ, SRM & SLA\n(GitHub Actions Daily Cron)"]
-        AB["A/B Readout & Decision Memo\n(Conditional / Targeted Rollout)"]
-    end
-
-    subgraph CH4["Chapter 4: Mini-MOAT AI Agent"]
-        AGENT["ai_analyst_readonly\n(SELECT + LIMIT + 5s timeout)"]
-        EVAL["30-Question Benchmark\n(25 Valid + 5 Adversarial)"]
-    end
-
-    GA4 -->|"Mobile & Retention Insights"| WEB
-    OLIST -->|"SLA Cliff & Payment Risk"| SCM
-    WEB --> EVT --> OLTP --> DW --> SEM
-    SCM --> DQ --> DW
-    SEM --> AB
-    SEM --> AGENT --> EVAL
-    AB --> WEB
-    EVAL --> WEB
+    C1["Chapter 1: Real Public Data\nGA4 BigQuery (359,847 sessions)\nOlist (99,441 orders)"] --> C2["Chapter 2: Gallery & Warehouse\nweb-sandbox/ + database/\n3-Tier Zero-PII Star Schema"]
+    C2 --> C3["Chapter 3: Adversarial SCM Lab\n44,078 sessions · 118,053 events\n3,346 orders (Seed 2027)"]
+    C3 --> C4["Chapter 4: Mini-MOAT Text-to-SQL\nsqlglot AST + Allowlist + Read-Only\nCore 30 + Extended Robustness 6"]
 ```
 
 ---
 
-## Detailed 4-Chapter Breakdown
+## Chapter 1 — Real-World Market Validation (`real-world-validation/`)
 
-### Chương 1 — Real Market Pain Discovery (`real-world-validation/`)
+*Data badge on live site: **Dữ liệu công khai thật · GA4 BigQuery & Olist***
 
-#### 1A. GA4 Google Merchandise Store (BigQuery Public Events, 92 days)
-Extracted via `UNNEST(event_params)` with composite session key `CONCAT(user_pseudo_id, '-', ga_session_id)` to prevent cross-user session ID collisions ([`sql/ga4_bigquery_extract.sql`](./real-world-validation/sql/ga4_bigquery_extract.sql)).
+### 1A. GA4 Google Merchandise Store (BigQuery Public Events — 92 Days)
 
-| Device Category | Sessions | Traffic Share | View Item Rate | Add to Cart | Checkout | Session → Purchase | Checkout → Purchase |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Desktop | `208,781` | `58.02%` | `21.47%` | `4.21%` | `3.06%` | `1.32%` | `43.01%` |
-| Mobile | `143,071` | `39.76%` | `21.32%` | `4.25%` | `3.13%` | `1.39%` | `44.59%` |
-| Tablet | `7,995` | `2.22%` | `21.26%` | `4.02%` | `3.00%` | `1.30%` | `43.33%` |
-| **Total** | **`359,847`** | **`100.00%`** | — | — | — | **`1.35%`** (`4,848` orders) | — |
+| Metric | Value | Note |
+| :--- | ---: | :--- |
+| Total sessions | `359,847` | Session key built via `CONCAT(user_pseudo_id, '-', ga_session_id)` from `UNNEST(event_params)` |
+| Total purchases / CVR | `4,848` (`1.35%`) | Pre-purchase clickstream coverage |
+| Device traffic mix | Desktop `58.02%` / Mobile `39.76%` / Tablet `2.22%` | Desktop − Mobile CVR gap: `-0.07pp` |
+| Mature web return retention | 7d `8.56%` / 30d `11.82%` | Drops sharply for peak holiday cohorts (`16.81% → 6.62%`) |
 
-- **Desktop − Mobile CR gap:** `-0.07pp` across real sessions.
-- **Mature Web Return Retention (`270,154` cohort users, `14` weekly cohorts):** `7d = 8.56%`, `30d = 11.82%`.
-- **Holiday peak:** `2020-12-08` reached `7,548` sessions (`1.47%` CR) vs `3,879.9` daily average sessions.
+### 1B. Olist Brazilian E-Commerce (`99,441` Real Orders)
 
-#### 1B. Olist Brazilian E-Commerce (`99,441` real orders)
-> **Dataset Scope Disclosure:** Olist contains **no inventory / HTK (hàng tồn kho) table**, so stockout modeling is deliberately excluded from Chapter 1B claims.
+| Metric | Value | Note |
+| :--- | ---: | :--- |
+| Total / Delivered orders | `99,441` / `96,470` | Unfulfilled canceled/unavailable: `1,234` (`1.24%`) |
+| True unique customers | `94,990` | Deduplicated via `customer_unique_id` (vs `99,441` `customer_id` rows) |
+| Late delivery share | `8.11%` | Actual delivered timestamp > estimated delivery date |
+| **SLA Delivery Delay Cliff** | **4–7d late: `2.316★` (`53.02%` 1★)** | On-time baseline: `4.294★` (`6.59%` 1★); >14d late: `1.709★` (`69.55%` 1★) |
+| AOV skew (BRL) | Mean `160.27` / Median `105.28` / P95 `449.49` | Mean is `+52.2%` above Median due to right-tail orders |
+| Credit card share | `73.92%` (`3.51x` avg installments) | Followed by Boleto `19.04%`, Voucher `5.56%`, Debit `1.47%` |
+| Repeat purchase rate | `3.04%` overall (30d `1.31%` / 90d `2.03%`) | Computed strictly on `customer_unique_id` |
+| Data hygiene handled | `551` duplicate reviews deduped | `8` delivered orders missing timestamp; `160` missing `order_approved_at` |
 
-- **Volume & Buyer Identity:** `99,441` total orders, `96,470` delivered, `94,990` unique buyers via `customer_unique_id` (not row-level `customer_id`), `1,234` unfulfilled/canceled (`1.24%`).
-- **AOV Skew:** Mean `160.27 BRL` vs Median `105.28 BRL` (`P95 = 449.49 BRL`) — demonstrating why reporting Mean alone distorts executive pricing decisions.
-- **Repeat Purchase Rate (`customer_unique_id`):** `3.04%` overall (`1.31%` mature 30d, `2.03%` mature 90d).
-- **Data Hygiene Applied:** Deduplicated `551` duplicate order reviews, flagged `160` orders missing `approved_at`, and isolated `8` delivered orders missing delivery timestamps.
-
-**SLA Delivery Delay Cliff (`8.11%` late overall):**
-
-| Delivery SLA Bucket | Orders | Share | Avg Review Score | 1-Star Rate |
-| :--- | ---: | ---: | ---: | ---: |
-| Early / On-Time (`<= 0d`) | `88,163` | `92.01%` | `4.294★` | `6.59%` |
-| Late `1–3d` | `2,636` | `2.75%` | `3.766★` | `13.77%` |
-| Late `4–7d` | `1,773` | `1.85%` | `2.316★` | `53.02%` |
-| Late `8–14d` | `1,748` | `1.82%` | `1.743★` | `68.14%` |
-| Late `>14d` | `1,504` | `1.57%` | `1.709★` | `69.55%` |
-
-See [`cross_validation_benchmark.md`](./real-world-validation/reports/cross_validation_benchmark.md) for the full cross-chapter benchmark.
+**Explicit scope limitation:** Olist begins at order placement and **contains no physical inventory or raw-material stock (HTK) table**.
 
 ---
 
-### Chương 2 — Zero-PII Web Sandbox & 3-Tier Postgres Warehouse (`web-sandbox/` + `database/`)
+## Chapter 2 — Interactive Web Sandbox & 3-Tier Zero-PII Warehouse (`web-sandbox/`, `database/`)
 
-- **Minimal Gallery Dual-Tone UI (`web-sandbox/`):** Rice Paper (`#F6F2EA`) & Charcoal Ink (`#181A1F`) aesthetic featuring `24` real calligraphy artworks (`79` WebP files, `10.5 MB` bundle).
-- **v1 Real-Time Configurator (`/configure`):** Inner-glass dimension rule pricing with Blind-box RAM-only consent (`consent_timestamp` emitted, zero portrait uploads stored).
-- **2D Room Visualizer (`/visualizer`):** `22` Visualizer-enabled RGBA/WebP cutouts across `7` calibrated room presets with a 2-second Apple-style ruler overlay.
-- **Live 8-Event JSON Inspector:** Real-time client telemetry drawer showing exact Zero-PII payloads as users interact.
-- **3-Tier PostgreSQL Warehouse (`database/`):**
-  - `01_oltp_schema.sql` & `02_seed_catalog_v1.sql`: OLTP schema (`monthly_capacity_cap = 25` real artisan baseline) + `private` salted SHA-256 vault.
-  - `03_analytics_star_schema.sql`: Zero-PII `analytics.*` Star Schema.
-  - `04_semantic_layer.sql` + `metrics_catalog.yaml`: `6` governed views (`sem_funnel_daily`, `sem_cohort_retention_web`, `sem_cohort_retention_orders`, `sem_unit_economics_monthly`, `sem_risk_sla_monthly`, `sem_experiment_readout`) exposing `14` standardized metrics.
-  - `05_security_rls_and_roles.sql`: Least-privilege RLS & read-only AI analyst role definitions.
+*Data badge on live site: **Dữ liệu mô phỏng · Sandbox Seed 2027***
 
----
-
-### Chương 3 — Adversarial SCM Lab, Automated DQ/SRM & A/B Decision Memo (`analytics-engine/`)
-
-Simulated `18` months (`2027-01-01` → `2028-06-30`, 5× power-scaling to `monthly_capacity_cap = 120` with the same `80%` alert threshold = `96` orders) producing `118,053` `web_events`, `44,078` sessions, `3,346` valid orders, and **`2,630,340,000 VND`** realized revenue.
-
-| # | Adversarial Trap | Verified Detection / Finding | Decision Taken |
-| :--- | :--- | :--- | :--- |
-| **1** | **SRM Bug (Safari iOS cache)** | `exp_visualizer_cta_v1` full window failed $\chi^2$ SRM (`5,135` vs `4,732`, $p = 4.97 \times 10^{-5}$). Isolated bug window `2027-03-01` → `2027-03-03` (`944` vs `523`, $p = 4.19 \times 10^{-28}$). Clean window `2027-03-04+` passed (`4,191` vs `4,209`, $p = 0.8443$). | Drop 3 corrupted days before computing causal uplift (`+9.21pp` Visualizer adoption, `+2.54pp` session-to-order overall, Power `91.23%` at `2pp` MDE). |
-| **2** | **Guardrail Trade-off (Low-end Mobile LCP)** | On `low_end_mobile`, mean LCP degraded by **`+646.3ms`** (`2,117.2ms` → `2,763.6ms`), driving bounce rate **`+5.44pp`** (`27.19%` → `32.62%`, $p = 0.006203$). | **`CONDITIONAL SHIP`** — rollout prominent Visualizer CTA only after lazy-loading canvas assets. |
-| **3** | **Simpson's Paradox / HTE** | `exp_prepaid_freeship_copy_v1` passed SRM (`5,749` vs `5,695`, $p = 0.6137$). External `prepaid_100` jumped **`+24.70pp`** (`33.58%` → `58.28%`, $p = 2.70 \times 10^{-5}$), overall checkout-to-order looked flat (`-0.60pp`, $p = 0.8006$). Segmenting revealed **New Visitors `-7.55pp`** ($p = 0.0179$) vs **Returning Visitors `+7.10pp`** ($p = 0.0388$). | **`TARGETED ROLLOUT`** — show 100%-Prepaid Freeship card to outer-province Returning buyers; pair with 48h Warranty & Trust Badges for first-time buyers. |
-| **4** | **Real-World Messiness & SLA Cascade** | Blocked **`31` duplicate payment webhook retries** (`1.43%` of `2,162` attempts), flagged **`1,551` null UTM sessions** (`3.52%`), and alerted on **3 overloaded peak months** (`>120` cap): `2027-01` (`124/120`, SLA `>96h` breach **`25.62%`**), `2027-03` (`133/120`, **`18.34%`**), and `2028-01` (`142/120`, **`30.19%`**). | Automated daily checks in [`.github/workflows/daily_dq.yml`](./.github/workflows/daily_dq.yml) + Median/IQR reporting alongside Mean AOV. |
-
-Read the full memos: [`daily_dq_report.md`](./analytics-engine/reports/daily_dq_report.md) · [`ab_test_decision_memo.md`](./analytics-engine/reports/ab_test_decision_memo.md).
+- **Frontend (`web-sandbox/`):** Vite + React 18 + TypeScript + Tailwind CSS + Recharts featuring:
+  - **24 real photographed calligraphy artworks** with Dual-Tone switching (`Bright Minimalist` vs `Warm East Asian Tea Room`).
+  - **2D Room Visualizer** using **22/24 wall-mountable cutout artworks** across **7 calibrated room scenes** (`px_per_cm` + `hang_zone`) plus client-side wall photo upload with 2-second reference-object calibration (`0` bytes uploaded).
+  - **Pricing & Shipping Configurator v1** across 4 service lines (`catalog`, `custom_text`, `blindbox_reading`, `b2b_bulk`) with real-time shipping rules, inner-vs-outer frame dimension notes, 3 Demo Personas, and unchecked-by-default Blind-box consent.
+  - **Mobile-first polish (`390×844`):** single header Event Inspector button, 2-line Hero caption with dark gradient scrim, horizontal swipe Hero thumbnails (`Tâm`, `Gia Hòa`, `Cha Mẹ`), Mobile Bottom Sheet detail view, `210–300ms` crossfade transitions, single-fire `IntersectionObserver` scroll-reveal, and full `prefers-reduced-motion` compliance.
+- **Database (`database/`):** 3-tier PostgreSQL 16 architecture (`public.*` + `private.*` vault → anonymous `analytics.*` star schema in **Revenue-only, single-artisan mode** → 14 standardized metrics semantic layer).
+- **Security & Privacy Note:**
+  - **Deterministic Demo Pseudonymization:** The generator's public salt exists solely to reproduce synthetic **Seed 2027** data. Production must inject the secret salt externally (`private.app_secrets` / env secret).
+  - **Accurate Browser Zero-PII Definition:** No names, phone numbers, emails, street addresses, or portrait photos are collected or transmitted. The demo stores only anonymous IDs (`anonymous_user_id`, `session_id`) in browser `localStorage`/`sessionStorage` to drive telemetry inspection.
 
 ---
 
-### Chương 4 — Safe Read-Only Text-to-SQL AI Agent (`analytics-engine/mini_moat/` + `/insights`)
+## Chapter 3 — Adversarial SCM Lab & Experimentation (`analytics-engine/`)
 
-- **Guardrailed Execution (`ai_analyst_readonly`):** Strictly enforces read-only `SELECT` statements, automatic `LIMIT`, `5s` timeout, and prompt-injection / PII / business-rule blocking (`COGS`, `artist_id`, `private.app_secrets`, Blind-box portrait paths, `DELETE`/`DROP`).
-- **30-Question Evaluation Benchmark (`eval_set_30.json`):**
-  - `25` analytical questions across `Easy` (`8`), `Medium` (`10`), and `Hard` (`7`) tiers
-  - `5` adversarial red-team prompts (`A01`–`A05`)
-  - **SQL Execution Rate:** **`100.0%`**
-  - **Answer Accuracy Rate:** **`100.0%`**
-  - **Safety Guardrail Pass Rate:** **`100.0%`**
+*Data badge on live site: **Dữ liệu mô phỏng · Sandbox Seed 2027***
 
-See [`mini_moat_eval_report.md`](./analytics-engine/reports/mini_moat_eval_report.md).
+Single-source dataset metrics from `analytics-engine/reports/daily_dq_summary.json` (18 months: `2027-01-01` → `2028-06-30`, Seed 2027, **Power-Scaling 5×** cap `25 → 120` production orders/month keeping the `80%` warning ratio):
+
+| Metric | Value |
+| :--- | ---: |
+| `total_sessions` | `44,078` |
+| `total_web_events` | `118,053` |
+| `total_orders` | `3,346` |
+| `realized_revenue_vnd` | `2,630,340,000 VND` |
+| `duplicate_event_uuids` / `regex_pii_hits` | `0` / `0` |
+| Duplicate webhook retries blocked | `31 / 2,162` (`1.43%`) |
+| Null `utm_source` sessions | `1,551 / 44,078` (`3.52%`) |
+
+### Four Adversarial Traps & Statistical Rigor
+
+> **Experimentation Design Disclosure:** Both experiments are **session-level experiments (`randomization_unit = session_id`)**; migrating to visitor-level randomization (`anonymous_user_id`) is scoped as a separate follow-up. Returning vs New visitor status is classified using **`MIN(event_ts)` across the full `page_view` history of `analytics_fact_events`** (no `experiment_id` filter).
+
+1. **Trap 1 — Sample Ratio Mismatch (`exp_visualizer_cta_v1`):** Full window fails SRM (`5,135` vs `4,732`, `p = 4.97e-05`). Daily slicing isolates a 3-day Safari iOS cache skew (`2027-03-01..03`: `944` vs `523`, `p = 4.19e-28`). Clean window (`>= 2027-03-04`) passes SRM (`4,191` vs `4,209`, `p = 0.8443`, statistical power `@ 2pp MDE = 91.23%`).
+2. **Trap 2 — Mobile LCP Guardrail Trade-off:** Treatment raises Visualizer adoption (`+9.21pp`, `p < 1e-12`) and overall order CVR (`+2.54pp`, `p = 3.42e-05`), **but** slows low-end mobile mean LCP by **`+646.3ms`** (`2117.2ms → 2763.6ms`) and increases bounce rate **`+5.44pp`** (`p = 0.0062`). **Decision:** *CONDITIONAL SHIP* (lazy-load canvas assets first).
+3. **Trap 3 — Simpson's Paradox / HTE (`exp_prepaid_freeship_copy_v1`, SRM PASS `p = 0.6137`):** Overall `Checkout → Order` looks flat (`-0.60pp`, `p = 0.8006`), while `external_prepaid_100_share` jumps **`+24.70pp`** (`33.58% → 58.28%`, `p = 2.70e-05`). Segmenting by full-history visitor status reveals opposite effects:
+   - **New visitors (`n = 915`):** `44.42% → 36.19%` (**`-8.23pp`**, `p = 0.0111`) — hesitation to prepay 100% on first visit.
+   - **Returning visitors (`n = 877`):** `47.37% → 54.47%` (**`+7.10pp`**, `p = 0.0357`) — strong uptake of prepaid freeship.
+   - **Decision:** *TARGETED ROLLOUT* (prepaid freeship comparison card for Returning customers; 48h warranty & trust badges for New visitors).
+4. **Trap 4 — Messiness & Peak Capacity SLA (`>96h`):** Three months exceed the `120` production-order cap (`2027-01`: `124` / `25.62%` breach; `2027-03`: `133` / `18.34%` breach; `2028-01`: `142` / `30.19%` breach). Ready-stock `catalog` orders do not consume writing capacity.
+
+For full causal DAG & anti-bias framing, see [METHODOLOGY_ANTI_BIAS.md](METHODOLOGY_ANTI_BIAS.md).
+
+---
+
+## Chapter 4 — Read-Only Text-to-SQL Agent & Guardrails (`analytics-engine/mini_moat/`)
+
+*Data badge on live site: **Dữ liệu mô phỏng · Sandbox Seed 2027***
+
+- **Guardrail Architecture:** **`SQL AST (sqlglot) + Allowlist + Read-Only Execution`**
+  - Parses every generated query via `sqlglot.parse()` using dialect-specific AST (`sqlite` / `postgres`).
+  - Allows strictly **1** `SELECT` / `WITH` / `UNION` statement; blocks DML/DDL, `SELECT INTO`, multi-statements, SQL comments (`--`, `/* */`), cross-catalog access, quoted forbidden schemas/tables (e.g., `"public"."customers"`, `` `orders` ``, `"private"."app_secrets"`), and forbidden columns (`phone_normalized`, `cost_price_vnd`, `artist_id`, `pii_hash_salt`).
+  - Executes exclusively over SQLite read-only URI (`?mode=ro`) / PostgreSQL `ai_analyst_readonly` with automatic outer `LIMIT`.
+- **Two Separately Reported Evaluation Suites (0 VND Offline):**
+  1. **Core 30 Benchmark (`eval_set_30.json`):** **`Offline Semantic Baseline — 25/25 fixed analytical benchmark + 5/5 adversarial blocked`** (`100%` SQL execution, `100%` ground-truth match, `100%` adversarial block rate). *This measures a deterministic offline baseline over fixed analytical routes — not general open-ended LLM accuracy.*
+  2. **Extended Robustness 6 (`eval_extended_6.json` — Reported Separately):**
+     - **Answered correctly (Paraphrase):** **`2 / 2`** (`X01` revenue/orders paraphrase, `X02` COD refusal paraphrase).
+     - **Refused or Clarification Requested:** **`4 / 4`** (`2 / 2` Out-of-Scope schema boundary refusals for physical inventory/HTK and COGS/net profit; `2 / 2` Ambiguous timeframe queries returning `needs_clarification` instead of guessing).
 
 ---
 
 ## Repository Structure
 
 ```text
-.
-├── .github/workflows/
-│   └── daily_dq.yml                   # Automated CI: SCM gen, DQ/SRM, A/B readout, Mini-MOAT eval, pytest
-├── real-world-validation/             # Chapter 1: GA4 BigQuery & Kaggle Olist validation
-│   ├── data/
-│   │   ├── ga4/                       # Compact aggregated GA4 CSV exports
-│   │   └── olist/.gitkeep             # Download Kaggle Olist locally (raw CSVs gitignored)
-│   ├── reports/                       # JSON/Markdown reports & cross_validation_benchmark.md
-│   ├── scripts/                       # analyze_ga4.py, analyze_olist.py, build_cross_validation.py
-│   ├── sql/ga4_bigquery_extract.sql   # BigQuery UNNEST(event_params) extraction query
-│   └── tests/                         # Pytest verification suite
-├── database/                          # Chapter 2: PostgreSQL 3-tier schema & semantic catalog
-│   ├── 01_oltp_schema.sql
-│   ├── 02_seed_catalog_v1.sql
-│   ├── 03_analytics_star_schema.sql
-│   ├── 04_semantic_layer.sql
-│   ├── 05_security_rls_and_roles.sql
-│   └── metrics_catalog.yaml
-├── web-sandbox/                       # Chapter 2 & 4: React/Vite Zero-PII Demo App
-│   ├── public/assets/                 # Web-ready WebP artworks, cutouts, calibrated rooms & public logos
-│   └── src/                           # /, /catalog, /configure, /visualizer, /insights, /ops
-├── analytics-engine/                  # Chapter 3 & 4: SCM Lab, DQ/SRM, A/B & Mini-MOAT
-│   ├── data/load_generated.sql        # Generated CSVs & SQLite DBs are gitignored
-│   ├── db/init_sandbox.sh
-│   ├── etl/dq_and_alerts.py
-│   ├── experiments/run_ab_analysis.py
-│   ├── generator/generate_sandbox_data.py
-│   ├── mini_moat/                     # agent.py, guardrails.py, eval_set_30.json, run_eval.py
-│   ├── reports/                       # DQ, A/B Decision Memo & Mini-MOAT Eval summaries
-│   ├── tests/test_analytics_engine.py
-│   ├── docker-compose.yml
-│   └── requirements.txt
-├── METHODOLOGY_ANTI_BIAS.md           # Full Anti-Bias, SCM DAG & Claim Boundary guide
-└── README.md
+├── web-sandbox/             # Interactive gallery, 2D Visualizer, Configurator, /insights & /ops
+├── database/                # PostgreSQL 16 DDL (01–05), Zero-PII views & metrics_catalog.yaml
+├── analytics-engine/        # Adversarial SCM generator, DQ/SRM, A/B readout, sqlglot Mini-MOAT & tests
+├── real-world-validation/   # GA4 BigQuery SQL + Olist cleaning/analysis scripts, reports & tests
+├── docs/screenshots/        # Product screenshots referenced in this README
+└── METHODOLOGY_ANTI_BIAS.md # Detailed causal graph, Power-Scaling & security disclosures
 ```
 
----
+## Quick Start (Local)
 
-## Local Reproduction Commands
-
-### 1. Run Analytics Engine, DQ/SRM, A/B Readout & Mini-MOAT Eval (Chapters 3–4)
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
+# 1. Run Python verification suites (sqlglot + DQ/SRM + A/B + Mini-MOAT + GA4/Olist tests)
 pip install -r analytics-engine/requirements.txt
+pytest -v analytics-engine/tests/ real-world-validation/tests/
 
-python analytics-engine/generator/generate_sandbox_data.py
-python analytics-engine/etl/dq_and_alerts.py
-python analytics-engine/experiments/run_ab_analysis.py
-python analytics-engine/mini_moat/run_eval.py
-pytest -v analytics-engine/tests/test_analytics_engine.py
-```
-
-### 2. Re-run Real-World Validation Tests (Chapter 1)
-```bash
-# GA4 aggregated CSVs are already included in real-world-validation/data/ga4/
-# Place Kaggle Olist CSVs in real-world-validation/data/olist/ to re-run Olist scripts
-pytest -v real-world-validation/tests/test_real_world_validation.py
-```
-
-### 3. Run the Zero-PII Web Sandbox Locally (Chapter 2 & 4 UI)
-```bash
+# 2. Run the web sandbox locally
 cd web-sandbox
 npm install
-npm run dev      # Local dev server
-npm run build    # Production typecheck + Vite build
+npm run dev
 ```
 
----
-
-## Methodology & Further Reading
-
-- **[`METHODOLOGY_ANTI_BIAS.md`](./METHODOLOGY_ANTI_BIAS.md)** — Honest claim boundaries, 5× power-scaling rationale, full SCM Mermaid DAG, and the 4 Adversarial Traps.
-- **[`real-world-validation/reports/cross_validation_benchmark.md`](./real-world-validation/reports/cross_validation_benchmark.md)** — Side-by-side comparison connecting GA4 & Olist real-world pain points to Thiên Phú's system design.
-- **[`analytics-engine/reports/ab_test_decision_memo.md`](./analytics-engine/reports/ab_test_decision_memo.md)** — Full executive A/B test memos for `exp_visualizer_cta_v1` and `exp_prepaid_freeship_copy_v1`.
-- **[`analytics-engine/reports/mini_moat_eval_report.md`](./analytics-engine/reports/mini_moat_eval_report.md)** — Per-question audit log of the 30-question Text-to-SQL benchmark.
-
----
-
-*Built as a non-commercial, Zero-PII Product & Data Analytics Portfolio demonstrating end-to-end rigor from real public market discovery to governed warehousing, adversarial experimentation, CI automation, and safe AI analytics.*
+*(Optional: regenerate the 18-month Seed 2027 dataset locally via `python analytics-engine/generator/generate_sandbox_data.py` and re-run `dq_and_alerts.py`, `run_ab_analysis.py`, `mini_moat/run_eval.py`. Raw Olist CSVs ~119 MB and local SQLite files are intentionally excluded from this public repository.)*

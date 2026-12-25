@@ -1,15 +1,20 @@
 """
 Adversarial Structural Causal Model (SCM) Data Generator
-Phòng tranh thư pháp Thiên Phú — Non-Commercial Portfolio Sandbox (Phương án A)
+Phòng tranh thư pháp Thiên Phú — Non-Commercial Product & Data Analytics Portfolio
 
 Generates 18 months (2027-01-01 -> 2028-06-30) of coupled e-commerce telemetry
-and operational data matching database/01..05 SQL constraints 100%, with 4 explicit
+and operational data matching database/01..05 SQL constraints 100% (Seed 2027 output:
+44,078 sessions, 118,053 web_events, 3,346 orders), with 4 explicit
 Adversarial Traps against the Halo Effect:
   1. SRM Bug (Safari iOS cache skew on first 3 days of exp_visualizer_cta_v1)
   2. Guardrail Trade-off (+620ms LCP & higher bounce on low-end mobile in treatment)
   3. Simpson's Paradox / HTE (exp_prepaid_freeship_copy_v1: External + Returning vs New)
-  4. Real-World Data Messiness (~1.8% duplicate webhook retries, ~3.5% null UTM,
-     SLA >96h domino cascade during >80% capacity months, B2B bulk AOV outliers)
+  4. Real-World Data Messiness (1.43% [31/2,162] duplicate webhook retries, 3.52% [1,551/44,078]
+     null UTM, SLA >96h domino cascade during >80% capacity months, B2B bulk AOV outliers)
+
+Security note: Uses Deterministic Demo Pseudonymization (public salt solely for
+reproducible synthetic Seed 2027 data). Production systems must load the secret salt
+from outside the repository (e.g., private.app_secrets / environment variable).
 
 Outputs (into analytics-engine/data/):
   - generated/*.csv + webhook_audit_events.csv
@@ -42,6 +47,8 @@ CSV_DIR = DATA_DIR / "generated"
 SANDBOX_CAPACITY_CAP = 120
 SANDBOX_WARNING_THRESHOLD = 96
 SLA_TARGET_HOURS = 96
+# Deterministic Demo Pseudonymization salt (public constant ONLY for synthetic Seed 2027).
+# Production MUST read secret salt outside repo via private.app_secrets / environment variable.
 PII_HASH_SALT = "thienphu_sandbox_deterministic_salt_2027"
 
 START_DATE = date(2027, 1, 1)
@@ -301,7 +308,7 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
             "cod_refusal_count": 0,
         })
 
-    # Anonymous browser visitor pool (~32,000 visitors generating ~55k+ sessions -> web_events ~165k+)
+    # Anonymous browser visitor pool (32,000 pool generating 44,078 sessions -> 118,053 web_events in Seed 2027)
     n_visitors = 32000
     visitor_customer_map: dict[int, int] = {}
     # Assign ~2,400 visitors to registered customer IDs, rest remain anonymous visitors
@@ -781,7 +788,7 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
                         "paid_at": t_deposit, "raw_webhook_verified": True,
                     })
                     payment_id += 1
-                    # Trap 4: Webhook audit log + ~1.8% duplicate webhook retries
+                    # Trap 4: Webhook audit log + stochastic retry (Seed 2027 realized 31/2,162 = 1.43% duplicates)
                     webhook_audit_rows.append({
                         "id": webhook_id, "provider_tx_id": tx_id, "order_id": order_id,
                         "attempt_no": 1, "received_at": t_deposit.isoformat(),

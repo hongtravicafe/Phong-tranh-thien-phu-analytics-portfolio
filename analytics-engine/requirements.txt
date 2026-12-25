@@ -4,6 +4,7 @@ pandas>=2.2.0
 scipy>=1.13.0
 pyyaml>=6.0.0
 pytest>=8.0.0
+sqlglot>=25.0.0
 
 # Optional: Live PostgreSQL 16 Docker connection
 # psycopg[binary]>=3.2.0

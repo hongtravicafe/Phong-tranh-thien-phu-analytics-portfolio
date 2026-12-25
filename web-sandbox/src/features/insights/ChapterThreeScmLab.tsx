@@ -161,10 +161,13 @@ export function ChapterThreeScmLab() {
       className="scroll-mt-24 overflow-x-hidden rounded-2xl border border-cloudBorder bg-white/90 p-5 shadow-sm sm:p-8"
     >
       <div className="flex flex-col gap-4 border-b border-cloudBorder/80 pb-5 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-sealVermilion px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ricePaper">
               Chương 03
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+              Dữ liệu mô phỏng · Sandbox Seed 2027
             </span>
             <span className="font-mono text-xs text-ink/75">analytics-engine/</span>
           </div>
@@ -172,14 +175,14 @@ export function ChapterThreeScmLab() {
             Adversarial SCM Lab, Daily DQ/SRM &amp; A/B Decision Memo
           </h2>
           <p className="mt-1.5 max-w-3xl text-sm text-ink/75">
-            100% số liệu dưới đây đọc trực tiếp từ <code className="font-mono text-xs">daily_dq_summary.json</code>{' '}
-            và <code className="font-mono text-xs">ab_test_summary.json</code> — tái hiện 4 bẫy dữ liệu
+            100% số liệu dưới đây đọc trực tiếp từ <code className="break-all font-mono text-xs">daily_dq_summary.json</code>{' '}
+            và <code className="break-all font-mono text-xs">ab_test_summary.json</code> — tái hiện 4 bẫy dữ liệu
             thường gặp trong kiểm thử A/B và vận hành thực tế.
           </p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
-          <CheckCircle2 className="h-3.5 w-3.5" />
+        <span className="inline-flex max-w-full shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
           DQ &amp; Zero-PII Check PASS
         </span>
       </div>
@@ -474,6 +477,16 @@ export function ChapterThreeScmLab() {
             → {formatPct(prepaidExp.external_cod_refusal_rate.treatment_rate)} (
             {formatSignedPp(prepaidExp.external_cod_refusal_rate.diff_pp)}, p ={' '}
             {formatPValue(prepaidExp.external_cod_refusal_rate.p_value)} — chưa đủ ý nghĩa thống kê).
+          </div>
+          <div className="border-t border-cloudBorder pt-2 text-[11px] text-ink/75">
+            <strong>Thiết kế thí nghiệm:</strong> Session-level experiment (
+            <code className="font-mono">randomization_unit = {prepaidExp.randomization_unit}</code>
+            ; nâng cấp sang visitor-level randomization được tách riêng). Phân loại{' '}
+            <em>New</em> vs <em>Returning</em> dùng <code className="font-mono">MIN(event_ts)</code>{' '}
+            trên toàn bộ lịch sử <code className="font-mono">page_view</code> (n ={' '}
+            {prepaidExp.hte_sample_counts.new_visitors_checkout_sessions} new /{' '}
+            {prepaidExp.hte_sample_counts.returning_visitors_checkout_sessions} returning checkout
+            sessions).
           </div>
         </div>
       </article>

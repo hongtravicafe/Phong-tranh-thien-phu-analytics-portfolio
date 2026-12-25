@@ -1,6 +1,8 @@
 # A/B Test Readout & Product Decision Memo (Adversarial Anti-Bias Edition)
 
-> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây được chạy trên **Adversarial SCM Sandbox (`analytics-engine/`)** với 3 bẫy thực tế cố tình cài sẵn (*SRM bug 3 ngày đầu*, *Guardrail LCP mobile*, *Simpson's Paradox / HTE*) để kiểm chứng quy trình phân tích chặt chẽ, chống Hiệu ứng Hào Quang.
+> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây được chạy trên **Adversarial SCM Sandbox (`analytics-engine/`, Seed 2027)** với 3 bẫy thực tế cố tình cài sẵn (*SRM bug 3 ngày đầu*, *Guardrail LCP mobile*, *Simpson's Paradox / HTE*) để kiểm chứng quy trình phân tích chặt chẽ, chống Hiệu ứng Hào Quang.
+>
+> **Đơn vị ngẫu nhiên hóa (Randomization Unit):** Cả hai thí nghiệm đều là **session-level experiment (`randomization_unit = session_id`)**. Việc chuyển sang *visitor-level randomization* theo `anonymous_user_id` là hạng mục tách riêng cho vòng nâng cấp sau. Phân loại `New` vs `Returning Visitors` trong HTE truy vấn `MIN(event_ts)` trên **toàn bộ lịch sử `page_view` của `analytics_fact_events`** (không lọc trước `experiment_id`).
 
 ---
 
@@ -30,6 +32,6 @@
   * **`cod_refusal_rate` ngoại tỉnh:** `2.92%` → `1.99%` (`-0.93 pp`, `p = 0.6076`).
 * **Bẫy Simpson's Paradox & Heterogeneous Treatment Effect (Checkout → Order):**
   * **Chỉ số gộp toàn bộ Checkout:** `45.84%` → `45.25%` (**`-0.59 pp`**, `p = 0.8006`).
-  * **Phân rã 1 — Khách mới lần đầu (`New Visitors`):** `44.10%` → `36.55%` (**`-7.55 pp`**, `p = 0.0179`) *(ngại trả trước 100% vì chưa đủ niềm tin)*.
-  * **Phân rã 2 — Khách quay lại (`Returning Visitors`):** `47.79%` → `54.90%` (**`+7.10 pp`**, `p = 0.0388`) *(hưởng ứng mạnh ưu đãi Freeship)*.
+  * **Phân rã 1 — Khách mới lần đầu (`New Visitors`):** `44.42%` → `36.19%` (**`-8.23 pp`**, `p = 0.0111`) *(ngại trả trước 100% vì chưa đủ niềm tin)*.
+  * **Phân rã 2 — Khách quay lại (`Returning Visitors`):** `47.37%` → `54.47%` (**`+7.10 pp`**, `p = 0.0357`) *(hưởng ứng mạnh ưu đãi Freeship)*.
 * **Quyết định:** **TARGETED ROLLOUT — Do NOT ship aggressively to all visitors. Show 100%-Prepaid Freeship comparison card for Outer-Province Returning customers; pair with 48h Warranty & Trust Badges for First-time buyers.**

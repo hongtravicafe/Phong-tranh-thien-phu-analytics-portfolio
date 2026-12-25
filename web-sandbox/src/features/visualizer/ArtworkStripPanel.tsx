@@ -60,11 +60,11 @@ export function ArtworkStripPanel({
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="font-serif text-xl font-semibold text-ink sm:text-2xl">
-              Chọn tác phẩm RGBA tách nền
+              Chọn tác phẩm ướm thử
             </h2>
             <span className="inline-flex items-center gap-1 rounded-full border border-sealVermilion/30 bg-sealVermilion/10 px-2.5 py-0.5 text-[11px] font-semibold text-crimsonAccent">
               <Sparkles className="h-3 w-3" />
-              {artworks.length}/24 tác phẩm RGBA tách nền chuẩn tỷ lệ (Chính sách 1A)
+              {artworks.length}/24 tác phẩm tách nền chuẩn tỷ lệ thực
             </span>
           </div>
           <p className="mt-0.5 text-xs text-ink/65">
@@ -108,10 +108,10 @@ export function ArtworkStripPanel({
               key={artwork.slug}
               type="button"
               onClick={() => onSelectArtwork(artwork)}
-              className={`group relative flex w-40 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition sm:w-44 ${
+              className={`group relative flex w-40 shrink-0 flex-col overflow-hidden rounded-xl border text-left transition-[border-color,background-color,transform,box-shadow] duration-150 ease-out sm:w-44 ${
                 isSelected
-                  ? 'border-sealVermilion bg-parchment/25 shadow-md ring-2 ring-sealVermilion/30'
-                  : 'border-cloudBorder bg-ricePaper/60 hover:border-ink/35 hover:bg-ricePaper'
+                  ? 'scale-[1.02] border-sealVermilion bg-parchment/25 shadow-md ring-1 ring-sealVermilion/30'
+                  : 'scale-100 border-cloudBorder bg-ricePaper/60 hover:border-ink/35 hover:bg-ricePaper'
               }`}
             >
               <div className="relative flex h-28 w-full items-center justify-center bg-[radial-gradient(#d8cebe_0.8px,transparent_0.8px)] p-2.5 [background-size:10px_10px]">

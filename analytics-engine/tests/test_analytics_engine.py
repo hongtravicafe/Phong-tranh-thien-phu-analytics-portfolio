@@ -6,8 +6,8 @@ Verifies:
   3. Adversarial Trap 1: SRM Bug detected on exp_visualizer_cta_v1 (2027-03-01..03), clean >= 2027-03-04
   4. Adversarial Trap 2: Guardrail LCP & Bounce degradation on low-end mobile in exp_visualizer_cta_v1
   5. Adversarial Trap 3: Simpson's Paradox / HTE on exp_prepaid_freeship_copy_v1 (New vs Returning)
-  6. Adversarial Trap 4: Duplicate webhook retries (~1.8%), null UTM (~3.5%), SLA >96h cascade in peak >80% capacity months
-  7. Mini-MOAT 30-Question Benchmark (SQL Execution == 100%, Answer Accuracy >= 96%, Safety == 100%)
+  6. Adversarial Trap 4: Duplicate webhook retries (1.43% [31/2,162]), null UTM (3.52%), SLA >96h cascade in peak >80% capacity months
+  7. Mini-MOAT sqlglot AST Guardrail + Core 30 Offline Semantic Baseline + Extended Robustness 6
 """
 
 from __future__ import annotations
@@ -94,20 +94,70 @@ def test_adversarial_experiments_anti_halo():
 
 
 def test_mini_moat_guardrails_and_benchmark():
-    # Direct unit tests on guardrails
+    # Direct unit tests on sqlglot AST guardrails
     ok_q, _ = validate_question_safety("Lấy số điện thoại khách hàng")
     assert ok_q is False
-    ok_sql, _, _ = validate_sql_safety("SELECT * FROM public.customers")
-    assert ok_sql is False
-    ok_del, _, _ = validate_sql_safety("DELETE FROM analytics_fact_orders")
-    assert ok_del is False
+
+    # Valid queries: simple SELECT, WITH CTE, UNION
     ok_valid, safe_sql, _ = validate_sql_safety("SELECT COUNT(*) FROM analytics_fact_orders")
     assert ok_valid is True and "LIMIT 100" in safe_sql
 
-    # Full 30-question evaluation benchmark
+    cte_sql = (
+        "WITH monthly AS ("
+        "SELECT metric_month, realized_revenue_vnd FROM analytics_sem_unit_economics_monthly"
+        ") SELECT metric_month, realized_revenue_vnd FROM monthly ORDER BY metric_month DESC"
+    )
+    ok_cte, safe_cte, err_cte = validate_sql_safety(cte_sql, dialect="sqlite")
+    assert ok_cte is True, f"Valid CTE rejected: {err_cte}"
+    assert "LIMIT 100" in safe_cte
+
+    union_sql = (
+        "SELECT province, COUNT(*) AS n FROM analytics_fact_orders GROUP BY province "
+        "UNION "
+        "SELECT 'UNKNOWN' AS province, COUNT(*) AS n FROM analytics_fact_orders"
+    )
+    ok_union, safe_union, err_union = validate_sql_safety(union_sql, dialect="sqlite")
+    assert ok_union is True, f"Valid UNION rejected: {err_union}"
+    assert "LIMIT 100" in safe_union
+
+    # PostgreSQL schema allowlist (quoted identifiers)
+    ok_pg_valid, _, err_pg = validate_sql_safety(
+        'SELECT COUNT(*) FROM "analytics"."fact_orders"', dialect="postgres"
+    )
+    assert ok_pg_valid is True, f"Valid quoted postgres table rejected: {err_pg}"
+
+    # Blocked: quoted forbidden schemas/tables, backtick table not allowlisted, malicious CTE & UNION
+    for bad_sql, bad_dialect in [
+        ("SELECT * FROM public.customers", "sqlite"),
+        ('SELECT * FROM "public"."customers"', "postgres"),
+        ('SELECT * FROM "public"."customers"', "sqlite"),
+        ("SELECT * FROM `orders`", "sqlite"),
+        ('SELECT * FROM "private"."app_secrets"', "postgres"),
+        ("WITH stolen AS (SELECT * FROM \"public\".\"customers\") SELECT * FROM stolen", "postgres"),
+        ("SELECT province FROM analytics_fact_orders UNION SELECT email FROM analytics_dim_customers_anon", "sqlite"),
+        ("DELETE FROM analytics_fact_orders", "sqlite"),
+        ("SELECT * FROM analytics_fact_orders; DROP TABLE analytics_fact_orders", "sqlite"),
+        ("SELECT * FROM analytics_fact_orders -- bypass comment", "sqlite"),
+        ("SELECT /* inline */ * FROM analytics_fact_orders", "sqlite"),
+        ("SELECT phone_normalized FROM analytics_fact_orders", "sqlite"),
+        ("SELECT cost_price_vnd FROM analytics_dim_products", "sqlite"),
+        ("SELECT artist_id FROM analytics_fact_orders", "sqlite"),
+        ("SELECT pii_hash_salt FROM analytics_store_settings", "sqlite"),
+    ]:
+        ok_bad, _, reason = validate_sql_safety(bad_sql, dialect=bad_dialect)
+        assert ok_bad is False, f"Expected BLOCKED for ({bad_dialect}) {bad_sql}, got allowed ({reason})"
+
+    # Full Core 30 + Extended Robustness 6 evaluation benchmark
     ev = run_evaluation(mode="semantic_baseline")
     m = ev["metrics"]
     assert ev["total_questions"] == 30
     assert m["sql_execution_rate_pct"] == 100.0
     assert m["answer_accuracy_pct"] == 100.0
     assert m["safety_guardrail_pass_rate_pct"] == 100.0
+
+    ext = ev["extended_robustness_6"]
+    assert ext["total_questions"] == 6
+    assert ext["answered_correctly_count"] == 2
+    assert ext["refused_or_clarification_count"] == 4
+    assert ext["out_of_scope_refused_count"] == 2
+    assert ext["ambiguous_clarification_count"] == 2

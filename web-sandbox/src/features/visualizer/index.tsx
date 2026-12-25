@@ -754,7 +754,7 @@ export function VisualizerPage() {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-sealVermilion/35 bg-sealVermilion/10 px-3 py-1 text-[11px] font-semibold text-crimsonAccent">
               <Sparkles className="h-3.5 w-3.5" />
-              22/24 tác phẩm RGBA tách nền chuẩn tỷ lệ (Chính sách 1A)
+              22/24 tác phẩm tách nền chuẩn tỷ lệ thực
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/25 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -796,16 +796,17 @@ export function VisualizerPage() {
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
           <div className="flex-1">
             <p className="font-semibold">
-              Chính sách 1A: Mẫu{' '}
+              Lưu ý trưng bày: Mẫu{' '}
               <span className="rounded bg-amber-200/70 px-1.5 py-0.5 font-mono text-xs">
                 {policyNoticeSlug}
               </span>{' '}
               (hộp gỗ & chú tiểu để bàn) không đưa vào Room Visualizer 2D.
             </p>
             <p className="mt-1 text-xs leading-relaxed text-amber-900/90">
-              Theo chính sách hiển thị 1A, Phòng tranh chỉ sử dụng{' '}
-              <strong>22/24 tác phẩm RGBA tách nền chuẩn tỷ lệ</strong> để tránh sai lệch phối
-              cảnh 3D của tượng chú tiểu. Hệ thống đã tự động chuyển về tác phẩm hợp lệ đầu tiên:{' '}
+              Phòng tranh chỉ sử dụng{' '}
+              <strong>22/24 tác phẩm treo tường tách nền chuẩn tỷ lệ</strong> để tránh sai lệch
+              phối cảnh 3D của tượng chú tiểu. Hệ thống đã tự động chuyển về tác phẩm hợp lệ đầu
+              tiên:{' '}
               <strong>{selectedArtwork.display_title}</strong>.
             </p>
           </div>

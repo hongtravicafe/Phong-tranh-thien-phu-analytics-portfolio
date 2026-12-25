@@ -15,6 +15,7 @@ import type { ArtworkItem, SizeCode, WebAssetsManifest } from '../../types';
 import { ArtworkCard } from './ArtworkCard';
 import { ArtworkDetailModal } from './ArtworkDetailModal';
 import { DualToneToggle } from './DualToneToggle';
+import { ScrollReveal } from '../../components/ScrollReveal';
 import {
   matchesOccasionFilter,
   normalizeVietnameseSearch,
@@ -76,14 +77,14 @@ export function CatalogPage() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-sealVermilion">
-                Chính sách 2A · 100% ảnh chụp tác phẩm thật
+                Tuyển chọn phòng tranh · 100% ảnh chụp tác phẩm thật
               </p>
               <h1 className="mt-1 font-serif text-4xl font-semibold text-ink sm:text-5xl">
                 Bộ sưu tập 24 tác phẩm
               </h1>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70">
-                Toàn bộ {manifest.artworks.length} tác phẩm đã tách nền RGBA và phối cảnh vào{' '}
-                {manifest.total_rooms} phòng chuẩn tỷ lệ cm. Nhấn bất kỳ tác phẩm nào để xem ý
+                Toàn bộ {manifest.artworks.length} tác phẩm đã tách nền sạch và phối cảnh vào{' '}
+                {manifest.total_rooms} không gian chuẩn tỷ lệ cm. Chạm bất kỳ tác phẩm nào để xem ý
                 nghĩa câu đối, ảnh tách nền hoặc chuyển sang ướm thử tường 2D.
               </p>
             </div>
@@ -109,8 +110,8 @@ export function CatalogPage() {
               <div className="flex items-start gap-2">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink/70" aria-hidden="true" />
                 <p>
-                  <strong>Liễn giấy 20×54 không khung (50.000đ)</strong> và vật phẩm nhỏ chưa
-                  có ảnh riêng được cấu hình trực tiếp trong Configurator (chính sách 2A).
+                  <strong>Liễn giấy 20×54 không khung (50.000đ)</strong> và vật phẩm nhỏ chưa có
+                  ảnh riêng được cấu hình trực tiếp trong mục đặt chữ.
                 </p>
               </div>
               <Link
@@ -295,17 +296,19 @@ export function CatalogPage() {
             </button>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredArtworks.map((artwork) => (
-              <ArtworkCard
-                key={artwork.slug}
-                artwork={artwork}
-                rooms={manifest.rooms}
-                tone={tone}
-                onSelect={setSelectedArtwork}
-              />
-            ))}
-          </div>
+          <ScrollReveal>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredArtworks.map((artwork) => (
+                <ArtworkCard
+                  key={artwork.slug}
+                  artwork={artwork}
+                  rooms={manifest.rooms}
+                  tone={tone}
+                  onSelect={setSelectedArtwork}
+                />
+              ))}
+            </div>
+          </ScrollReveal>
         )}
       </section>
 

@@ -64,9 +64,8 @@ export function OrderSummaryPanel({
               {isB2B ? 'Báo giá tư vấn B2B' : 'Chờ tư vấn kích thước riêng'}
             </div>
             <p className="mt-1 leading-relaxed text-amber-900/80">
-              Đơn sẽ được tạo ở trạng thái{' '}
-              <span className="font-mono font-semibold">pending_consultation</span>{' '}
-              để chủ xưởng lên báo giá trọn gói và tiến độ.
+              Đơn sẽ được tạo ở trạng thái <strong>Cần tư vấn</strong> để chủ xưởng lên báo giá
+              trọn gói và tiến độ.
             </p>
           </div>
         ) : (
@@ -171,8 +170,7 @@ export function OrderSummaryPanel({
           <div className="flex items-start gap-2">
             <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink/60" />
             <span>
-              Không hoàn cọc sau khi đơn chuyển trạng thái{' '}
-              <span className="font-mono font-medium text-ink">writing_started</span>.
+              Không hoàn cọc sau khi nghệ nhân đã bắt đầu viết tác phẩm.
             </span>
           </div>
         </div>

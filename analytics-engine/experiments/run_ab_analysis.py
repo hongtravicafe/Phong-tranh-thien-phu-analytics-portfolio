@@ -21,6 +21,14 @@ REPORTS_DIR = BASE_DIR / "reports"
 ANA_DB = DATA_DIR / "sandbox_analytics.sqlite"
 
 
+def _round_p(p_val: float) -> float:
+    """Keep 6 significant digits so scientific p-values stay accurate without noisy tails."""
+    val = float(p_val)
+    if val == 0.0:
+        return 0.0
+    return float(f"{val:.6g}")
+
+
 def two_prop_ztest(x1: int, n1: int, x2: int, n2: int) -> dict[str, float]:
     """Two-sided two-proportion z-test (group 2 treatment minus group 1 control)."""
     p1 = x1 / max(1, n1)
@@ -40,7 +48,7 @@ def two_prop_ztest(x1: int, n1: int, x2: int, n2: int) -> dict[str, float]:
         "ci95_low_pp": round(ci_low * 100.0, 3),
         "ci95_high_pp": round(ci_high * 100.0, 3),
         "z_stat": round(z, 4),
-        "p_value": p_val,
+        "p_value": _round_p(p_val),
     }
 
 
@@ -90,6 +98,17 @@ def run_ab_analysis() -> dict[str, Any]:
             JOIN analytics_dim_customers_anon dc ON dc.customer_key = fo.customer_key
             WHERE fo.experiment_id IS NOT NULL AND fo.variant IS NOT NULL
         """, conn)
+
+        # Compute true first page_view timestamp across FULL history (no experiment_id filter)
+        first_visits_df = pd.read_sql_query(
+            "SELECT anonymous_user_id, MIN(event_ts) AS first_visit_ts "
+            "FROM analytics_fact_events WHERE event_name = 'page_view' "
+            "GROUP BY anonymous_user_id",
+            conn,
+        )
+        first_visit_map = dict(
+            zip(first_visits_df["anonymous_user_id"], first_visits_df["first_visit_ts"])
+        )
     finally:
         conn.close()
 
@@ -118,8 +137,7 @@ def run_ab_analysis() -> dict[str, Any]:
     ).reset_index()
     sessions = sessions.merge(sess_meta, on="session_id", how="left")
 
-    # Determine returning visitor status chronologically within analytics_fact_events
-    first_visit_map = sessions.groupby("anonymous_user_id")["event_ts"].min().to_dict()
+    # Determine returning visitor status chronologically across FULL page_view history
     sessions["is_returning_visitor"] = sessions.apply(
         lambda r: r["event_ts"] > first_visit_map.get(r["anonymous_user_id"], r["event_ts"]),
         axis=1,
@@ -173,16 +191,22 @@ def run_ab_analysis() -> dict[str, Any]:
     )
 
     exp1_summary = {
+        "randomization_unit": "session_id",
+        "design_note": (
+            "Session-level experiment (randomized by session_id; migrating to visitor-level "
+            "randomization by anonymous_user_id is scoped as a separate follow-up item). "
+            "Returning vs New visitor classification uses full page_view history across analytics_fact_events."
+        ),
         "srm": {
             "full_window_control": c1_all,
             "full_window_treatment": t1_all,
-            "full_window_p_value": float(srm_p_all),
+            "full_window_p_value": _round_p(srm_p_all),
             "bug_window_2027_03_01_to_03_control": c1_bad,
             "bug_window_2027_03_01_to_03_treatment": t1_bad,
-            "bug_window_p_value": float(srm_p_bad),
+            "bug_window_p_value": _round_p(srm_p_bad),
             "clean_window_control": c1_clean,
             "clean_window_treatment": t1_clean,
-            "clean_window_p_value": float(srm_p_clean),
+            "clean_window_p_value": _round_p(srm_p_clean),
         },
         "power_at_2pp_mde": achieved_power_two_prop(
             e1_order_overall["control_rate"], 0.02, min(c1_clean, t1_clean)
@@ -195,7 +219,7 @@ def run_ab_analysis() -> dict[str, Any]:
             "treatment_mean_lcp_ms": round(float(lem_trt["lcp_ms"].mean()), 1),
             "delta_lcp_ms": round(float(lem_trt["lcp_ms"].mean() - lem_ctrl["lcp_ms"].mean()), 1),
             "t_stat": round(float(lcp_t), 3),
-            "p_value": float(lcp_p),
+            "p_value": _round_p(lcp_p),
         },
         "guardrail_low_end_mobile_bounce": lem_bounce,
         "decision": "CONDITIONAL SHIP — Roll out prominent Visualizer CTA ONLY after lazy-loading canvas assets to eliminate the +600ms LCP penalty on low-end mobile.",
@@ -241,10 +265,16 @@ def run_ab_analysis() -> dict[str, Any]:
     )
 
     exp2_summary = {
+        "randomization_unit": "session_id",
+        "design_note": (
+            "Session-level experiment (randomized by session_id; migrating to visitor-level "
+            "randomization by anonymous_user_id is scoped as a separate follow-up item). "
+            "Returning vs New visitor HTE is classified using full page_view history across analytics_fact_events."
+        ),
         "srm": {
             "control_sessions": c2_cnt,
             "treatment_sessions": t2_cnt,
-            "p_value": float(srm_p_e2),
+            "p_value": _round_p(srm_p_e2),
             "status": "PASS" if srm_p_e2 >= 0.01 else "FAIL",
         },
         "external_prepaid_100_share": e2_ext_prepaid,
@@ -252,6 +282,10 @@ def run_ab_analysis() -> dict[str, Any]:
         "guardrail_checkout_to_order_overall": e2_chk_overall,
         "hte_checkout_new_visitors": e2_new_chk,
         "hte_checkout_returning_visitors": e2_ret_chk,
+        "hte_sample_counts": {
+            "new_visitors_checkout_sessions": int(len(new_c) + len(new_t)),
+            "returning_visitors_checkout_sessions": int(len(ret_c) + len(ret_t)),
+        },
         "decision": "TARGETED ROLLOUT — Do NOT ship aggressively to all visitors. Show 100%-Prepaid Freeship comparison card for Outer-Province Returning customers; pair with 48h Warranty & Trust Badges for First-time buyers.",
     }
 
@@ -273,7 +307,9 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
 
     md = f"""# A/B Test Readout & Product Decision Memo (Adversarial Anti-Bias Edition)
 
-> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây được chạy trên **Adversarial SCM Sandbox (`analytics-engine/`)** với 3 bẫy thực tế cố tình cài sẵn (*SRM bug 3 ngày đầu*, *Guardrail LCP mobile*, *Simpson's Paradox / HTE*) để kiểm chứng quy trình phân tích chặt chẽ, chống Hiệu ứng Hào Quang.
+> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây được chạy trên **Adversarial SCM Sandbox (`analytics-engine/`, Seed 2027)** với 3 bẫy thực tế cố tình cài sẵn (*SRM bug 3 ngày đầu*, *Guardrail LCP mobile*, *Simpson's Paradox / HTE*) để kiểm chứng quy trình phân tích chặt chẽ, chống Hiệu ứng Hào Quang.
+>
+> **Đơn vị ngẫu nhiên hóa (Randomization Unit):** Cả hai thí nghiệm đều là **session-level experiment (`randomization_unit = session_id`)**. Việc chuyển sang *visitor-level randomization* theo `anonymous_user_id` là hạng mục tách riêng cho vòng nâng cấp sau. Phân loại `New` vs `Returning Visitors` trong HTE truy vấn `MIN(event_ts)` trên **toàn bộ lịch sử `page_view` của `analytics_fact_events`** (không lọc trước `experiment_id`).
 
 ---
 

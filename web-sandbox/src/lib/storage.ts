@@ -188,7 +188,7 @@ function buildSeedOrders(): SandboxOrder[] {
     {
       order_code: 'TP-DEMO-01',
       customer_alias: 'Guest Sandbox #01',
-      masked_phone: '0900 xxx xxx',
+      masked_phone: 'Demo phi thương mại · Không nhận đơn thật',
       shipping_zone: 'hcm_internal',
       shipping_province_label: 'TP. Hồ Chí Minh (Nội thành)',
       service_type: 'catalog',
@@ -248,7 +248,7 @@ function buildSeedOrders(): SandboxOrder[] {
     {
       order_code: 'TP-DEMO-02',
       customer_alias: 'Guest Sandbox #02',
-      masked_phone: '0900 xxx xxx',
+      masked_phone: 'Demo phi thương mại · Không nhận đơn thật',
       shipping_zone: 'external_3pl',
       shipping_province_label: 'Hà Nội (3PL đi tỉnh)',
       service_type: 'custom_text',
@@ -315,7 +315,7 @@ function buildSeedOrders(): SandboxOrder[] {
     {
       order_code: 'TP-DEMO-03',
       customer_alias: 'Persona Demo #1',
-      masked_phone: '0900 xxx xxx',
+      masked_phone: 'Demo phi thương mại · Không nhận đơn thật',
       shipping_zone: 'hcm_internal',
       shipping_province_label: 'TP. Hồ Chí Minh (Nội thành)',
       service_type: 'blindbox_reading',
@@ -375,7 +375,7 @@ function buildSeedOrders(): SandboxOrder[] {
     {
       order_code: 'TP-DEMO-04',
       customer_alias: 'Doanh nghiệp Demo B2B',
-      masked_phone: '0900 xxx xxx',
+      masked_phone: 'Demo phi thương mại · Không nhận đơn thật',
       shipping_zone: 'hcm_internal',
       shipping_province_label: 'TP. Hồ Chí Minh (Nội thành)',
       service_type: 'b2b_bulk',
@@ -438,7 +438,14 @@ function loadOrders(): SandboxOrder[] {
       return seeded;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as SandboxOrder[]) : buildSeedOrders();
+    if (!Array.isArray(parsed)) return buildSeedOrders();
+    return (parsed as SandboxOrder[]).map((o) => ({
+      ...o,
+      masked_phone:
+        typeof o.masked_phone === 'string' && o.masked_phone.toLowerCase().includes('demo phi')
+          ? o.masked_phone
+          : 'Demo phi thương mại · Không nhận đơn thật',
+    }));
   } catch {
     return buildSeedOrders();
   }
@@ -477,7 +484,7 @@ export function createOrder(
   const order: SandboxOrder = {
     ...input,
     order_code: code,
-    masked_phone: '0900 xxx xxx',
+    masked_phone: 'Demo phi thương mại · Không nhận đơn thật',
     sla_due_at: new Date(now + SLA_STANDARD_HOURS * 3600_000).toISOString(),
     created_at: nowIso,
     updated_at: nowIso,

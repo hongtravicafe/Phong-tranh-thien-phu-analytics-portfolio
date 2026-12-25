@@ -185,14 +185,18 @@ export function ChapterOneRealWorld() {
   return (
     <section
       id="chuong-1"
-      className="scroll-mt-24 rounded-2xl border border-cloudBorder bg-white/95 p-5 shadow-sm sm:p-8"
+      className="scroll-mt-24 overflow-x-hidden rounded-2xl border border-cloudBorder bg-white/95 p-5 shadow-sm sm:p-8"
     >
       {/* Chapter Header */}
       <div className="flex flex-col gap-4 border-b border-cloudBorder pb-5 lg:flex-row lg:items-start lg:justify-between">
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ricePaper">
               Chương 01
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/40 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
+              <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-700" />
+              Dữ liệu công khai thật · GA4 BigQuery &amp; Olist
             </span>
             <span className="font-mono text-xs text-ink/75">real-world-validation/</span>
           </div>
@@ -201,11 +205,11 @@ export function ChapterOneRealWorld() {
           </h2>
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink/80">
             100% KPI và biểu đồ dưới đây đọc trực tiếp từ{' '}
-            <code className="rounded bg-ricePaper px-1 font-mono text-xs text-ink">
+            <code className="break-all rounded bg-ricePaper px-1 font-mono text-xs text-ink">
               ga4_validation_summary.json
             </code>{' '}
             và{' '}
-            <code className="rounded bg-ricePaper px-1 font-mono text-xs text-ink">
+            <code className="break-all rounded bg-ricePaper px-1 font-mono text-xs text-ink">
               olist_validation_summary.json
             </code>{' '}
             (xuất từ pipeline Python trên dữ liệu công khai BigQuery &amp; Kaggle) để neo chặt giả
@@ -213,9 +217,9 @@ export function ChapterOneRealWorld() {
           </p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-600/35 bg-emerald-50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900">
+        <span className="inline-flex max-w-full items-center gap-1.5 self-start break-words rounded-full border border-emerald-600/35 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900 lg:shrink-0">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-700" />
-          Đã kết nối dữ liệu thật 100% · GA4 ({formatInt(ga4Vol.total_sessions)} sessions) + Olist (
+          GA4 ({formatInt(ga4Vol.total_sessions)} sessions) + Olist (
           {formatInt(olistVol.total_orders)} orders)
         </span>
       </div>

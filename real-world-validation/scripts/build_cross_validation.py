@@ -95,7 +95,7 @@ def build_benchmark(
     lines = [
         "# Bảng Tổng Hợp 4 Chương: Từ Thị Trường Thật (GA4 & Olist) đến Hệ Thống Thiên Phú",
         "",
-        "> **Mạch câu chuyện cho CV MoMo Q4/2027:** **Chương 1 (GA4 & Olist thật)** chứng minh các điểm đau ngoài đời thực (*Mobile gap*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và cài bẫy kiểm chứng năng lực phát hiện SRM, Guardrail LCP, HTE/Simpson's Paradox.",
+        "> **Mạch kể chuyện 4 Chương (Product & Data Analytics Portfolio):** **Chương 1 (GA4 & Olist thật)** chứng minh các điểm đau ngoài đời thực (*Mobile gap*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và cài bẫy kiểm chứng năng lực phát hiện SRM, Guardrail LCP, HTE/Simpson's Paradox.",
         "",
         "| Chiều bài toán | Chương 1A: GA4 BigQuery (Clickstream thật) | Chương 1B: Olist (~100k đơn thật) | Chương 2–3: Hệ thống Thiên Phú & Phòng Lab Kiểm thử |",
         "| :--- | :--- | :--- | :--- |",

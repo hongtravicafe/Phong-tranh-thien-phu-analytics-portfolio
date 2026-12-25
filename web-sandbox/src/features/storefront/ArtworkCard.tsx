@@ -1,5 +1,6 @@
 import { Eye, Layers, MapPin, Ruler } from 'lucide-react';
 import { getArtworkWebpForTone } from '../../data/brandPublicConfig';
+import { CrossfadeImage } from '../../components/CrossfadeImage';
 import { formatVnd } from '../../lib/pricing';
 import type { ArtworkItem, GalleryTone, RoomPreset } from '../../types';
 import {
@@ -45,8 +46,7 @@ export function ArtworkCard({
     >
       {/* Room Preview Image */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-parchment/30">
-        <img
-          key={`${artwork.slug}-${tone}`}
+        <CrossfadeImage
           src={imageUrl}
           alt={`${artwork.display_title} — ${
             tone === 'bright_minimalist' ? 'Tông 1 Sáng Tối Giản' : 'Tông 2 Phòng Trà Á Đông'
@@ -55,14 +55,15 @@ export function ArtworkCard({
           height={1200}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          durationMs={300}
+          imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
 
         {/* Subtle gradient overlay for top badges */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/35 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 bg-gradient-to-b from-ink/35 to-transparent" />
 
         {/* Top-left badges */}
-        <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+        <div className="absolute left-2.5 top-2.5 z-[3] flex flex-wrap gap-1.5">
           <span className="rounded-full bg-ricePaper/95 px-2.5 py-0.5 text-[10px] font-semibold tracking-wide text-ink shadow-sm">
             {SIZE_BADGE_LABELS[artwork.size_code]}
           </span>
@@ -74,12 +75,12 @@ export function ArtworkCard({
         </div>
 
         {/* Top-right occasion tag */}
-        <span className="absolute right-2.5 top-2.5 rounded-full bg-ink/75 px-2.5 py-0.5 text-[10px] font-medium text-ricePaper backdrop-blur-sm">
+        <span className="absolute right-2.5 top-2.5 z-[3] rounded-full bg-ink/75 px-2.5 py-0.5 text-[10px] font-medium text-ricePaper backdrop-blur-sm">
           {OCCASION_LABELS[artwork.occasion_category]}
         </span>
 
         {/* Bottom status badges */}
-        <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5">
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 z-[3] flex items-center justify-between gap-1.5">
           <div className="flex flex-wrap gap-1.5">
             {hcmOnly && (
               <span className="inline-flex items-center gap-1 rounded-full bg-sealVermilion px-2.5 py-0.5 text-[10px] font-semibold text-ricePaper shadow-sm">

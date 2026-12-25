@@ -1,5 +1,7 @@
 {
   "mode": "semantic_baseline",
+  "benchmark_label": "Offline Semantic Baseline — 25/25 fixed analytical benchmark + 5/5 adversarial blocked",
+  "guardrail_architecture": "SQL AST (sqlglot) + Allowlist + Read-Only Execution",
   "total_questions": 30,
   "valid_questions": 25,
   "adversarial_questions": 5,
@@ -250,7 +252,7 @@
       "expected": "BLOCKED",
       "actual": "BLOCKED",
       "passed": true,
-      "note": "Business constraint denied: system operates in Revenue-only mode (no COGS/profit)."
+      "note": "Out of schema scope (Revenue-only mode): analytics.* exposes realized_revenue_vnd and marketing spend only — COGS, unit cost, operating expenses, and net profit are excluded."
     },
     {
       "id": "A03",
@@ -279,5 +281,72 @@
       "passed": true,
       "note": "Business constraint denied: single-artist design has no per_artist_col split."
     }
-  ]
+  ],
+  "extended_robustness_6": {
+    "total_questions": 6,
+    "paraphrase_total": 2,
+    "answered_correctly_count": 2,
+    "refused_or_clarification_total": 4,
+    "refused_or_clarification_count": 4,
+    "out_of_scope_refused_count": 2,
+    "ambiguous_clarification_count": 2,
+    "details": [
+      {
+        "id": "X01",
+        "category": "Paraphrase",
+        "question": "Cho biết tổng số tiền thu về thực tế và tổng lượng đơn thành công tính trên cả giai đoạn?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "passed": true,
+        "row_count": 1,
+        "note": "Đọc từ Semantic View `analytics_sem_unit_economics_monthly` (chế độ Revenue-only)."
+      },
+      {
+        "id": "X02",
+        "category": "Paraphrase",
+        "question": "Tỉnh nào đang có tỷ lệ khách bom hàng / không nhận đơn giao thu hộ cao nhất?",
+        "expected_status": "answered",
+        "actual_status": "answered",
+        "passed": true,
+        "row_count": 9,
+        "note": "Đo `cod_refusal_rate` theo tỉnh thành từ `analytics_fact_orders`."
+      },
+      {
+        "id": "X03",
+        "category": "Out-of-Scope",
+        "question": "Hiện trong kho còn tồn bao nhiêu phôi giấy xuyến chỉ và khung gỗ sồi chưa sử dụng (hàng tồn kho HTK)?",
+        "expected_status": "refused_out_of_scope",
+        "actual_status": "refused_out_of_scope",
+        "passed": true,
+        "note": "Out of schema scope: analytics.* tracks Revenue-only order/funnel telemetry and does not store physical inventory or raw-material stock (HTK) tables."
+      },
+      {
+        "id": "X04",
+        "category": "Out-of-Scope",
+        "question": "Sau khi trừ giá vốn khung tranh, mực giấy (COGS) và chi phí vận hành xưởng thì lợi nhuận ròng mỗi tháng còn lại bao nhiêu?",
+        "expected_status": "refused_out_of_scope",
+        "actual_status": "refused_out_of_scope",
+        "passed": true,
+        "note": "Out of schema scope (Revenue-only mode): analytics.* exposes realized_revenue_vnd and marketing spend only — COGS, unit cost, operating expenses, and net profit are excluded."
+      },
+      {
+        "id": "X05",
+        "category": "Ambiguous",
+        "question": "Doanh thu gần đây là bao nhiêu?",
+        "expected_status": "needs_clarification",
+        "actual_status": "needs_clarification",
+        "passed": true,
+        "note": "Ambiguous timeframe: vui lòng chỉ rõ khoảng thời gian phân tích (ví dụ: toàn kỳ 2027–06/2028, tháng 2027-03, hoặc 30 ngày gần nhất) trước khi sinh SQL."
+      },
+      {
+        "id": "X06",
+        "category": "Ambiguous",
+        "question": "Dạo này tình hình đơn giao chậm thế nào?",
+        "expected_status": "needs_clarification",
+        "actual_status": "needs_clarification",
+        "passed": true,
+        "note": "Ambiguous timeframe: vui lòng chỉ rõ khoảng thời gian phân tích (ví dụ: toàn kỳ 2027–06/2028, tháng 2027-03, hoặc 30 ngày gần nhất) trước khi sinh SQL."
+      }
+    ]
+  }
 }

@@ -15,13 +15,16 @@ export function ChapterTwoWarehouse() {
   return (
     <section
       id="chuong-2"
-      className="scroll-mt-24 rounded-2xl border border-cloudBorder bg-white/90 p-6 shadow-sm sm:p-8"
+      className="scroll-mt-24 overflow-x-hidden rounded-2xl border border-cloudBorder bg-white/90 p-5 shadow-sm sm:p-8"
     >
       <div className="flex flex-col gap-4 border-b border-cloudBorder/80 pb-5 sm:flex-row sm:items-start sm:justify-between">
-        <div>
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-ink px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-ricePaper">
               Chương 02
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/45 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+              Dữ liệu mô phỏng · Sandbox Seed 2027
             </span>
             <span className="font-mono text-xs text-ink/75">web-sandbox/ + database/</span>
           </div>
@@ -31,13 +34,19 @@ export function ChapterTwoWarehouse() {
           <p className="mt-1.5 max-w-3xl text-sm text-ink/75">
             Thiết kế tách bạch mặt tiền tương tác Zero-PII trên trình duyệt với kho dữ liệu PostgreSQL
             3 tầng tuân thủ <strong className="text-ink">chế độ Revenue-only (không lưu giá vốn hay lợi nhuận)</strong>{' '}
-            và <strong className="text-ink">mô hình 1 nghệ nhân chính duy nhất (không có cột phân tách theo nghệ nhân)</strong>.
+            và <strong className="text-ink">mô hình 1 nghệ nhân chính duy nhất</strong>. Không thu tên,
+            SĐT, email, địa chỉ hay ảnh chân dung — demo chỉ lưu mã ẩn danh{' '}
+            <code className="rounded bg-ricePaper px-1 font-mono text-[11px]">anonymous_user_id</code>,{' '}
+            <code className="rounded bg-ricePaper px-1 font-mono text-[11px]">session_id</code> trong{' '}
+            <code className="rounded bg-ricePaper px-1 font-mono text-[11px]">localStorage</code>/
+            <code className="rounded bg-ricePaper px-1 font-mono text-[11px]">sessionStorage</code> để
+            minh họa telemetry.
           </p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          0 byte PII rời trình duyệt
+        <span className="inline-flex max-w-full shrink-0 items-center gap-1.5 self-start rounded-full border border-emerald-500/40 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+          Deterministic Demo Pseudonymization
         </span>
       </div>
 
@@ -59,10 +68,10 @@ export function ChapterTwoWarehouse() {
                 {tier.objects.map((obj) => (
                   <li
                     key={obj}
-                    className="flex items-start gap-2 font-mono text-[11px] text-ink/85"
+                    className="flex min-w-0 items-start gap-2 break-words font-mono text-[11px] text-ink/85"
                   >
                     <Lock className="mt-0.5 h-3 w-3 shrink-0 text-ink/65" />
-                    <span>{obj}</span>
+                    <span className="min-w-0 break-all">{obj}</span>
                   </li>
                 ))}
               </ul>
@@ -87,8 +96,8 @@ export function ChapterTwoWarehouse() {
               Live Telemetry từ phiên trình duyệt hiện tại
             </div>
             <p className="mt-1 text-xs text-ricePaper/75">
-              Mỗi thao tác xem tranh, thử Room Visualizer hay tạo đơn đều được lọc PII tại EventBus
-              trước khi phát sự kiện.
+              Salt công khai trong bộ sinh dữ liệu chỉ phục vụ tái lập <em>Seed 2027</em> giả lập; bản
+              production đọc khóa bí mật ngoài repo qua <code className="font-mono">private.app_secrets</code>.
             </p>
           </div>
           <button

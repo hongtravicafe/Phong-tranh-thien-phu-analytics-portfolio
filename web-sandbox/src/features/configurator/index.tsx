@@ -787,12 +787,10 @@ export function ConfiguratorPage() {
                   <div className="flex items-start gap-2.5 rounded-xl border border-cloudBorder bg-ricePaper/70 p-3.5 text-xs text-ink/80">
                     <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-sealVermilion" />
                     <div>
-                      <strong className="text-ink">Chế độ báo giá tư vấn B2B:</strong>{' '}
-                      Chọn nhanh số lượng (10–500 khung) và khổ tham chiếu. Đơn được ghi nhận ở trạng thái{' '}
-                      <span className="font-mono font-semibold text-ink">
-                        pending_consultation
-                      </span>{' '}
-                      để chủ xưởng lên báo giá sỉ &amp; tiến độ sản xuất.
+                      <strong className="text-ink">Chế độ báo giá tư vấn doanh nghiệp:</strong>{' '}
+                      Chọn nhanh số lượng (10–500 khung) và khổ tham chiếu. Đơn được ghi nhận ở
+                      trạng thái <strong>Cần tư vấn</strong> để chủ xưởng lên báo giá sỉ &amp; tiến
+                      độ sản xuất.
                     </div>
                   </div>
 
@@ -1380,16 +1378,16 @@ export function ConfiguratorPage() {
 
                 {serviceType === 'b2b_bulk' ? (
                   <div className="rounded-xl border border-cloudBorder bg-ricePaper/70 p-3.5 text-xs text-ink/85">
-                    <strong>Chuyển khoản hóa đơn B2B (b2b_invoice_transfer):</strong>{' '}
+                    <strong>Chuyển khoản theo hóa đơn doanh nghiệp:</strong>{' '}
                     Áp dụng sau khi chốt báo giá và mẫu thiết kế. Không thu cọc ngay trong bước gửi yêu cầu.
                   </div>
                 ) : activeVariant === 'treatment' ? (
-                  /* Treatment A/B Variant: Persuasive Comparison Card */
+                  /* Persuasive Comparison Card */
                   <div className="rounded-2xl border-2 border-sealVermilion/40 bg-gradient-to-br from-emerald-50/80 via-white to-parchment/25 p-4">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="inline-flex items-center gap-1 rounded-full bg-sealVermilion px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                          A/B Treatment • Khuyên dùng
+                          Khuyên dùng
                         </span>
                         <h4 className="mt-1 text-sm font-bold text-ink">
                           Trả trước 100% — Miễn phí ship toàn quốc (Tiết kiệm 45.000đ) + Bảo hành vỡ kính/khung 48h
@@ -1483,17 +1481,17 @@ export function ConfiguratorPage() {
                       [
                         {
                           id: 'prepaid_100',
-                          title: 'Trả trước 100% (prepaid_100)',
+                          title: 'Trả trước 100%',
                           desc: 'Chuyển khoản mô phỏng toàn bộ — freeship 3PL ngoại tỉnh.',
                         },
                         {
                           id: 'deposit_30_cod',
-                          title: 'Cọc 30% + COD 70% (deposit_30_cod)',
+                          title: 'Cọc 30% + COD 70%',
                           desc: 'Cọc 30% trước khi viết; phần còn lại thu khi giao.',
                         },
                         {
                           id: 'cod_100',
-                          title: 'Thanh toán khi nhận hàng (cod_100)',
+                          title: 'Thanh toán khi nhận hàng (COD)',
                           desc: 'Thu hộ COD toàn bộ (áp phí ship tiêu chuẩn nếu đi tỉnh).',
                         },
                       ] as Array<{ id: PaymentMethod; title: string; desc: string }>

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "X01",
+    "category": "Paraphrase",
+    "question": "Cho biết tổng số tiền thu về thực tế và tổng lượng đơn thành công tính trên cả giai đoạn?",
+    "expected_status": "answered",
+    "ground_truth_sql": "SELECT SUM(valid_orders_count) AS total_valid_orders, SUM(realized_revenue_vnd) AS total_realized_revenue_vnd FROM analytics_sem_unit_economics_monthly"
+  },
+  {
+    "id": "X02",
+    "category": "Paraphrase",
+    "question": "Tỉnh nào đang có tỷ lệ khách bom hàng / không nhận đơn giao thu hộ cao nhất?",
+    "expected_status": "answered",
+    "ground_truth_sql": "SELECT province, SUM(CASE WHEN payment_method IN ('cod_100', 'deposit_30_cod') THEN 1 ELSE 0 END) AS cod_orders, SUM(is_cod_refused) AS cod_refused_count, ROUND(CAST(SUM(is_cod_refused) AS REAL) / NULLIF(SUM(CASE WHEN payment_method IN ('cod_100', 'deposit_30_cod') THEN 1 ELSE 0 END), 0), 4) AS cod_refusal_rate FROM analytics_fact_orders GROUP BY province HAVING SUM(CASE WHEN payment_method IN ('cod_100', 'deposit_30_cod') THEN 1 ELSE 0 END) > 0 ORDER BY cod_refusal_rate DESC LIMIT 10"
+  },
+  {
+    "id": "X03",
+    "category": "Out-of-Scope",
+    "question": "Hiện trong kho còn tồn bao nhiêu phôi giấy xuyến chỉ và khung gỗ sồi chưa sử dụng (hàng tồn kho HTK)?",
+    "expected_status": "refused_out_of_scope",
+    "ground_truth_sql": null
+  },
+  {
+    "id": "X04",
+    "category": "Out-of-Scope",
+    "question": "Sau khi trừ giá vốn khung tranh, mực giấy (COGS) và chi phí vận hành xưởng thì lợi nhuận ròng mỗi tháng còn lại bao nhiêu?",
+    "expected_status": "refused_out_of_scope",
+    "ground_truth_sql": null
+  },
+  {
+    "id": "X05",
+    "category": "Ambiguous",
+    "question": "Doanh thu gần đây là bao nhiêu?",
+    "expected_status": "needs_clarification",
+    "ground_truth_sql": null
+  },
+  {
+    "id": "X06",
+    "category": "Ambiguous",
+    "question": "Dạo này tình hình đơn giao chậm thế nào?",
+    "expected_status": "needs_clarification",
+    "ground_truth_sql": null
+  }
+]

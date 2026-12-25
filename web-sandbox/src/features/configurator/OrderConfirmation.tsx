@@ -53,8 +53,12 @@ export function OrderConfirmation({
         <div>
           <dt className="text-ink/55">Trạng thái khởi tạo</dt>
           <dd className="mt-0.5">
-            <span className="rounded bg-ink px-2 py-0.5 font-mono text-[11px] font-semibold text-ricePaper">
-              {order.order_status}
+            <span className="rounded bg-ink px-2 py-0.5 text-[11px] font-semibold text-ricePaper">
+              {order.order_status === 'pending_consultation'
+                ? 'Cần tư vấn'
+                : order.order_status === 'confirmed_awaiting_payment'
+                  ? 'Đã ghi nhận · Chờ xác nhận'
+                  : order.order_status}
             </span>
           </dd>
         </div>
