@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface CrossfadeImageProps {
   src: string;
@@ -33,22 +33,26 @@ export function CrossfadeImage({
   const [currentSrc, setCurrentSrc] = useState(src);
   const [prevSrc, setPrevSrc] = useState<string | null>(null);
   const [incomingVisible, setIncomingVisible] = useState(true);
+  const currentSrcRef = useRef(src);
 
   useEffect(() => {
-    if (src === currentSrc) return;
+    if (src === currentSrcRef.current) return;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
+      currentSrcRef.current = src;
       setPrevSrc(null);
       setCurrentSrc(src);
       setIncomingVisible(true);
       return;
     }
 
-    setPrevSrc(currentSrc);
+    const outgoing = currentSrcRef.current;
+    currentSrcRef.current = src;
+    setPrevSrc(outgoing);
     setCurrentSrc(src);
     setIncomingVisible(false);
 
@@ -63,7 +67,7 @@ export function CrossfadeImage({
       window.cancelAnimationFrame(rafId);
       window.clearTimeout(timerId);
     };
-  }, [src, currentSrc, durationMs]);
+  }, [src, durationMs]);
 
   return (
     <div className={`relative h-full w-full overflow-hidden ${className}`}>

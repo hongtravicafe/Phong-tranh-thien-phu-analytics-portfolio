@@ -41,6 +41,9 @@ import {
   computeInitialCenterInNaturalPx,
   distanceInNaturalImagePx,
   formatCm,
+  getCompatibleRooms,
+  isArtworkSizeLocked,
+  pickCompatibleRoom,
   resolveArtworkDimensions,
 } from './visualizerUtils';
 import type {
@@ -63,22 +66,8 @@ function pickDefaultRoomForArtwork(
   artwork: ArtworkItem,
   preferredTone: GalleryTone
 ): RoomPreset {
-  const primary = ROOMS.find((r) => r.bg_id === artwork.primary_bg);
-  const alt = ROOMS.find((r) => r.bg_id === artwork.alt_bg);
-
-  if (artwork.display_group === 'tabletop_box') {
-    const preferredTable = ROOMS.find(
-      (r) => r.hang_zone.mode === 'tabletop_rest' && r.tone === preferredTone
-    );
-    if (preferredTable) return preferredTable;
-    const anyTable = ROOMS.find((r) => r.hang_zone.mode === 'tabletop_rest');
-    if (anyTable) return anyTable;
-  }
-
-  if (primary && primary.tone === preferredTone) return primary;
-  if (alt && alt.tone === preferredTone) return alt;
-  if (primary) return primary;
-  return ROOMS[0];
+  const compatible = getCompatibleRooms(artwork, 'ORIGINAL', ROOMS);
+  return pickCompatibleRoom(artwork, 'ORIGINAL', compatible, null, preferredTone, true);
 }
 
 export function VisualizerPage() {
@@ -148,9 +137,32 @@ export function VisualizerPage() {
     [selectedArtworkSlug]
   );
 
+  const sizeLocked = useMemo(
+    () => isArtworkSizeLocked(selectedArtwork),
+    [selectedArtwork]
+  );
+
+  const effectiveSizeKey: VisualizerSizeOption = sizeLocked
+    ? 'ORIGINAL'
+    : selectedSizeKey;
+
+  const compatibleRooms = useMemo(
+    () => getCompatibleRooms(selectedArtwork, effectiveSizeKey, ROOMS),
+    [selectedArtwork, effectiveSizeKey]
+  );
+
   const selectedRoom = useMemo(
-    () => ROOMS.find((r) => r.bg_id === selectedRoomId) ?? ROOMS[0],
-    [selectedRoomId]
+    () =>
+      compatibleRooms.find((r) => r.bg_id === selectedRoomId) ??
+      pickCompatibleRoom(
+        selectedArtwork,
+        effectiveSizeKey,
+        compatibleRooms,
+        selectedRoomId,
+        galleryTone,
+        false
+      ),
+    [compatibleRooms, selectedRoomId, selectedArtwork, effectiveSizeKey, galleryTone]
   );
 
   const sampleWallRoom = useMemo(
@@ -159,8 +171,8 @@ export function VisualizerPage() {
   );
 
   const activeDimensions = useMemo(
-    () => resolveArtworkDimensions(selectedArtwork, selectedSizeKey),
-    [selectedArtwork, selectedSizeKey]
+    () => resolveArtworkDimensions(selectedArtwork, effectiveSizeKey),
+    [selectedArtwork, effectiveSizeKey]
   );
 
   // Sync URL query param if user navigates directly to /visualizer?artwork=...
@@ -169,10 +181,15 @@ export function VisualizerPage() {
     if (!paramSlug) return;
     const match = ELIGIBLE_ARTWORKS.find((a) => a.slug === paramSlug);
     if (match) {
+      const nextRoom = pickDefaultRoomForArtwork(match, galleryTone);
+      const nextDims = resolveArtworkDimensions(match, 'ORIGINAL');
       setSelectedArtworkSlug(match.slug);
       setPolicyNoticeSlug(null);
-      setSelectedRoomId(pickDefaultRoomForArtwork(match, galleryTone).bg_id);
       setSelectedSizeKey('ORIGINAL');
+      setSelectedRoomId(nextRoom.bg_id);
+      setCenterPosNatPx(
+        computeInitialCenterInNaturalPx(nextRoom, nextDims.outerWidthCm, nextDims.outerHeightCm)
+      );
     } else if (POLICY_1A_EXCLUDED_SLUGS.has(paramSlug)) {
       setSelectedArtworkSlug(ELIGIBLE_ARTWORKS[0].slug);
       setPolicyNoticeSlug(paramSlug);
@@ -442,45 +459,83 @@ export function VisualizerPage() {
   const handleSelectArtwork = (artwork: ArtworkItem) => {
     setSelectedArtworkSlug(artwork.slug);
     setPolicyNoticeSlug(null);
-    const nextDims = resolveArtworkDimensions(artwork, selectedSizeKey);
+    setSelectedSizeKey('ORIGINAL');
+    const nextDims = resolveArtworkDimensions(artwork, 'ORIGINAL');
+    const nextCompat = getCompatibleRooms(artwork, 'ORIGINAL', ROOMS);
+    const nextRoom = pickCompatibleRoom(
+      artwork,
+      'ORIGINAL',
+      nextCompat,
+      selectedRoomId,
+      galleryTone,
+      true
+    );
+    if (nextRoom.bg_id !== selectedRoomId) {
+      setSelectedRoomId(nextRoom.bg_id);
+    }
     if (activeMode === 'preset_wall') {
-      // Keep tabletop items resting accurately on desk surface if already in a tabletop room
-      const nextPos = computeInitialCenterInNaturalPx(
-        selectedRoom,
-        nextDims.outerWidthCm,
-        nextDims.outerHeightCm
+      setCenterPosNatPx(
+        computeInitialCenterInNaturalPx(
+          nextRoom,
+          nextDims.outerWidthCm,
+          nextDims.outerHeightCm
+        )
       );
-      setCenterPosNatPx(nextPos);
     }
     emitVisualizerEvent({
       mode: activeMode,
       artworkSlug: artwork.slug,
-      roomId: activeMode === 'preset_wall' ? selectedRoom.bg_id : 'custom_user_wall',
-      sizeKey: selectedSizeKey,
-      pxPerCm: activePxPerCm,
+      roomId: activeMode === 'preset_wall' ? nextRoom.bg_id : 'custom_user_wall',
+      sizeKey: 'ORIGINAL',
+      pxPerCm: activeMode === 'preset_wall' ? nextRoom.px_per_cm : activePxPerCm,
       action: 'artwork_changed',
     });
   };
 
   const handleSelectSize = (sizeKey: VisualizerSizeOption) => {
+    if (isArtworkSizeLocked(selectedArtwork) && sizeKey !== 'ORIGINAL') {
+      return;
+    }
     setSelectedSizeKey(sizeKey);
     const nextDims = resolveArtworkDimensions(selectedArtwork, sizeKey);
-    if (activeMode === 'preset_wall' && selectedRoom.hang_zone.mode === 'tabletop_rest') {
-      // Keep bottom edge anchored on tabletop surface when resizing
-      const deskY =
-        selectedRoom.hang_zone.desk_surface_y_px ?? selectedRoom.height_px * 0.78;
-      const artNatH = nextDims.outerHeightCm * selectedRoom.px_per_cm;
-      setCenterPosNatPx((prev) => ({
-        x: prev.x,
-        y: deskY - artNatH / 2,
-      }));
+    const nextCompat = getCompatibleRooms(selectedArtwork, sizeKey, ROOMS);
+    const nextRoom = pickCompatibleRoom(
+      selectedArtwork,
+      sizeKey,
+      nextCompat,
+      selectedRoomId,
+      galleryTone,
+      false
+    );
+    const roomSwitched = nextRoom.bg_id !== selectedRoomId;
+    if (roomSwitched) {
+      setSelectedRoomId(nextRoom.bg_id);
+    }
+    if (activeMode === 'preset_wall') {
+      if (roomSwitched) {
+        setCenterPosNatPx(
+          computeInitialCenterInNaturalPx(
+            nextRoom,
+            nextDims.outerWidthCm,
+            nextDims.outerHeightCm
+          )
+        );
+      } else if (nextRoom.hang_zone.mode === 'tabletop_rest') {
+        const deskY =
+          nextRoom.hang_zone.desk_surface_y_px ?? nextRoom.height_px * 0.78;
+        const artNatH = nextDims.outerHeightCm * nextRoom.px_per_cm;
+        setCenterPosNatPx((prev) => ({
+          x: prev.x,
+          y: deskY - artNatH / 2,
+        }));
+      }
     }
     emitVisualizerEvent({
       mode: activeMode,
       artworkSlug: selectedArtwork.slug,
-      roomId: activeMode === 'preset_wall' ? selectedRoom.bg_id : 'custom_user_wall',
+      roomId: activeMode === 'preset_wall' ? nextRoom.bg_id : 'custom_user_wall',
       sizeKey,
-      pxPerCm: activePxPerCm,
+      pxPerCm: activeMode === 'preset_wall' ? nextRoom.px_per_cm : activePxPerCm,
       action: 'size_changed',
     });
   };
@@ -765,7 +820,7 @@ export function VisualizerPage() {
             Ướm thử trên tường — Phòng tranh tỷ lệ thật
           </h1>
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink/75">
-            Đặt tranh thư pháp lên <strong>7 không gian mẫu đã căn tỷ lệ</strong> hoặc chọn ảnh
+            Đặt tranh thư pháp lên <strong>{MANIFEST.total_rooms} không gian mẫu đã căn tỷ lệ</strong> hoặc chọn ảnh
             tường cục bộ (ảnh không rời trình duyệt) và kéo <strong>thanh căn tỷ lệ 2 giây kiểu Apple</strong>{' '}
             để kiểm chứng kích thước phủ bì thật trước khi đặt khung.
           </p>
@@ -838,7 +893,7 @@ export function VisualizerPage() {
                 : 'text-ink/75 hover:bg-ricePaper hover:text-ink'
             }`}
           >
-            7 Không gian mẫu đã căn tỷ lệ
+            {MANIFEST.total_rooms} Không gian mẫu đã căn tỷ lệ
           </button>
           <button
             type="button"
@@ -1093,22 +1148,40 @@ export function VisualizerPage() {
                   Đổi cỡ nhanh:
                 </span>
                 {VISUALIZER_SIZE_OPTIONS.map((opt) => {
-                  const isActive = selectedSizeKey === opt.key;
+                  const isActive = effectiveSizeKey === opt.key;
+                  const isLockedOption = sizeLocked && opt.key !== 'ORIGINAL';
                   return (
                     <button
                       key={opt.key}
                       type="button"
+                      disabled={isLockedOption}
+                      title={
+                        isLockedOption
+                          ? 'Trục bồi lụa cố định khổ dọc 30×80 cm'
+                          : undefined
+                      }
                       onClick={() => handleSelectSize(opt.key)}
                       className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                         isActive
                           ? 'bg-sealVermilion text-ricePaper shadow-sm'
-                          : 'border border-cloudBorder bg-white text-ink/80 hover:border-ink/40'
+                          : isLockedOption
+                            ? 'cursor-not-allowed border border-cloudBorder/60 bg-ricePaper/50 text-ink/35'
+                            : 'border border-cloudBorder bg-white text-ink/80 hover:border-ink/40'
                       }`}
                     >
-                      {opt.key === 'ORIGINAL' ? 'Kích thước thật' : opt.label}
+                      {opt.key === 'ORIGINAL'
+                        ? sizeLocked
+                          ? 'Chuẩn 30×80'
+                          : 'Kích thước thật'
+                        : opt.label}
                     </button>
                   );
                 })}
+                {sizeLocked && (
+                  <span className="ml-1 text-[11px] font-medium text-amber-800">
+                    Trục bồi lụa cố định 30×80 cm
+                  </span>
+                )}
               </div>
 
               <button
@@ -1239,7 +1312,8 @@ export function VisualizerPage() {
           {/* Conditional Right Panel: Preset Rooms vs 2-Second Calibration Controls */}
           {activeMode === 'preset_wall' ? (
             <RoomPickerPanel
-              rooms={ROOMS}
+              rooms={compatibleRooms}
+              totalRooms={MANIFEST.total_rooms}
               selectedRoomId={selectedRoom.bg_id}
               galleryTone={galleryTone}
               onSelectRoom={handleSelectRoom}

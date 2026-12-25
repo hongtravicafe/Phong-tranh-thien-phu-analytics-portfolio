@@ -6,6 +6,7 @@ import { getRoomShortTone } from './visualizerUtils';
 
 interface RoomPickerPanelProps {
   rooms: RoomPreset[];
+  totalRooms: number;
   selectedRoomId: string;
   galleryTone: GalleryTone;
   onSelectRoom: (room: RoomPreset) => void;
@@ -16,6 +17,7 @@ type RoomToneFilter = 'all' | GalleryTone;
 
 export function RoomPickerPanel({
   rooms,
+  totalRooms,
   selectedRoomId,
   galleryTone,
   onSelectRoom,
@@ -47,11 +49,16 @@ export function RoomPickerPanel({
   return (
     <div className="rounded-2xl border border-cloudBorder bg-white/80 p-4 shadow-sm backdrop-blur-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-sealVermilion" />
-          <h2 className="font-serif text-xl font-semibold text-ink">
-            7 Không gian mẫu đã căn tỷ lệ
-          </h2>
+        <div className="flex items-start gap-2">
+          <Layers className="mt-0.5 h-4 w-4 shrink-0 text-sealVermilion" />
+          <div>
+            <h2 className="font-serif text-xl font-semibold leading-snug text-ink">
+              {rooms.length} không gian phù hợp với cỡ tranh đang chọn
+            </h2>
+            <p className="text-[11px] text-ink/60">
+              Lọc tự động từ {totalRooms} không gian chuẩn tỷ lệ
+            </p>
+          </div>
         </div>
         <span className="rounded-full border border-cloudBorder bg-ricePaper px-2.5 py-0.5 text-[11px] font-medium text-ink/70">
           Đồng bộ:{' '}

@@ -1,5 +1,7 @@
 export type GalleryTone = 'bright_minimalist' | 'warm_east_asian';
 
+export type RoomCategory = 'tabletop_small' | 'wall_medium' | 'wall_wide';
+
 export interface HangZone {
   mode: 'wall_center' | 'tabletop_rest';
   x_center_px: number;
@@ -13,6 +15,7 @@ export interface RoomPreset {
   bg_id: string;
   tone: GalleryTone;
   tone_label: string;
+  room_category: RoomCategory;
   name: string;
   webp_file: string;
   width_px: number;

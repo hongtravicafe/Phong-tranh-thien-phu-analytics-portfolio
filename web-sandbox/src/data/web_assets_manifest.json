@@ -1,11 +1,11 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-20T13:36:11+07:00",
+  "generated_at": "2026-12-25T22:15:48+07:00",
   "dimension_rule": "inner_width_cm x inner_height_cm measure artwork behind glass (excluding outer frame moulding); Room Visualizer scales using outer_est dimensions.",
   "total_artworks": 24,
-  "total_rooms": 7,
-  "total_webp_files": 79,
-  "total_bundle_mb": 10.5,
+  "total_rooms": 10,
+  "total_webp_files": 82,
+  "total_bundle_mb": 10.73,
   "rooms": [
     {
       "bg_id": "bg_living_room_sofa",
@@ -25,7 +25,8 @@
         "max_h_px": 560,
         "desk_surface_y_px": null
       },
-      "file_size_kb": 89.8
+      "file_size_kb": 89.8,
+      "room_category": "wall_wide"
     },
     {
       "bg_id": "bg_desk_tabletop",
@@ -45,7 +46,8 @@
         "max_h_px": 740,
         "desk_surface_y_px": 948
       },
-      "file_size_kb": 47.2
+      "file_size_kb": 47.2,
+      "room_category": "tabletop_small"
     },
     {
       "bg_id": "bg_office_opening",
@@ -65,7 +67,8 @@
         "max_h_px": 560,
         "desk_surface_y_px": null
       },
-      "file_size_kb": 80.5
+      "file_size_kb": 80.5,
+      "room_category": "wall_wide"
     },
     {
       "bg_id": "bg_gallery_wall_clean",
@@ -85,7 +88,8 @@
         "max_h_px": 840,
         "desk_surface_y_px": null
       },
-      "file_size_kb": 35.7
+      "file_size_kb": 35.7,
+      "room_category": "wall_medium"
     },
     {
       "bg_id": "bg_tea_room_zen",
@@ -105,7 +109,8 @@
         "max_h_px": 620,
         "desk_surface_y_px": null
       },
-      "file_size_kb": 96.9
+      "file_size_kb": 96.9,
+      "room_category": "wall_wide"
     },
     {
       "bg_id": "bg_hallway_scroll",
@@ -125,7 +130,8 @@
         "max_h_px": 1120,
         "desk_surface_y_px": null
       },
-      "file_size_kb": 97.0
+      "file_size_kb": 97.0,
+      "room_category": "wall_medium"
     },
     {
       "bg_id": "bg_tea_tabletop_zen",
@@ -145,7 +151,71 @@
         "max_h_px": 720,
         "desk_surface_y_px": 928
       },
-      "file_size_kb": 98.8
+      "file_size_kb": 98.8,
+      "room_category": "tabletop_small"
+    },
+    {
+      "bg_id": "bg_bookshelf_cabinet_light",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "room_category": "tabletop_small",
+      "name": "Mặt tủ / kệ sách gỗ sồi sáng sát tường kem + sách & lọ gốm",
+      "webp_file": "web-ready/rooms/bg_bookshelf_cabinet_light.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 18.0,
+      "reference_width_cm": 89,
+      "hang_zone": {
+        "mode": "tabletop_rest",
+        "x_center_px": 800,
+        "y_center_px": null,
+        "max_w_px": 920,
+        "max_h_px": 740,
+        "desk_surface_y_px": 1036
+      },
+      "file_size_kb": 37.9
+    },
+    {
+      "bg_id": "bg_tea_cabinet_zen",
+      "tone": "warm_east_asian",
+      "tone_label": "Tông 2 — Phòng Trà Á Đông Gỗ Trầm Ấm",
+      "room_category": "tabletop_small",
+      "name": "Mặt tủ trà gỗ óc chó trầm Á Đông + ấm tử sa & cành trúc",
+      "webp_file": "web-ready/rooms/bg_tea_cabinet_zen.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 18.0,
+      "reference_width_cm": 89,
+      "hang_zone": {
+        "mode": "tabletop_rest",
+        "x_center_px": 790,
+        "y_center_px": null,
+        "max_w_px": 940,
+        "max_h_px": 720,
+        "desk_surface_y_px": 972
+      },
+      "file_size_kb": 106.2
+    },
+    {
+      "bg_id": "bg_reading_nook_medium",
+      "tone": "bright_minimalist",
+      "tone_label": "Tông 1 — Sáng Tối Giản Hiện Đại",
+      "room_category": "wall_medium",
+      "name": "Góc đọc sách tối giản tường kem vừa + tủ gỗ sồi thấp (~139cm)",
+      "webp_file": "web-ready/rooms/bg_reading_nook_medium.webp",
+      "width_px": 1600,
+      "height_px": 1200,
+      "px_per_cm": 11.5,
+      "reference_width_cm": 139,
+      "hang_zone": {
+        "mode": "wall_center",
+        "x_center_px": 800,
+        "y_center_px": 445,
+        "max_w_px": 1180,
+        "max_h_px": 760,
+        "desk_surface_y_px": null
+      },
+      "file_size_kb": 38.7
     }
   ],
   "artworks": [
@@ -225,7 +295,7 @@
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
       "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_tea_tabletop_zen",
       "primary_webp": "web-ready/img_2648__primary.webp",
       "alt_webp": "web-ready/img_2648__alt.webp",
       "cutout_webp": "web-ready/img_2648__cutout.webp",
@@ -781,7 +851,7 @@
       "use_in_visualizer": "no",
       "display_group": "tabletop_box",
       "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_tea_tabletop_zen",
       "primary_webp": "web-ready/img_2658__primary.webp",
       "alt_webp": "web-ready/img_2658__alt.webp",
       "cutout_webp": "web-ready/img_2658__cutout.webp",
@@ -893,7 +963,7 @@
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
       "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_tea_tabletop_zen",
       "primary_webp": "web-ready/img_2660__primary.webp",
       "alt_webp": "web-ready/img_2660__alt.webp",
       "cutout_webp": "web-ready/img_2660__cutout.webp",
@@ -949,8 +1019,8 @@
       "selling_price_vnd": 110000,
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
-      "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "primary_bg": "bg_bookshelf_cabinet_light",
+      "alt_bg": "bg_tea_cabinet_zen",
       "primary_webp": "web-ready/img_2661__primary.webp",
       "alt_webp": "web-ready/img_2661__alt.webp",
       "cutout_webp": "web-ready/img_2661__cutout.webp",
@@ -959,30 +1029,30 @@
         1400
       ],
       "sizes_kb": {
-        "primary": 66.0,
-        "alt": 114.8,
+        "primary": 60.6,
+        "alt": 131.6,
         "cutout": 268.3
       },
       "render_boxes": {
         "primary": {
-          "px": 654,
-          "py": 626,
+          "px": 674,
+          "py": 714,
           "w": 252,
           "h": 322,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": null
+          "bg_rendered": "bg_bookshelf_cabinet_light"
         },
         "alt": {
-          "px": 659,
-          "py": 606,
+          "px": 664,
+          "py": 650,
           "w": 252,
           "h": 322,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": "bg_tea_tabletop_zen"
+          "bg_rendered": "bg_tea_cabinet_zen"
         }
       }
     },
@@ -1006,8 +1076,8 @@
       "selling_price_vnd": 110000,
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
-      "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "primary_bg": "bg_bookshelf_cabinet_light",
+      "alt_bg": "bg_tea_cabinet_zen",
       "primary_webp": "web-ready/img_2662__primary.webp",
       "alt_webp": "web-ready/img_2662__alt.webp",
       "cutout_webp": "web-ready/img_2662__cutout.webp",
@@ -1016,30 +1086,30 @@
         1400
       ],
       "sizes_kb": {
-        "primary": 61.4,
-        "alt": 110.3,
+        "primary": 56.8,
+        "alt": 127.1,
         "cutout": 188.1
       },
       "render_boxes": {
         "primary": {
-          "px": 654,
-          "py": 622,
+          "px": 674,
+          "py": 710,
           "w": 252,
           "h": 326,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": null
+          "bg_rendered": "bg_bookshelf_cabinet_light"
         },
         "alt": {
-          "px": 659,
-          "py": 602,
+          "px": 664,
+          "py": 646,
           "w": 252,
           "h": 326,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": "bg_tea_tabletop_zen"
+          "bg_rendered": "bg_tea_cabinet_zen"
         }
       }
     },
@@ -1063,8 +1133,8 @@
       "selling_price_vnd": 100000,
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
-      "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "primary_bg": "bg_bookshelf_cabinet_light",
+      "alt_bg": "bg_tea_cabinet_zen",
       "primary_webp": "web-ready/img_2663__primary.webp",
       "alt_webp": "web-ready/img_2663__alt.webp",
       "cutout_webp": "web-ready/img_2663__cutout.webp",
@@ -1073,30 +1143,30 @@
         1400
       ],
       "sizes_kb": {
-        "primary": 59.6,
-        "alt": 108.8,
+        "primary": 55.4,
+        "alt": 126.3,
         "cutout": 227.7
       },
       "render_boxes": {
         "primary": {
-          "px": 654,
-          "py": 696,
+          "px": 674,
+          "py": 784,
           "w": 252,
           "h": 252,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": null
+          "bg_rendered": "bg_bookshelf_cabinet_light"
         },
         "alt": {
-          "px": 659,
-          "py": 676,
+          "px": 664,
+          "py": 720,
           "w": 252,
           "h": 252,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": "bg_tea_tabletop_zen"
+          "bg_rendered": "bg_tea_cabinet_zen"
         }
       }
     },
@@ -1120,8 +1190,8 @@
       "selling_price_vnd": 100000,
       "use_in_visualizer": "yes",
       "display_group": "tabletop_box",
-      "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "primary_bg": "bg_bookshelf_cabinet_light",
+      "alt_bg": "bg_tea_cabinet_zen",
       "primary_webp": "web-ready/img_2664__primary.webp",
       "alt_webp": "web-ready/img_2664__alt.webp",
       "cutout_webp": "web-ready/img_2664__cutout.webp",
@@ -1130,30 +1200,30 @@
         1400
       ],
       "sizes_kb": {
-        "primary": 58.1,
-        "alt": 107.5,
+        "primary": 53.7,
+        "alt": 124.4,
         "cutout": 208.5
       },
       "render_boxes": {
         "primary": {
-          "px": 654,
-          "py": 696,
+          "px": 674,
+          "py": 784,
           "w": 252,
           "h": 252,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": null
+          "bg_rendered": "bg_bookshelf_cabinet_light"
         },
         "alt": {
-          "px": 659,
-          "py": 676,
+          "px": 664,
+          "py": 720,
           "w": 252,
           "h": 252,
           "px_per_cm": 18.0,
           "mode": "tabletop_rest",
           "is_closeup_crop": false,
-          "bg_rendered": "bg_tea_tabletop_zen"
+          "bg_rendered": "bg_tea_cabinet_zen"
         }
       }
     },
@@ -1178,7 +1248,7 @@
       "use_in_visualizer": "no",
       "display_group": "tabletop_box",
       "primary_bg": "bg_desk_tabletop",
-      "alt_bg": "bg_tea_room_zen",
+      "alt_bg": "bg_tea_tabletop_zen",
       "primary_webp": "web-ready/img_2665__primary.webp",
       "alt_webp": "web-ready/img_2665__alt.webp",
       "cutout_webp": "web-ready/img_2665__cutout.webp",

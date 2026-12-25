@@ -1,4 +1,4 @@
-import type { ArtworkItem, RoomPreset, SizeCode } from '../../types';
+import type { ArtworkItem, GalleryTone, RoomPreset, SizeCode } from '../../types';
 import { SIZE_SPECS } from '../../lib/pricing';
 
 export type VisualizerSizeOption = 'ORIGINAL' | 'S' | 'M' | 'L' | 'XL';
@@ -73,10 +73,34 @@ export interface ResolvedDimensions {
   orientedFromVertical: boolean;
 }
 
+export const SILK_SCROLL_ALLOWED_ROOM_IDS: ReadonlySet<string> = new Set([
+  'bg_hallway_scroll',
+  'bg_gallery_wall_clean',
+  'bg_reading_nook_medium',
+  'bg_tea_room_zen',
+]);
+
+export function isArtworkSizeLocked(artwork: ArtworkItem): boolean {
+  return artwork.size_code === 'TRUC_BOI';
+}
+
 export function resolveArtworkDimensions(
   artwork: ArtworkItem,
   sizeOption: VisualizerSizeOption
 ): ResolvedDimensions {
+  if (isArtworkSizeLocked(artwork)) {
+    return {
+      sizeKey: 'ORIGINAL',
+      sizeCodeForConfig: 'TRUC_BOI',
+      label: 'Kích thước chuẩn Trục bồi (30×80 cm)',
+      innerWidthCm: artwork.inner_width_cm,
+      innerHeightCm: artwork.inner_height_cm,
+      outerWidthCm: artwork.outer_est_width_cm,
+      outerHeightCm: artwork.outer_est_height_cm,
+      orientedFromVertical: false,
+    };
+  }
+
   if (sizeOption === 'ORIGINAL') {
     return {
       sizeKey: 'ORIGINAL',
@@ -107,6 +131,97 @@ export function resolveArtworkDimensions(
     outerHeightCm: shouldSwap ? spec.outerEstWidthCm : spec.outerEstHeightCm,
     orientedFromVertical: shouldSwapToHorizontal,
   };
+}
+
+/**
+ * 4-tier size-aware room filter:
+ * 1. TRUC_BOI (30×80): only tall/medium scroll-friendly walls (no tabletop)
+ * 2. Size S (11×11, 11×15, or S button): strictly 4 tabletop_small rooms
+ * 3. Size M (26×54, M button) & CUSTOM 46×46 square: strictly 3 wall_medium rooms
+ * 4. Size L / XL / CUSTOM > L: wall_wide + bg_gallery_wall_clean (+ bg_hallway_scroll for vertical XL only; never horizontal >=68cm in narrow hallway)
+ */
+export function getCompatibleRooms(
+  artwork: ArtworkItem,
+  sizeOption: VisualizerSizeOption,
+  rooms: RoomPreset[]
+): RoomPreset[] {
+  if (isArtworkSizeLocked(artwork)) {
+    const scrollRooms = rooms.filter((r) => SILK_SCROLL_ALLOWED_ROOM_IDS.has(r.bg_id));
+    return scrollRooms.length > 0 ? scrollRooms : rooms.filter((r) => r.hang_zone.mode === 'wall_center');
+  }
+
+  const dims = resolveArtworkDimensions(artwork, sizeOption);
+  const maxInner = Math.max(dims.innerWidthCm, dims.innerHeightCm);
+
+  // Group 1 — Size S (tabletop_small)
+  const isSmallTabletop =
+    sizeOption === 'S' ||
+    (sizeOption === 'ORIGINAL' &&
+      (artwork.size_code === 'S' ||
+        artwork.size_code === 'ITEM' ||
+        (dims.innerWidthCm <= 20 && dims.innerHeightCm <= 20)));
+
+  if (isSmallTabletop) {
+    const tabletop = rooms.filter((r) => r.room_category === 'tabletop_small');
+    return tabletop.length > 0 ? tabletop : rooms.filter((r) => r.hang_zone.mode === 'tabletop_rest');
+  }
+
+  // Group 2 — Size M & medium square CUSTOM 46×46
+  const isMediumWall =
+    sizeOption === 'M' ||
+    (sizeOption === 'ORIGINAL' &&
+      (artwork.size_code === 'M' || (artwork.size_code === 'CUSTOM' && maxInner <= 50)));
+
+  if (isMediumWall) {
+    const medium = rooms.filter((r) => r.room_category === 'wall_medium');
+    return medium.length > 0 ? medium : rooms.filter((r) => r.hang_zone.mode === 'wall_center');
+  }
+
+  // Group 3 — Size L / XL / CUSTOM > L (wall_wide + gallery wall; vertical XL may also use hallway)
+  const isVerticalXl =
+    (sizeOption === 'XL' || (sizeOption === 'ORIGINAL' && artwork.size_code === 'XL')) &&
+    dims.innerHeightCm > dims.innerWidthCm &&
+    dims.innerWidthCm < 68;
+
+  const wide = rooms.filter(
+    (r) =>
+      r.room_category === 'wall_wide' ||
+      r.bg_id === 'bg_gallery_wall_clean' ||
+      (isVerticalXl && r.bg_id === 'bg_hallway_scroll')
+  );
+  return wide.length > 0 ? wide : rooms.filter((r) => r.hang_zone.mode === 'wall_center');
+}
+
+export function pickCompatibleRoom(
+  artwork: ArtworkItem,
+  sizeOption: VisualizerSizeOption,
+  compatibleRooms: RoomPreset[],
+  currentRoomId: string | null,
+  preferredTone: GalleryTone,
+  preferArtworkCuratedBg = false
+): RoomPreset {
+  if (
+    !preferArtworkCuratedBg &&
+    currentRoomId &&
+    compatibleRooms.some((r) => r.bg_id === currentRoomId)
+  ) {
+    return compatibleRooms.find((r) => r.bg_id === currentRoomId)!;
+  }
+
+  if (sizeOption === 'ORIGINAL') {
+    const primary = compatibleRooms.find((r) => r.bg_id === artwork.primary_bg);
+    const alt = compatibleRooms.find((r) => r.bg_id === artwork.alt_bg);
+    if (primary && primary.tone === preferredTone) return primary;
+    if (alt && alt.tone === preferredTone) return alt;
+    if (preferArtworkCuratedBg && primary) return primary;
+  }
+
+  if (currentRoomId) {
+    const existing = compatibleRooms.find((r) => r.bg_id === currentRoomId);
+    if (existing) return existing;
+  }
+
+  return compatibleRooms.find((r) => r.tone === preferredTone) ?? compatibleRooms[0];
 }
 
 export interface PointPx {

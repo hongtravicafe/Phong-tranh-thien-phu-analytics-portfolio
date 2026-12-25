@@ -35,7 +35,7 @@ Single header Inspector button, concise 2-line hero caption, horizontal swipe th
 ![Mobile Gallery Home](docs/screenshots/mobile-home.png)
 
 ### 2. 2D Room Visualizer (2s Scale Calibration)
-22/24 wall-mountable artworks across 7 calibrated room scenes plus local wall-photo selection (image stays in browser memory). [Open full-size image](docs/screenshots/visualizer-2d.png)
+22/24 wall-mountable artworks across 10 calibrated room scenes (with size-aware room filtering) plus local wall-photo selection (image stays in browser memory). [Open full-size image](docs/screenshots/visualizer-2d.png)
 
 ![2D Room Visualizer](docs/screenshots/visualizer-2d.png)
 
@@ -93,7 +93,7 @@ flowchart LR
 
 *Data badge on live site: **Dữ liệu mô phỏng · Sandbox Seed 2027***
 
-- **Frontend (`web-sandbox/`):** Vite + React 18 + TypeScript + Tailwind CSS + Recharts with 24 photographed calligraphy artworks, Dual-Tone switching, 2D Room Visualizer (**22/24** cutout artworks across **7** calibrated room scenes + **local wall-photo selection; image stays in browser memory**), Configurator v1 across 4 service lines, explicit **`Triện: Thiên Đức`** seal label next to the brand logo, single-fire scroll-reveal, and full `prefers-reduced-motion` support.
+- **Frontend (`web-sandbox/`):** Vite + React 18 + TypeScript + Tailwind CSS + Recharts with 24 photographed calligraphy artworks, Dual-Tone switching, 2D Room Visualizer (**22/24** cutout artworks across **10** calibrated room scenes with size-aware room filtering + **local wall-photo selection; image stays in browser memory**), Configurator v1 across 4 service lines, explicit **`Triện: Thiên Đức`** seal label next to the brand logo, single-fire scroll-reveal, and full `prefers-reduced-motion` support.
 - **Database (`database/`):** 3-tier PostgreSQL 16 schema (`public.*` + `private.*` vault → anonymous `analytics.*` star schema in **Revenue-only, single-artisan mode** → 14 standardized metrics semantic layer).
 
 ---
