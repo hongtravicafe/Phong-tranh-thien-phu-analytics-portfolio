@@ -15,7 +15,7 @@
   * Toàn kỳ (visitor-level): Control `3,360` vs Treatment `2,982` → **SRM FAIL** (`p = 2.0691e-06`).
   * Cửa sổ lệch liên tiếp đầu kỳ tự phát hiện (**`2027-03-01` → `2027-03-03`**, `3` ngày, ngưỡng `alpha = 0.001`): Control `736` vs Treatment `429` (`p = 2.3738e-19`).
   * Cửa sổ sạch (**từ `2027-03-04`**): Control `2,624` vs Treatment `2,553` → **SRM PASS** (`p = 0.3238`).
-  * Statistical Power (tại MDE = 2.0pp): **`62.23%`**.
+  * Statistical Power (tại MDE = 2.0pp): **`62.23%`**. *Power ở MDE 2 pp là 62.23% (< mục tiêu 80%), nên dễ bỏ sót hiệu ứng nhỏ cỡ 2 pp; mức tăng đo được +2.98 pp (p = 0.0008) cần đọc thận trọng.*
 * **Bước 2 — Primary vs Guardrail Metrics (Visitor-level, cửa sổ sạch):**
   * **Visualizer Adoption:** `18.14%` → `29.34%` (**`+11.20 pp`**, 95% CI `[+8.90, +13.50]`, `p = 0.0000e+00`).
   * **Order Conversion (Tổng thể):** `10.14%` → `13.12%` (**`+2.98 pp`**, 95% CI `[+1.24, +4.73]`, `p = 8.0338e-04`).
@@ -31,10 +31,18 @@
 * **Kiểm tra SRM (visitor-level):** Control `3,733` vs Treatment `3,683` → **PASS** (`p = 0.5615`).
 * **Tác động đơn ngoại tỉnh (`external_3pl` orders):**
   * **`external_prepaid_100_share`:** `34.62%` → `57.24%` (**`+22.62 pp`**, 95% CI `[+11.78, +33.47]`, `p = 6.7783e-05`) — có ý nghĩa thống kê.
-  * **`external_cod_refusal_rate`:** `4.49%` → `0.66%` (`-3.83 pp`, `p = 0.0347`) — Có ý nghĩa thống kê ở mức alpha = 0.05 (p = 0.0347), tuy nhiên cỡ mẫu sự kiện còn nhỏ (7/156 vs 1/152) — cần theo dõi thêm.
-* **Heterogeneous Treatment Effect (HTE — Opposite Subgroup Effects, `Checkout → Order`):**
-  * **Cơ cấu mẫu checkout thực tế:** `1,014` New (`58.28%`) vs `726` Returning (`41.72%`), tổng `1,740` visitors.
-  * **Chỉ số gộp toàn bộ Checkout:** `48.87%` → `47.67%` (**`-1.20 pp`**, `p = 0.6173`).
-  * **Phân nhóm 1 — Khách mới lần đầu (`New Visitors`, tính trên toàn lịch sử `page_view`):** `47.58%` → `40.24%` (**`-7.34 pp`**, `p = 0.0186`).
-  * **Phân nhóm 2 — Khách quay lại (`Returning Visitors`):** `50.68%` → `57.89%` (**`+7.21 pp`**, `p = 0.0512`).
-* **Khuyến nghị phân tích của tác giả (`author_recommendation`):** TARGETED ROLLOUT (Khuyến nghị của tác giả) — Không bật đại trà cho toàn bộ khách truy cập. Ưu tiên hiển thị thẻ freeship trả trước 100% cho nhóm khách ngoại tỉnh quay lại; với khách mới lần đầu, kết hợp thông điệp bảo hành vỡ kính/khung 48h và huy hiệu tin cậy.
+  * **`external_cod_refusal_rate` (`fisher_exact_two_sided`, `OR = 0.1410`):** `4.49%` → `0.66%` (`-3.83 pp`, `Fisher p = 0.0670`) — Fisher's exact test chưa đạt ngưỡng ý nghĩa α = 0.05 (p = 0.0670, cỡ mẫu sự kiện nhỏ 7/156 vs 1/152) — chưa đủ bằng chứng thống kê kết luận giảm tỷ lệ từ chối COD.
+* **Heterogeneous Treatment Effect (HTE — Pre-Treatment Covariate, `Checkout → Order`):**
+  * **Cơ sở phân loại:** `pre_treatment_first_exposure (first_exp_ts > global_first_page_view_ts; phân loại New/Returning dựa trên lịch sử page_view trước lần đầu tiếp xúc thí nghiệm)`
+  * **Cơ cấu mẫu checkout thực tế:** `1,555` New (`89.37%`) vs `185` Returning (`10.63%`), tổng `1,740` visitors.
+  * **Chỉ số gộp toàn bộ Checkout:** `48.87%` → `47.67%` (**`-1.20 pp`**, `p = 0.6173`, chưa có ý nghĩa thống kê).
+  * **Phân nhóm 1 — Khách mới lần đầu (`New Visitors`, pre-treatment):** `49.18%` → `47.00%` (`-2.18 pp`, 95% CI `[-7.14, +2.79]`, `p = 0.3900`) — *tín hiệu định hướng, chưa đạt `p < 0.05`*.
+  * **Phân nhóm 2 — Khách quay lại (`Returning Visitors`, pre-treatment):** `46.24%` → `53.26%` (`+7.02 pp`, 95% CI `[-7.35, +21.40]`, `p = 0.3394`) — *tín hiệu định hướng, chưa đạt `p < 0.05`*.
+* **Kế hoạch cỡ mẫu vòng Pilot tiếp theo (pre-specified `MDE = 5.0 pp`, `α = 0.05`, `Power = 80%`, thời lượng hiện tại `153` ngày):**
+
+| Phân nhóm Checkout (pre-treatment) | `p0` (Control) | `n / nhánh` | Tổng `n` cần | `n` đã có | Lưu lượng/ngày | Thời gian chạy ước tính |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **New Visitors** | `49.18%` | `1,567` | `3,134` | `1,555` | `10.16` | **`308.4` ngày (`~10.3` tháng)** |
+| **Returning Visitors** | `46.24%` | `1,568` | `3,136` | `185` | `1.21` | **`2593.6` ngày (`~86.5` tháng)** |
+
+* **Khuyến nghị phân tích của tác giả (`author_recommendation`):** TARGETED PILOT — Validate with Larger Sample (Khuyến nghị của tác giả) — Chỉ tỷ trọng trả trước 100% ở đơn ngoại tỉnh (+22.62 pp, p = 6.78e-05) đạt ý nghĩa thống kê rõ rệt; còn chênh lệch Checkout→Order giữa nhóm New (-2.18 pp, p = 0.3900) vs Returning (+7.02 pp, p = 0.3394) theo phân loại pre-treatment và tỷ lệ từ chối COD (Fisher exact p = 0.0670) mới dừng ở mức giả thuyết định hướng, cần kiểm chứng bằng vòng Pilot cỡ mẫu lớn hơn theo kế hoạch cỡ mẫu MDE 5 pp.

@@ -129,6 +129,8 @@ export function ChapterThreeScmLab() {
 
   const codMetric = prepaidExp.external_cod_refusal_rate;
   const retMetric = prepaidExp.hte_checkout_returning_visitors;
+  const newMetric = prepaidExp.hte_checkout_new_visitors;
+  const pilotPlan = prepaidExp.pilot_sample_size_plan;
   const bounceMetric = visExp.guardrail_low_end_mobile_bounce;
 
   return (
@@ -306,6 +308,10 @@ export function ChapterThreeScmLab() {
           </span>
         </div>
 
+        <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3.5 py-2 text-xs text-amber-950">
+          <strong>Lưu ý Statistical Power:</strong> {visExp.power_caveat}
+        </div>
+
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-lg border border-cloudBorder bg-ricePaper/50 p-3">
             <div className="text-[11px] text-ink/75">Visualizer Adoption</div>
@@ -411,9 +417,9 @@ export function ChapterThreeScmLab() {
               Kịch bản 3 — Hiệu ứng không đồng nhất giữa các phân nhóm (HTE — Opposite Subgroup Effects)
             </div>
             <h3 className="mt-1 break-words font-serif text-xl font-semibold text-ink">
-              exp_prepaid_freeship_copy_v1: Overall phẳng (
-              {formatSignedPp(prepaidExp.guardrail_checkout_to_order_overall.diff_pp_2d)}) che giấu tác
-              động ngược chiều giữa New &amp; Returning
+              exp_prepaid_freeship_copy_v1: Trả trước ngoại tỉnh tăng{' '}
+              {formatSignedPp(prepaidExp.external_prepaid_100_share.diff_pp_2d)} (sig); phân rã
+              New vs Returning (pre-treatment) cho tín hiệu định hướng ngược chiều
             </h3>
           </div>
           <span className="max-w-full break-words rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
@@ -458,34 +464,85 @@ export function ChapterThreeScmLab() {
               p = {formatPValue(prepaidExp.guardrail_checkout_to_order_overall.p_value)} (chưa sig)
             </div>
           </div>
-          <div className="rounded-lg border border-red-200 bg-red-50/60 p-3 text-xs">
-            <div className="text-red-900">
-              New Visitors C→O ({prepaidExp.hte_sample_counts.new_visitors_share_pct.toFixed(2)}%)
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs">
+            <div className="text-amber-950">
+              New Visitors C→O ({prepaidExp.hte_sample_counts.new_visitors_share_pct.toFixed(2)}% · pre-treatment)
             </div>
-            <div className="mt-1 font-semibold text-red-800">
-              {prepaidExp.hte_checkout_new_visitors.control_pct_2d.toFixed(2)}% →{' '}
-              {prepaidExp.hte_checkout_new_visitors.treatment_pct_2d.toFixed(2)}% (
-              {formatSignedPp(prepaidExp.hte_checkout_new_visitors.diff_pp_2d)})
+            <div className="mt-1 font-semibold text-amber-900">
+              {newMetric.control_pct_2d.toFixed(2)}% → {newMetric.treatment_pct_2d.toFixed(2)}% (
+              {formatSignedPp(newMetric.diff_pp_2d)})
             </div>
-            <div className="text-[11px] text-red-900/80">
-              n = {prepaidExp.hte_sample_counts.new_visitors_checkout} · p ={' '}
-              {formatPValue(prepaidExp.hte_checkout_new_visitors.p_value)}
+            <div className="text-[11px] text-amber-900/90">
+              n = {prepaidExp.hte_sample_counts.new_visitors_checkout.toLocaleString('en-US')} · p ={' '}
+              {formatPValue(newMetric.p_value)}
+            </div>
+            <div className="mt-1 text-[10.5px] font-medium text-amber-950">
+              Tín hiệu định hướng — chưa đạt ý nghĩa thống kê (p &gt; 0.05), cần pilot thêm
             </div>
           </div>
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-xs">
-            <div className="text-emerald-900">
+          <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-xs">
+            <div className="text-amber-950">
               Returning Visitors C→O (
-              {prepaidExp.hte_sample_counts.returning_visitors_share_pct.toFixed(2)}%)
+              {prepaidExp.hte_sample_counts.returning_visitors_share_pct.toFixed(2)}% · pre-treatment)
             </div>
-            <div className="mt-1 font-semibold text-emerald-800">
+            <div className="mt-1 font-semibold text-amber-900">
               {retMetric.control_pct_2d.toFixed(2)}% → {retMetric.treatment_pct_2d.toFixed(2)}% (
               {formatSignedPp(retMetric.diff_pp_2d)})
             </div>
-            <div className="text-[11px] text-emerald-900/80">
-              n = {prepaidExp.hte_sample_counts.returning_visitors_checkout} · p ={' '}
+            <div className="text-[11px] text-amber-900/90">
+              n = {prepaidExp.hte_sample_counts.returning_visitors_checkout.toLocaleString('en-US')} · p ={' '}
               {formatPValue(retMetric.p_value)}
-              {!retMetric.statistically_significant ? ' (sát ngưỡng 0.05)' : ''}
             </div>
+            <div className="mt-1 text-[10.5px] font-medium text-amber-950">
+              Tín hiệu định hướng — chưa đạt ý nghĩa thống kê (p &gt; 0.05), cần pilot thêm
+            </div>
+          </div>
+        </div>
+
+        {/* Pilot Sample Size & Runtime Plan (Pre-specified MDE = 5.0 pp) */}
+        <div className="mt-4 rounded-xl border border-cloudBorder bg-ricePaper/50 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-semibold text-ink">
+              Kế hoạch cỡ mẫu vòng Pilot tiếp theo (pre-specified MDE = {pilotPlan.mde_pp.toFixed(1)} pp · α ={' '}
+              {pilotPlan.alpha} · Power = {(pilotPlan.power * 100).toFixed(0)}%)
+            </div>
+            <span className="rounded-full border border-cloudBorder bg-white px-2.5 py-0.5 text-[10.5px] font-medium text-ink/75">
+              Thời lượng hiện tại: {pilotPlan.experiment_duration_days} ngày
+            </span>
+          </div>
+          <p className="mt-1 text-[11px] text-ink/75">{pilotPlan.basis_note}</p>
+
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            {[
+              { label: 'New Visitors (pre-treatment)', data: pilotPlan.new_visitors },
+              { label: 'Returning Visitors (pre-treatment)', data: pilotPlan.returning_visitors },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="min-w-0 rounded-lg border border-cloudBorder bg-white p-3 text-xs"
+              >
+                <div className="font-semibold text-ink">{item.label}</div>
+                <div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-ink/80">
+                  <div>
+                    p0 (Control): <strong>{item.data.p0_control_pct_2d.toFixed(2)}%</strong>
+                  </div>
+                  <div>
+                    Cần/nhánh: <strong>{item.data.required_n_per_arm.toLocaleString('en-US')}</strong>
+                  </div>
+                  <div>
+                    Tổng n cần: <strong>{item.data.required_total_n.toLocaleString('en-US')}</strong>
+                  </div>
+                  <div>
+                    Đã có: <strong>{item.data.observed_total_n.toLocaleString('en-US')}</strong> (
+                    {item.data.observed_daily_checkout_visitors.toFixed(2)}/ngày)
+                  </div>
+                </div>
+                <div className="mt-2 border-t border-cloudBorder/70 pt-1.5 text-[11px] font-semibold text-sealVermilion">
+                  Ước tính thời gian chạy: {item.data.estimated_runtime_days.toLocaleString('en-US')} ngày (~
+                  {item.data.estimated_runtime_months.toFixed(1)} tháng)
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -497,19 +554,23 @@ export function ChapterThreeScmLab() {
             {prepaidExp.author_recommendation}
           </div>
           <div className="text-ink/80">
-            <strong>External COD Refusal Rate:</strong> {codMetric.control_pct_2d.toFixed(2)}% →{' '}
-            {codMetric.treatment_pct_2d.toFixed(2)}% ({formatSignedPp(codMetric.diff_pp_2d)}, p ={' '}
-            {formatPValue(codMetric.p_value)}). {codMetric.evidence_note}
+            <strong>External COD Refusal Rate (Fisher&apos;s Exact Test — 2 phía):</strong>{' '}
+            {codMetric.control_pct_2d.toFixed(2)}% → {codMetric.treatment_pct_2d.toFixed(2)}% (
+            {formatSignedPp(codMetric.diff_pp_2d)}, OR = {codMetric.odds_ratio.toFixed(4)}, p ={' '}
+            {formatPValue(codMetric.p_value)}
+            {!codMetric.statistically_significant ? ' · chưa đạt α = 0.05' : ''}).{' '}
+            {codMetric.evidence_note}
           </div>
           <div className="border-t border-cloudBorder pt-2 text-[11px] text-ink/75">
-            <strong>Cơ cấu mẫu &amp; Đơn vị phân tích:</strong> Visitor-level (
+            <strong>Cơ cấu mẫu &amp; Cơ sở phân loại:</strong> Visitor-level (
             <code className="font-mono">{prepaidExp.randomization_unit}</code>);{' '}
             {prepaidExp.hte_sample_counts.total_checkout_visitors.toLocaleString('en-US')} checkout
             visitors gồm <strong>{prepaidExp.hte_sample_counts.new_visitors_share_pct.toFixed(2)}% New</strong>{' '}
             ({prepaidExp.hte_sample_counts.new_visitors_checkout.toLocaleString('en-US')}) và{' '}
             <strong>{prepaidExp.hte_sample_counts.returning_visitors_share_pct.toFixed(2)}% Returning</strong>{' '}
-            ({prepaidExp.hte_sample_counts.returning_visitors_checkout.toLocaleString('en-US')}), phân
-            loại từ toàn bộ lịch sử <code className="font-mono">page_view</code>.
+            ({prepaidExp.hte_sample_counts.returning_visitors_checkout.toLocaleString('en-US')}) —{' '}
+            <code className="break-all font-mono text-[10.5px]">pre_treatment_first_exposure</code>{' '}
+            (so sánh lần đầu tiếp xúc thí nghiệm với toàn bộ lịch sử <code className="font-mono">page_view</code>).
           </div>
         </div>
       </article>

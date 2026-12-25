@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from scipy.stats import chisquare, norm, ttest_ind
+from scipy.stats import chisquare, fisher_exact, norm, ttest_ind
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = BASE_DIR / "data"
@@ -83,6 +83,25 @@ def achieved_power_two_prop(p1: float, mde_abs: float, n_per_arm: int, alpha: fl
     z_crit = norm.ppf(1.0 - alpha / 2.0)
     power = 1.0 - norm.cdf((z_crit * se0 - abs(p2 - p1)) / max(1e-9, se1))
     return round(float(power), 4)
+
+
+def required_sample_size_two_prop(
+    p0: float,
+    mde_abs: float = 0.05,
+    alpha: float = 0.05,
+    power: float = 0.80,
+) -> int:
+    """Required per-arm sample size for a two-sided two-proportion z-test using pre-specified MDE."""
+    p1 = min(0.99, max(0.01, p0 + mde_abs))
+    p_bar = 0.5 * (p0 + p1)
+    z_alpha = float(norm.ppf(1.0 - alpha / 2.0))
+    z_beta = float(norm.ppf(power))
+    num = (
+        z_alpha * math.sqrt(2.0 * p_bar * (1.0 - p_bar))
+        + z_beta * math.sqrt(p0 * (1.0 - p0) + p1 * (1.0 - p1))
+    )
+    delta = max(1e-9, abs(p1 - p0))
+    return int(math.ceil((num / delta) ** 2))
 
 
 def detect_leading_srm_window(
@@ -303,6 +322,10 @@ def run_ab_analysis() -> dict[str, Any]:
         int(fast_trt["has_order"].sum()), len(fast_trt),
     )
 
+    e1_power = achieved_power_two_prop(
+        e1_order_overall["control_rate"], 0.02, min(c1_clean, t1_clean)
+    )
+
     exp1_summary: dict[str, Any] = {
         "randomization_unit": "anonymous_user_id",
         "within_anonymous_user_id_variant_switch_count": e1_switches,
@@ -324,8 +347,11 @@ def run_ab_analysis() -> dict[str, Any]:
             "clean_window_p_value": _round_p(srm_p_clean),
             "daily_anomalies": e1_srm_scan["leading_anomalous_days"],
         },
-        "power_at_2pp_mde": achieved_power_two_prop(
-            e1_order_overall["control_rate"], 0.02, min(c1_clean, t1_clean)
+        "power_at_2pp_mde": e1_power,
+        "power_caveat": (
+            f"Power ở MDE 2 pp là {e1_power * 100:.2f}% (< mục tiêu 80%), "
+            f"nên dễ bỏ sót hiệu ứng nhỏ cỡ 2 pp; mức tăng đo được "
+            f"{e1_order_overall['diff_pp_2d']:+.2f} pp (p = {e1_order_overall['p_value']:.4f}) cần đọc thận trọng."
         ),
         "primary_visualizer_adoption": e1_viz_adoption,
         "primary_order_conversion_overall": e1_order_overall,
@@ -352,23 +378,17 @@ def run_ab_analysis() -> dict[str, Any]:
     e2_ev = events[events["experiment_id"] == "exp_prepaid_freeship_copy_v1"].sort_values("event_ts").copy()
     e2_vis = e2_ev.groupby("anonymous_user_id").agg(
         first_exp_date=("event_date", "min"),
+        first_exp_ts=("event_ts", "min"),
         variant=("variant", "first"),
         has_checkout=("event_name", lambda s: int((s == "begin_checkout").any())),
         has_order=("event_name", lambda s: int((s == "order_placed").any())),
     ).reset_index()
 
-    # Determine returning visitor status at each visitor's first checkout session
-    # using FULL page_view history (no experiment_id filter)
-    chk_sessions = e2_ev[e2_ev["event_name"] == "begin_checkout"][["anonymous_user_id", "session_id"]].drop_duplicates()
-    e2_pv_chk = pv[pv["experiment_id"] == "exp_prepaid_freeship_copy_v1"][["anonymous_user_id", "session_id", "event_ts"]]
-    chk_pv_ts = chk_sessions.merge(e2_pv_chk, on=["anonymous_user_id", "session_id"], how="left")
-    first_chk_ts = chk_pv_ts.groupby("anonymous_user_id")["event_ts"].min().to_dict()
-
-    e2_vis["first_checkout_session_ts"] = e2_vis["anonymous_user_id"].map(first_chk_ts)
+    # Pre-treatment New vs Returning classification using FULL page_view history
+    # prior to the visitor's FIRST exposure to exp_prepaid_freeship_copy_v1
     e2_vis["is_returning_visitor"] = e2_vis.apply(
         lambda r: bool(
-            pd.notna(r["first_checkout_session_ts"])
-            and r["first_checkout_session_ts"] > first_visit_map.get(r["anonymous_user_id"], r["first_checkout_session_ts"])
+            r["first_exp_ts"] > first_visit_map.get(r["anonymous_user_id"], r["first_exp_ts"])
         ),
         axis=1,
     )
@@ -386,7 +406,7 @@ def run_ab_analysis() -> dict[str, Any]:
         int(chk_trt["has_order"].sum()), len(chk_trt),
     )
 
-    # HTE (Opposite Subgroup Effects): First-time vs Returning visitors at Checkout
+    # HTE (Opposite Subgroup Effects): Pre-treatment New vs Returning visitors at Checkout
     new_c = chk_ctrl[~chk_ctrl["is_returning_visitor"]]
     new_t = chk_trt[~chk_trt["is_returning_visitor"]]
     ret_c = chk_ctrl[chk_ctrl["is_returning_visitor"]]
@@ -401,7 +421,55 @@ def run_ab_analysis() -> dict[str, Any]:
     new_share_pct = round(new_chk_vis / max(1, total_chk_vis) * 100.0, 2)
     ret_share_pct = round(100.0 - new_share_pct, 2)
 
-    # Order-level external_3pl prepaid_100 share & COD refusal rate
+    # Pre-specified MDE 5.0 pp pilot sample size & runtime plan (never observed effect)
+    exp2_duration_days = max(
+        1,
+        int(
+            (
+                pd.to_datetime(e2_vis["first_exp_date"].max())
+                - pd.to_datetime(e2_vis["first_exp_date"].min())
+            ).days
+            + 1
+        ),
+    )
+    pilot_mde_abs = 0.05
+    pilot_alpha = 0.05
+    pilot_power = 0.80
+
+    def _build_pilot_subgroup(sub_ctrl: pd.DataFrame, sub_obs_total: int) -> dict[str, Any]:
+        p0_exact = int(sub_ctrl["has_order"].sum()) / max(1, len(sub_ctrl))
+        n_per_arm = required_sample_size_two_prop(
+            p0_exact, mde_abs=pilot_mde_abs, alpha=pilot_alpha, power=pilot_power
+        )
+        n_total = 2 * n_per_arm
+        daily_rate_exact = sub_obs_total / exp2_duration_days
+        est_days = round(n_total / max(1e-9, daily_rate_exact), 1)
+        return {
+            "p0_control_rate": round(p0_exact, 5),
+            "p0_control_pct_2d": round(p0_exact * 100.0, 2),
+            "required_n_per_arm": n_per_arm,
+            "required_total_n": n_total,
+            "observed_total_n": int(sub_obs_total),
+            "observed_daily_checkout_visitors": round(daily_rate_exact, 2),
+            "estimated_runtime_days": est_days,
+            "estimated_runtime_months": round(est_days / 30.0, 1),
+        }
+
+    pilot_sample_size_plan: dict[str, Any] = {
+        "mde_abs": pilot_mde_abs,
+        "mde_pp": 5.0,
+        "alpha": pilot_alpha,
+        "power": pilot_power,
+        "experiment_duration_days": exp2_duration_days,
+        "basis_note": (
+            "Tính theo pre-specified MDE = 5.0 pp (không dùng hiệu ứng quan sát), "
+            "kiểm định 2 phía α = 0.05, Power = 80%, dùng p0 = control_rate của từng phân nhóm."
+        ),
+        "new_visitors": _build_pilot_subgroup(new_c, new_chk_vis),
+        "returning_visitors": _build_pilot_subgroup(ret_c, ret_chk_vis),
+    }
+
+    # Order-level external_3pl prepaid_100 share & COD refusal rate (Fisher's exact test)
     e2_ord = orders[orders["experiment_id"] == "exp_prepaid_freeship_copy_v1"].copy()
     e2_ext = e2_ord[e2_ord["shipping_zone"] == "external_3pl"]
     ext_c = e2_ext[e2_ext["variant"] == "control"]
@@ -410,26 +478,52 @@ def run_ab_analysis() -> dict[str, Any]:
         int((ext_c["payment_method"] == "prepaid_100").sum()), len(ext_c),
         int((ext_t["payment_method"] == "prepaid_100").sum()), len(ext_t),
     )
-    e2_ext_cod_refusal = two_prop_ztest(
-        int(ext_c["is_cod_refused"].sum()), len(ext_c),
-        int(ext_t["is_cod_refused"].sum()), len(ext_t),
+
+    ctrl_ref = int(ext_c["is_cod_refused"].sum())
+    ctrl_n_ext = int(len(ext_c))
+    trt_ref = int(ext_t["is_cod_refused"].sum())
+    trt_n_ext = int(len(ext_t))
+    odds_ratio, p_fisher = fisher_exact(
+        [[trt_ref, trt_n_ext - trt_ref], [ctrl_ref, ctrl_n_ext - ctrl_ref]],
+        alternative="two-sided",
     )
-    if e2_ext_cod_refusal["p_value"] >= 0.05:
-        e2_ext_cod_refusal["evidence_note"] = (
-            f"Không có ý nghĩa thống kê (p = {e2_ext_cod_refusal['p_value']:.4f} >= 0.05) — "
-            "chưa đủ bằng chứng kết luận giảm tỷ lệ từ chối COD."
-        )
-    else:
-        e2_ext_cod_refusal["evidence_note"] = (
-            f"Có ý nghĩa thống kê ở mức alpha = 0.05 (p = {e2_ext_cod_refusal['p_value']:.4f}), "
-            f"tuy nhiên cỡ mẫu sự kiện còn nhỏ ({int(ext_c['is_cod_refused'].sum())}/{len(ext_c)} "
-            f"vs {int(ext_t['is_cod_refused'].sum())}/{len(ext_t)}) — cần theo dõi thêm."
-        )
+    c_cod_rate = ctrl_ref / max(1, ctrl_n_ext)
+    t_cod_rate = trt_ref / max(1, trt_n_ext)
+    c_cod_pct = round(c_cod_rate * 100.0, 2)
+    t_cod_pct = round(t_cod_rate * 100.0, 2)
+    p_fisher_f = float(p_fisher)
+    e2_ext_cod_refusal: dict[str, Any] = {
+        "control_count": ctrl_ref,
+        "control_n": ctrl_n_ext,
+        "treatment_count": trt_ref,
+        "treatment_n": trt_n_ext,
+        "control_rate": round(c_cod_rate, 5),
+        "treatment_rate": round(t_cod_rate, 5),
+        "control_pct_2d": c_cod_pct,
+        "treatment_pct_2d": t_cod_pct,
+        "diff_pp": round((t_cod_rate - c_cod_rate) * 100.0, 3),
+        "diff_pp_2d": round(t_cod_pct - c_cod_pct, 2),
+        "test_method": "fisher_exact_two_sided",
+        "odds_ratio": round(float(odds_ratio), 4),
+        "p_value": _round_p(p_fisher_f),
+        "statistically_significant": bool(p_fisher_f < 0.05),
+        "evidence_note": (
+            f"Fisher's exact test chưa đạt ngưỡng ý nghĩa α = 0.05 "
+            f"(p = {p_fisher_f:.4f}, cỡ mẫu sự kiện nhỏ {ctrl_ref}/{ctrl_n_ext} vs {trt_ref}/{trt_n_ext}) — "
+            "chưa đủ bằng chứng thống kê kết luận giảm tỷ lệ từ chối COD."
+            if p_fisher_f >= 0.05
+            else f"Fisher's exact test đạt ngưỡng α = 0.05 (p = {p_fisher_f:.4f}), nhưng cỡ mẫu nhỏ ({ctrl_ref}/{ctrl_n_ext} vs {trt_ref}/{trt_n_ext})."
+        ),
+    }
 
     exp2_summary: dict[str, Any] = {
         "randomization_unit": "anonymous_user_id",
         "within_anonymous_user_id_variant_switch_count": e2_switches,
         "consistency_note": CONSISTENCY_NOTE,
+        "visitor_classification_basis": (
+            "pre_treatment_first_exposure (first_exp_ts > global_first_page_view_ts; "
+            "phân loại New/Returning dựa trên lịch sử page_view trước lần đầu tiếp xúc thí nghiệm)"
+        ),
         "srm": {
             "control_visitors": c2_cnt,
             "treatment_visitors": t2_cnt,
@@ -449,11 +543,16 @@ def run_ab_analysis() -> dict[str, Any]:
             "new_visitors_share_pct": new_share_pct,
             "returning_visitors_share_pct": ret_share_pct,
         },
+        "pilot_sample_size_plan": pilot_sample_size_plan,
         "recommendation_source": RECOMMENDATION_SOURCE,
         "author_recommendation": (
-            "TARGETED ROLLOUT (Khuyến nghị của tác giả) — Không bật đại trà cho toàn bộ khách truy cập. "
-            "Ưu tiên hiển thị thẻ freeship trả trước 100% cho nhóm khách ngoại tỉnh quay lại; "
-            "với khách mới lần đầu, kết hợp thông điệp bảo hành vỡ kính/khung 48h và huy hiệu tin cậy."
+            "TARGETED PILOT — Validate with Larger Sample (Khuyến nghị của tác giả) — "
+            f"Chỉ tỷ trọng trả trước 100% ở đơn ngoại tỉnh (+{e2_ext_prepaid['diff_pp_2d']:.2f} pp, "
+            f"p = {e2_ext_prepaid['p_value']:.2e}) đạt ý nghĩa thống kê rõ rệt; còn chênh lệch "
+            f"Checkout→Order giữa nhóm New ({e2_new_chk['diff_pp_2d']:+.2f} pp, p = {e2_new_chk['p_value']:.4f}) "
+            f"vs Returning ({e2_ret_chk['diff_pp_2d']:+.2f} pp, p = {e2_ret_chk['p_value']:.4f}) theo phân loại "
+            f"pre-treatment và tỷ lệ từ chối COD (Fisher exact p = {e2_ext_cod_refusal['p_value']:.4f}) mới dừng ở "
+            "mức giả thuyết định hướng, cần kiểm chứng bằng vòng Pilot cỡ mẫu lớn hơn theo kế hoạch cỡ mẫu MDE 5 pp."
         ),
     }
 
@@ -484,6 +583,9 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
     nw = e2["hte_checkout_new_visitors"]
     rt = e2["hte_checkout_returning_visitors"]
     sc = e2["hte_sample_counts"]
+    pp = e2["pilot_sample_size_plan"]
+    pn = pp["new_visitors"]
+    pr = pp["returning_visitors"]
 
     md = f"""# A/B Test Readout & Decision Memo (Simulated E-Commerce Experimentation Lab)
 
@@ -502,7 +604,7 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
   * Toàn kỳ (visitor-level): Control `{s1['full_window_control']:,}` vs Treatment `{s1['full_window_treatment']:,}` → **SRM FAIL** (`p = {s1['full_window_p_value']:.4e}`).
   * Cửa sổ lệch liên tiếp đầu kỳ tự phát hiện (**`{s1['detected_srm_start_date']}` → `{s1['detected_srm_end_date']}`**, `{s1['detected_srm_days_count']}` ngày, ngưỡng `alpha = 0.001`): Control `{s1['detected_srm_control']:,}` vs Treatment `{s1['detected_srm_treatment']:,}` (`p = {s1['detected_srm_p_value']:.4e}`).
   * Cửa sổ sạch (**từ `{s1['clean_window_start_date']}`**): Control `{s1['clean_window_control']:,}` vs Treatment `{s1['clean_window_treatment']:,}` → **SRM PASS** (`p = {s1['clean_window_p_value']:.4f}`).
-  * Statistical Power (tại MDE = 2.0pp): **`{e1['power_at_2pp_mde']*100:.2f}%`**.
+  * Statistical Power (tại MDE = 2.0pp): **`{e1['power_at_2pp_mde']*100:.2f}%`**. *{e1['power_caveat']}*
 * **Bước 2 — Primary vs Guardrail Metrics (Visitor-level, cửa sổ sạch):**
   * **Visualizer Adoption:** `{va['control_pct_2d']:.2f}%` → `{va['treatment_pct_2d']:.2f}%` (**`{va['diff_pp_2d']:+.2f} pp`**, 95% CI `[{va['ci95_low_pp']:+.2f}, {va['ci95_high_pp']:+.2f}]`, `p = {va['p_value']:.4e}`).
   * **Order Conversion (Tổng thể):** `{o1['control_pct_2d']:.2f}%` → `{o1['treatment_pct_2d']:.2f}%` (**`{o1['diff_pp_2d']:+.2f} pp`**, 95% CI `[{o1['ci95_low_pp']:+.2f}, {o1['ci95_high_pp']:+.2f}]`, `p = {o1['p_value']:.4e}`).
@@ -518,12 +620,20 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
 * **Kiểm tra SRM (visitor-level):** Control `{e2['srm']['control_visitors']:,}` vs Treatment `{e2['srm']['treatment_visitors']:,}` → **{e2['srm']['status']}** (`p = {e2['srm']['p_value']:.4f}`).
 * **Tác động đơn ngoại tỉnh (`external_3pl` orders):**
   * **`external_prepaid_100_share`:** `{ep['control_pct_2d']:.2f}%` → `{ep['treatment_pct_2d']:.2f}%` (**`{ep['diff_pp_2d']:+.2f} pp`**, 95% CI `[{ep['ci95_low_pp']:+.2f}, {ep['ci95_high_pp']:+.2f}]`, `p = {ep['p_value']:.4e}`) — có ý nghĩa thống kê.
-  * **`external_cod_refusal_rate`:** `{cr['control_pct_2d']:.2f}%` → `{cr['treatment_pct_2d']:.2f}%` (`{cr['diff_pp_2d']:+.2f} pp`, `p = {cr['p_value']:.4f}`) — {cr['evidence_note']}
-* **Heterogeneous Treatment Effect (HTE — Opposite Subgroup Effects, `Checkout → Order`):**
+  * **`external_cod_refusal_rate` (`{cr['test_method']}`, `OR = {cr['odds_ratio']:.4f}`):** `{cr['control_pct_2d']:.2f}%` → `{cr['treatment_pct_2d']:.2f}%` (`{cr['diff_pp_2d']:+.2f} pp`, `Fisher p = {cr['p_value']:.4f}`) — {cr['evidence_note']}
+* **Heterogeneous Treatment Effect (HTE — Pre-Treatment Covariate, `Checkout → Order`):**
+  * **Cơ sở phân loại:** `{e2['visitor_classification_basis']}`
   * **Cơ cấu mẫu checkout thực tế:** `{sc['new_visitors_checkout']:,}` New (`{sc['new_visitors_share_pct']:.2f}%`) vs `{sc['returning_visitors_checkout']:,}` Returning (`{sc['returning_visitors_share_pct']:.2f}%`), tổng `{sc['total_checkout_visitors']:,}` visitors.
-  * **Chỉ số gộp toàn bộ Checkout:** `{co['control_pct_2d']:.2f}%` → `{co['treatment_pct_2d']:.2f}%` (**`{co['diff_pp_2d']:+.2f} pp`**, `p = {co['p_value']:.4f}`).
-  * **Phân nhóm 1 — Khách mới lần đầu (`New Visitors`, tính trên toàn lịch sử `page_view`):** `{nw['control_pct_2d']:.2f}%` → `{nw['treatment_pct_2d']:.2f}%` (**`{nw['diff_pp_2d']:+.2f} pp`**, `p = {nw['p_value']:.4f}`).
-  * **Phân nhóm 2 — Khách quay lại (`Returning Visitors`):** `{rt['control_pct_2d']:.2f}%` → `{rt['treatment_pct_2d']:.2f}%` (**`{rt['diff_pp_2d']:+.2f} pp`**, `p = {rt['p_value']:.4f}`).
+  * **Chỉ số gộp toàn bộ Checkout:** `{co['control_pct_2d']:.2f}%` → `{co['treatment_pct_2d']:.2f}%` (**`{co['diff_pp_2d']:+.2f} pp`**, `p = {co['p_value']:.4f}`, chưa có ý nghĩa thống kê).
+  * **Phân nhóm 1 — Khách mới lần đầu (`New Visitors`, pre-treatment):** `{nw['control_pct_2d']:.2f}%` → `{nw['treatment_pct_2d']:.2f}%` (`{nw['diff_pp_2d']:+.2f} pp`, 95% CI `[{nw['ci95_low_pp']:+.2f}, {nw['ci95_high_pp']:+.2f}]`, `p = {nw['p_value']:.4f}`) — *tín hiệu định hướng, chưa đạt `p < 0.05`*.
+  * **Phân nhóm 2 — Khách quay lại (`Returning Visitors`, pre-treatment):** `{rt['control_pct_2d']:.2f}%` → `{rt['treatment_pct_2d']:.2f}%` (`{rt['diff_pp_2d']:+.2f} pp`, 95% CI `[{rt['ci95_low_pp']:+.2f}, {rt['ci95_high_pp']:+.2f}]`, `p = {rt['p_value']:.4f}`) — *tín hiệu định hướng, chưa đạt `p < 0.05`*.
+* **Kế hoạch cỡ mẫu vòng Pilot tiếp theo (pre-specified `MDE = {pp['mde_pp']:.1f} pp`, `α = {pp['alpha']}`, `Power = {pp['power']*100:.0f}%`, thời lượng hiện tại `{pp['experiment_duration_days']}` ngày):**
+
+| Phân nhóm Checkout (pre-treatment) | `p0` (Control) | `n / nhánh` | Tổng `n` cần | `n` đã có | Lưu lượng/ngày | Thời gian chạy ước tính |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **New Visitors** | `{pn['p0_control_pct_2d']:.2f}%` | `{pn['required_n_per_arm']:,}` | `{pn['required_total_n']:,}` | `{pn['observed_total_n']:,}` | `{pn['observed_daily_checkout_visitors']:.2f}` | **`{pn['estimated_runtime_days']:.1f}` ngày (`~{pn['estimated_runtime_months']:.1f}` tháng)** |
+| **Returning Visitors** | `{pr['p0_control_pct_2d']:.2f}%` | `{pr['required_n_per_arm']:,}` | `{pr['required_total_n']:,}` | `{pr['observed_total_n']:,}` | `{pr['observed_daily_checkout_visitors']:.2f}` | **`{pr['estimated_runtime_days']:.1f}` ngày (`~{pr['estimated_runtime_months']:.1f}` tháng)** |
+
 * **Khuyến nghị phân tích của tác giả (`author_recommendation`):** {e2['author_recommendation']}
 """
     out_md = REPORTS_DIR / "ab_test_decision_memo.md"

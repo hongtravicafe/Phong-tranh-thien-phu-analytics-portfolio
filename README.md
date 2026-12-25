@@ -9,9 +9,9 @@
 
 ## Key Findings
 
-- **Real Public Data (GA4 & Olist):** In **359,847 GA4 sessions**, Mobile accounts for **39.76% of traffic** (`143,071` sessions) and converts slightly higher than Desktop (`1.39%` vs `1.32%`, `+0.07 pp`), while 30-day web return retention falls sharply during peak holiday cohorts (`16.81% → 6.62%`). In **99,441 Olist orders**, deliveries **4–7 days late** drop average review score from **`4.294★ → 2.316★`** and spike 1★ reviews from **`6.59% → 53.02%`** (true repeat rate: **`3.04%`** via `customer_unique_id`).
-- **Visitor-Level Experimentation (`anonymous_user_id`, Seed 2027):** Removing an auto-detected 3-day allocation skew (`2027-03-01..03`, `p = 2.37e-19`) yields clean SRM PASS (`2,624` vs `2,553`, `p = 0.3238`); the visualizer CTA increases order conversion **`10.14% → 13.12%` (`+2.98 pp`, `p = 0.0008`)** but adds **`+612.9 ms` LCP** on low-end mobile (`2124.5ms → 2737.4ms`).
-- **Subgroup Effects (HTE) & Read-Only SQL Safety:** Prepaid freeship copy raises outer-province `prepaid_100` share **`34.62% → 57.24%` (`+22.62 pp`, `p = 6.78e-05`)**, while Checkout→Order shifts **oppositely** for New (`47.58% → 40.24%`, `-7.34 pp`, `p = 0.0186`) vs Returning (`50.68% → 57.89%`, `+7.21 pp`, `p = 0.0512`, borderline) — and the **Read-Only SQL Query Router & `sqlglot` AST Guardrail** passes `25/25` fixed queries + `5/5` adversarial blocks + `6/6` extended robustness checks (`2/2` paraphrase, `2/2` out-of-scope refusal, `2/2` ambiguous clarification).
+- Mobile drives `39.76%` of `359,847` GA4 sessions with higher CVR than Desktop (`1.39%` vs `1.32%`), while `4–7d` late Olist deliveries (`99,441` orders) drop review scores from `4.294★` to `2.316★` (`53.02%` 1★).
+- After filtering an auto-detected 3-day SRM skew (`p = 2.37e-19`), the visualizer CTA lifts conversion `+2.98 pp` (`p = 0.0008`; `62.23%` power @ 2pp MDE caveat) at `+612.9 ms` low-end mobile LCP cost (`CONDITIONAL SHIP`).
+- Prepaid freeship copy lifts outer-province `prepaid_100` share `+22.62 pp` (`p = 6.78e-05`) while pre-treatment subgroup C→O (`p = 0.39` / `0.34`) and COD refusal (`Fisher p = 0.0670`) remain directional (`TARGETED PILOT`), and the `sqlglot` AST router passes `30/30` core + `6/6` robustness checks.
 
 ---
 
@@ -118,15 +118,22 @@ Single-source dataset metrics from `analytics-engine/reports/daily_dq_summary.js
 
 > **Randomization & Consistency Disclosure:** Both experiments randomize and analyze at **visitor level (`anonymous_user_id`)**, with **`0` variant switches within the same `anonymous_user_id`**. Variant consistency holds strictly within `anonymous_user_id`; this does **not** claim 0% real-world cross-device/browser contamination for logged-out users.
 >
-> **Recommendation Attribution:** All rollout notes (`CONDITIONAL SHIP`, `TARGETED ROLLOUT`) are explicit **`author_recommendation` conclusions by the author based on tests and guardrails — not automated system decisions.**
+> **Recommendation Attribution:** All rollout notes (`CONDITIONAL SHIP`, `TARGETED PILOT — Validate with Larger Sample`) are explicit **`author_recommendation` conclusions by the author based on tests and guardrails — not automated system decisions.**
 
-1. **Scenario 1 — Dynamic Daily SRM Detection (`exp_visualizer_cta_v1`):** Full window fails visitor-level SRM (`3,360` vs `2,982`, `p = 2.07e-06`). Daily chi-square scanning (**no hardcoded dates**, `alpha = 0.001`) isolates the 3-day leading allocation skew (`2027-03-01..03`: `736` vs `429`, `p = 2.37e-19`, Control share `62.59%–63.77%`). Clean window (`>= 2027-03-04`) passes SRM (`2,624` vs `2,553`, `p = 0.3238`; achieved power `@ 2.0pp MDE` at visitor-level sample size = **`62.23%`**).
+1. **Scenario 1 — Dynamic Daily SRM Detection (`exp_visualizer_cta_v1`):** Full window fails visitor-level SRM (`3,360` vs `2,982`, `p = 2.07e-06`). Daily chi-square scanning (**no hardcoded dates**, `alpha = 0.001`) isolates the 3-day leading allocation skew (`2027-03-01..03`: `736` vs `429`, `p = 2.37e-19`, Control share `62.59%–63.77%`). Clean window (`>= 2027-03-04`) passes SRM (`2,624` vs `2,553`, `p = 0.3238`; achieved power `@ 2.0pp MDE` at visitor-level sample size = **`62.23%`**, below the `80%` target, so small `2 pp` effects can be missed and the observed `+2.98 pp` lift should be interpreted cautiously).
 2. **Scenario 2 — Low-End Mobile LCP Guardrail:** On the clean visitor cohort, Visualizer Adoption rises **`18.14% → 29.34%` (`+11.20 pp`, `p < 1e-12`)**, overall Order Conversion rises **`10.14% → 13.12%` (`+2.98 pp`, `p = 0.0008`)**, and the `non-low-end mobile` segment rises **`11.00% → 13.93%` (`+2.93 pp`, `p = 0.0057`)**. On `low_end_mobile`, mean LCP worsens by **`+612.9 ms`** (`2124.5ms → 2737.4ms`, `p = 4.47e-298`, statistically significant); Bounce Rate moves `30.34% → 33.23%` (`+2.89 pp`, `p = 0.2615`, **not statistically significant** at `alpha = 0.05`). *`author_recommendation`: CONDITIONAL SHIP after lazy-loading canvas assets.*
-3. **Scenario 3 — Heterogeneous Treatment Effect (HTE — Opposite Subgroup Effects, `exp_prepaid_freeship_copy_v1`):** SRM passes (`3,733` vs `3,683` visitors, `p = 0.5615`). Outer-province `prepaid_100` share rises **`34.62% → 57.24%` (`+22.62 pp`, `p = 6.78e-05`)**; `external_cod_refusal_rate` drops `4.49% → 0.66%` (`-3.83 pp`, `p = 0.0347`, significant at `alpha = 0.05` but small event counts: `7/156` vs `1/152` — warrants further monitoring). Across `1,740` checkout visitors (**`58.28%` New [`1,014`]** / **`41.72%` Returning [`726`]**, classified using full `page_view` history):
+3. **Scenario 3 — Heterogeneous Treatment Effect (HTE — Pre-Treatment Covariate, `exp_prepaid_freeship_copy_v1`):** SRM passes (`3,733` vs `3,683` visitors, `p = 0.5615`). Outer-province `prepaid_100` share rises **`34.62% → 57.24%` (`+22.62 pp`, `p = 6.78e-05`, statistically significant)**. On `external_cod_refusal_rate` (`4.49% → 0.66%`, `-3.83 pp`), a **two-sided Fisher's Exact Test** (chosen because event counts are small: `7/156` vs `1/152`) yields **`OR = 0.1410`, `Fisher p = 0.0670 >= 0.05`** — **not statistically significant**, insufficient evidence to conclude COD refusal reduction. Across `1,740` checkout visitors classified **strictly pre-treatment** (`first_exp_ts > global_first_page_view_ts`, **`89.37%` New [`1,555`]** / **`10.63%` Returning [`185`]**):
    - Overall Checkout→Order: `48.87% → 47.67%` (`-1.20 pp`, `p = 0.6173`, **not statistically significant**).
-   - **New visitors (`n = 1,014`):** `47.58% → 40.24%` (**`-7.34 pp`**, `p = 0.0186`, statistically significant).
-   - **Returning visitors (`n = 726`):** `50.68% → 57.89%` (`+7.21 pp`, `p = 0.0512`, **borderline / not statistically significant** at `alpha = 0.05`).
-   - *`author_recommendation`: TARGETED ROLLOUT (pair prepaid freeship messaging with 48h warranty & trust cues for New visitors).*
+   - **New visitors (`n = 1,555`):** `49.18% → 47.00%` (`-2.18 pp`, `p = 0.3900`, **directional signal only — not significant at `alpha = 0.05`**).
+   - **Returning visitors (`n = 185`):** `46.24% → 53.26%` (`+7.02 pp`, `p = 0.3394`, **directional signal only — not significant at `alpha = 0.05`**).
+   - **Pilot Sample Size & Runtime Plan (`pre-specified MDE = 5.0 pp`, two-sided `α = 0.05`, `Power = 80%`, `153` observed days):**
+
+| Pre-Treatment Subgroup | `p0` (Control) | `n / arm` | Total `n` | Observed `n` | Visitors / day | Est. Runtime |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **New visitors** | `49.18%` | `1,567` | `3,134` | `1,555` | `10.16` | **`308.4` days (`~10.3` mo)** |
+| **Returning visitors** | `46.24%` | `1,568` | `3,136` | `185` | `1.21` | **`2,593.6` days (`~86.5` mo)** |
+
+   - *`author_recommendation`: **TARGETED PILOT — Validate with Larger Sample** (only outer-province `prepaid_100` share is statistically confirmed; subgroup C→O and COD refusal require larger-sample validation per the MDE 5 pp plan).*
 4. **Scenario 4 — Messiness & Peak Capacity SLA (`>96h`):** Five months reach/exceed the `80%` threshold (`96/120` active production orders): `2027-01` (`133`, `28.74%` breach), `2027-03` (`141`, `21.45%`), `2027-12` (`98`, `8.52%`), `2028-01` (`163`, `35.88%`), `2028-03` (`111`, `16.92%`). Ready-stock `catalog` orders do not consume writing capacity.
 
 For causal graph & full methodology notes, see [METHODOLOGY_ANTI_BIAS.md](METHODOLOGY_ANTI_BIAS.md).

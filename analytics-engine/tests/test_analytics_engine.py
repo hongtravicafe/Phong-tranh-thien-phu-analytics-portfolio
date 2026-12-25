@@ -24,7 +24,11 @@ if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
 from etl.dq_and_alerts import run_all_checks
-from experiments.run_ab_analysis import detect_leading_srm_window, run_ab_analysis
+from experiments.run_ab_analysis import (
+    detect_leading_srm_window,
+    required_sample_size_two_prop,
+    run_ab_analysis,
+)
 from mini_moat.guardrails import validate_question_safety, validate_sql_safety
 from mini_moat.run_eval import run_evaluation
 
@@ -133,14 +137,76 @@ def test_visitor_level_experiments_and_hte():
     assert e1["guardrail_low_end_mobile_bounce"]["diff_pp"] > 1.5
     assert e1["segment_non_low_end_order"]["diff_pp"] > 0.0
 
-    # exp2 SRM passes, external prepaid jumps, HTE opposite directions
+    # exp2 SRM passes, external prepaid jumps, pre-treatment HTE opposite directional signs
     assert e2["srm"]["status"] == "PASS"
     assert e2["external_prepaid_100_share"]["diff_pp"] >= 10.0
     assert e2["external_prepaid_100_share"]["p_value"] < 0.001
     assert e2["hte_checkout_new_visitors"]["diff_pp"] < 0.0
     assert e2["hte_checkout_returning_visitors"]["diff_pp"] > 0.0
+    assert e2["hte_checkout_new_visitors"]["statistically_significant"] is False
+    assert e2["hte_checkout_returning_visitors"]["statistically_significant"] is False
     sc = e2["hte_sample_counts"]
     assert abs((sc["new_visitors_share_pct"] + sc["returning_visitors_share_pct"]) - 100.0) < 0.02
+
+    # Round 3 rigor assertions: power caveat, pre-treatment covariate, Fisher exact, MDE 5pp pilot plan
+    assert "62.23%" in e1["power_caveat"] and "MDE 2 pp" in e1["power_caveat"]
+    assert e2["visitor_classification_basis"].startswith("pre_treatment")
+    assert "TARGETED PILOT — Validate with Larger Sample" in e2["author_recommendation"]
+
+    cod = e2["external_cod_refusal_rate"]
+    assert cod["test_method"] == "fisher_exact_two_sided"
+    assert cod["statistically_significant"] is False
+    assert cod["p_value"] >= 0.05
+
+    plan = e2["pilot_sample_size_plan"]
+    assert plan["mde_pp"] == 5.0
+    assert plan["alpha"] == 0.05
+    assert plan["power"] == 0.80
+    assert plan["experiment_duration_days"] == 153
+    for subgroup in ("new_visitors", "returning_visitors"):
+        sub = plan[subgroup]
+        assert sub["required_n_per_arm"] == required_sample_size_two_prop(
+            sub["p0_control_rate"], 0.05, 0.05, 0.80
+        )
+        assert sub["required_total_n"] == 2 * sub["required_n_per_arm"]
+        assert sub["estimated_runtime_days"] > 0
+        assert sub["estimated_runtime_months"] > 0
+
+
+def test_pilot_sample_size_and_pretreatment_classification():
+    ab = run_ab_analysis()
+    e2 = ab["exp_prepaid_freeship_copy_v1"]
+
+    with sqlite3.connect(f"file:{ANA_DB.as_posix()}?mode=ro", uri=True) as conn:
+        rows = conn.execute(
+            """
+            WITH global_first AS (
+                SELECT anonymous_user_id, MIN(event_ts) AS first_visit_ts
+                FROM analytics_fact_events
+                WHERE event_name = 'page_view'
+                GROUP BY anonymous_user_id
+            ),
+            exp2_chk AS (
+                SELECT
+                    anonymous_user_id,
+                    MIN(event_ts) AS first_exp_ts,
+                    MAX(CASE WHEN event_name = 'begin_checkout' THEN 1 ELSE 0 END) AS has_checkout
+                FROM analytics_fact_events
+                WHERE experiment_id = 'exp_prepaid_freeship_copy_v1'
+                GROUP BY anonymous_user_id
+                HAVING has_checkout = 1
+            )
+            SELECT
+                SUM(CASE WHEN e.first_exp_ts > COALESCE(g.first_visit_ts, e.first_exp_ts) THEN 1 ELSE 0 END) AS ret_n,
+                SUM(CASE WHEN e.first_exp_ts <= COALESCE(g.first_visit_ts, e.first_exp_ts) THEN 1 ELSE 0 END) AS new_n
+            FROM exp2_chk e
+            LEFT JOIN global_first g ON g.anonymous_user_id = e.anonymous_user_id
+            """
+        ).fetchone()
+
+    ret_n, new_n = int(rows[0]), int(rows[1])
+    assert new_n == e2["hte_sample_counts"]["new_visitors_checkout"] == 1555
+    assert ret_n == e2["hte_sample_counts"]["returning_visitors_checkout"] == 185
 
 
 def test_sql_router_guardrails_and_benchmark():
