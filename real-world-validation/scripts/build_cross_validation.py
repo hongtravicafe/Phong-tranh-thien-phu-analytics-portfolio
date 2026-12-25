@@ -51,7 +51,9 @@ def build_benchmark(
         if dq else "*Run dq_and_alerts*"
     )
     sb_pay = (
-        f"HTE trên `exp_prepaid_freeship_copy_v1`: New `{'{0:+.2f}'.format(ab['exp_prepaid_freeship_copy_v1']['hte_checkout_new_visitors']['diff_pp'])}pp` vs Returning `{'{0:+.2f}'.format(ab['exp_prepaid_freeship_copy_v1']['hte_checkout_returning_visitors']['diff_pp'])}pp`"
+        f"HTE (Opposite Subgroup Effects) trên `exp_prepaid_freeship_copy_v1`: "
+        f"New `{ab['exp_prepaid_freeship_copy_v1']['hte_checkout_new_visitors'].get('diff_pp_2d', ab['exp_prepaid_freeship_copy_v1']['hte_checkout_new_visitors']['diff_pp']):+.2f}pp` "
+        f"vs Returning `{ab['exp_prepaid_freeship_copy_v1']['hte_checkout_returning_visitors'].get('diff_pp_2d', ab['exp_prepaid_freeship_copy_v1']['hte_checkout_returning_visitors']['diff_pp']):+.2f}pp`"
         if ab else "*Run ab_test_summary*"
     )
 
@@ -84,7 +86,17 @@ def build_benchmark(
         ol_mess = "⏳ *Awaiting Olist CSV drop in `real-world-validation/data/olist/`*"
 
     if ga4 and ga4.get("status") == "ok":
-        g_dev = f"Desktop − Mobile gap = `{ga4['desktop_minus_mobile_pp']:+.2f} pp` (trên `{ga4['volume']['total_sessions']:,}` sessions thật)"
+        devs = {d["device_category"]: d for d in ga4.get("device_funnel", [])}
+        mob_d = devs.get("mobile", {})
+        desk_d = devs.get("desktop", {})
+        if mob_d and desk_d:
+            g_dev = (
+                f"Mobile chiếm `{mob_d.get('traffic_share_pct')}%` phiên (`{mob_d.get('total_sessions', 0):,}`), "
+                f"CVR `{mob_d.get('session_to_purchase_pct')}%` vs Desktop `{desk_d.get('session_to_purchase_pct')}%` "
+                f"(Desktop − Mobile gap = `{ga4['desktop_minus_mobile_pp']:+.2f} pp`; Mobile Checkout→Purchase `{mob_d.get('checkout_to_purchase_pct')}%`)"
+            )
+        else:
+            g_dev = f"Desktop − Mobile gap = `{ga4['desktop_minus_mobile_pp']:+.2f} pp` (trên `{ga4['volume']['total_sessions']:,}` sessions thật)"
         g_ret = f"7d = `{ga4['web_retention']['mature_7d_retention_pct']}%`, 30d = `{ga4['web_retention']['mature_30d_retention_pct']}%`"
         g_mess = f"Phải ghép `CONCAT(user_pseudo_id, '-', ga_session_id)` qua `UNNEST(event_params)` tránh trùng ID session"
     else:
@@ -95,11 +107,11 @@ def build_benchmark(
     lines = [
         "# Bảng Tổng Hợp 4 Chương: Từ Thị Trường Thật (GA4 & Olist) đến Hệ Thống Thiên Phú",
         "",
-        "> **Mạch kể chuyện 4 Chương (Product & Data Analytics Portfolio):** **Chương 1 (GA4 & Olist thật)** chứng minh các điểm đau ngoài đời thực (*Mobile gap*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và cài bẫy kiểm chứng năng lực phát hiện SRM, Guardrail LCP, HTE/Simpson's Paradox.",
+        "> **Mạch kể chuyện 4 Chương (Product & Data Analytics Portfolio):** **Chương 1 (GA4 & Olist thật)** rút ra các tín hiệu thực tế (*Mobile là kênh chủ lực gần 40% traffic với CVR nhỉnh hơn Desktop*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và kiểm chứng năng lực phát hiện SRM, Guardrail LCP và Heterogeneous Treatment Effect (HTE).",
         "",
         "| Chiều bài toán | Chương 1A: GA4 BigQuery (Clickstream thật) | Chương 1B: Olist (~100k đơn thật) | Chương 2–3: Hệ thống Thiên Phú & Phòng Lab Kiểm thử |",
         "| :--- | :--- | :--- | :--- |",
-        f"| **Quy mô & Độ tin cậy** | {('`' + str(ga4['volume']['total_sessions']) + '` sessions thật') if (ga4 and ga4.get('status')=='ok') else '⏳ *Awaiting CSV*'} | {('`' + str(olist['volume']['total_orders']) + '` đơn thật') if (olist and olist.get('status')=='ok') else '⏳ *Awaiting CSV*'} *(không có HTK)* | {sb_vol} *(Adversarial SCM)* |",
+        f"| **Quy mô & Độ tin cậy** | {('`' + str(ga4['volume']['total_sessions']) + '` sessions thật') if (ga4 and ga4.get('status')=='ok') else '⏳ *Awaiting CSV*'} | {('`' + str(olist['volume']['total_orders']) + '` đơn thật') if (olist and olist.get('status')=='ok') else '⏳ *Awaiting CSV*'} *(không có HTK)* | {sb_vol} *(Simulated E-Commerce Experimentation Lab)* |",
         f"| **Mobile UX & Hiệu năng** | {g_dev} | *Không có clickstream web* | {sb_lcp} |",
         f"| **SLA Giao hàng & Hậu quả** | *Không có giao nhận vật lý* | {ol_sla} | {sb_sla} |",
         f"| **Thanh toán, Hủy đơn & AOV Skew** | *Focus vào phễu checkout/purchase* | {ol_pay} | {sb_pay} |",

@@ -29,6 +29,14 @@ PHONE_REGEX = re.compile(r"(?<![0-9a-fA-F])(0[35789]\d{8})(?![0-9a-fA-F])")
 EMAIL_REGEX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
+def _round_p(p_val: float) -> float:
+    """Keep 6 significant digits so scientific p-values stay accurate without noisy tails."""
+    val = float(p_val)
+    if val == 0.0:
+        return 0.0
+    return float(f"{val:.6g}")
+
+
 def _connect_ro(db_path: Path) -> sqlite3.Connection:
     return sqlite3.connect(f"file:{db_path.as_posix()}?mode=ro", uri=True)
 
@@ -144,11 +152,12 @@ def run_all_checks() -> dict[str, Any]:
         """).fetchone()[0]
         constraints_ok = (int(catalog_prod_violations) == 0) and (int(consent_violations) == 0)
 
-        # 6. Automatic SRM Detector (overall & daily)
+        # 6. Automatic Visitor-Level SRM Detector (overall & daily, Bonferroni corrected)
         exp_df = pd.read_sql_query("""
-            SELECT DISTINCT
+            SELECT
               fe.experiment_id,
               fe.variant,
+              fe.anonymous_user_id,
               fe.session_id,
               d.full_date AS event_date
             FROM analytics_fact_events fe
@@ -159,14 +168,21 @@ def run_all_checks() -> dict[str, Any]:
         srm_results = []
         srm_alerts = []
         for exp_id, grp in exp_df.groupby("experiment_id"):
-            counts = grp["variant"].value_counts().to_dict()
-            c_cnt = int(counts.get("control", 0))
-            t_cnt = int(counts.get("treatment", 0))
-            tot = c_cnt + t_cnt
-            stat, p_val = chisquare([c_cnt, t_cnt], f_exp=[tot / 2.0, tot / 2.0])
+            vis_grp = grp.drop_duplicates(subset=["anonymous_user_id"])
+            sess_grp = grp.drop_duplicates(subset=["session_id"])
+            v_counts = vis_grp["variant"].value_counts().to_dict()
+            s_counts = sess_grp["variant"].value_counts().to_dict()
+            c_vis, t_vis = int(v_counts.get("control", 0)), int(v_counts.get("treatment", 0))
+            c_cnt, t_cnt = int(s_counts.get("control", 0)), int(s_counts.get("treatment", 0))
+            tot_vis = c_vis + t_vis
+            stat, p_val = chisquare([c_vis, t_vis], f_exp=[tot_vis / 2.0, tot_vis / 2.0])
 
-            # Daily drilldown with Bonferroni correction for multiple daily tests
-            day_groups = list(grp.groupby("event_date"))
+            # Daily drilldown on first-exposure visitor date with Bonferroni correction
+            vis_first = (
+                grp.sort_values("event_date")
+                .drop_duplicates(subset=["anonymous_user_id"], keep="first")
+            )
+            day_groups = list(vis_first.groupby("event_date"))
             alpha_daily = 0.01 / max(1, len(day_groups))
             bad_days = []
             for d_str, d_grp in day_groups:
@@ -181,17 +197,20 @@ def run_all_checks() -> dict[str, Any]:
                             "control": dc_c,
                             "treatment": dc_t,
                             "control_share": round(dc_c / dtot, 4),
-                            "p_value": float(dp),
+                            "p_value": _round_p(dp),
                         })
 
             srm_status = "FAIL" if p_val < 0.01 or len(bad_days) > 0 else "PASS"
             res = {
                 "experiment_id": exp_id,
+                "randomization_unit": "anonymous_user_id",
+                "control_visitors": c_vis,
+                "treatment_visitors": t_vis,
                 "control_sessions": c_cnt,
                 "treatment_sessions": t_cnt,
-                "control_share": round(c_cnt / max(1, tot), 4),
+                "control_share": round(c_vis / max(1, tot_vis), 4),
                 "overall_chi2": round(float(stat), 4),
-                "overall_p_value": float(p_val),
+                "overall_p_value": _round_p(p_val),
                 "anomalous_days": bad_days,
                 "status": srm_status,
             }
@@ -274,7 +293,7 @@ def write_reports(summary: dict[str, Any]) -> Path:
         f"| Zero-PII Leak Scan (`analytics_*`) | {'PASS' if chk['zero_pii_leak_ok'] else 'FAIL'} | Forbidden cols: `{len(chk['forbidden_col_hits'])}` / Regex PII hits: `{chk['regex_pii_hits']}` |",
         f"| SQL Business Constraints (`catalog` & `consent`) | {'PASS' if chk['business_constraints_ok'] else 'FAIL'} | 0 catalog production leaks, 0 unconsented Blind-box photos |",
         "",
-        "## 2. Adversarial Messiness & Telemetry Alerts",
+        "## 2. Simulated Data Messiness & Telemetry Alerts",
         "",
         f"- **Duplicate Webhook Retries (Trap 4):** `{mess['duplicate_webhook_retries_blocked']}` retries out of `{mess['webhook_attempts_total']}` attempts (`{mess['webhook_retry_rate']*100:.2f}%`) intercepted cleanly by `provider_tx_id UNIQUE`.",
         f"- **Untagged / Null UTM Traffic (Trap 4):** `{mess['null_utm_sessions']:,}` / `{cnt['total_sessions']:,}` sessions (`{mess['null_utm_rate']*100:.2f}%`).",

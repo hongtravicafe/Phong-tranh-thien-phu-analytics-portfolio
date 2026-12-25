@@ -29,17 +29,20 @@ export function StorefrontHeader() {
             className="h-9 w-auto object-contain transition-opacity group-hover:opacity-85 sm:h-10"
           />
           <span className="hidden h-7 w-px bg-cloudBorder sm:block" aria-hidden="true" />
-          <div className="hidden items-center gap-1.5 sm:flex">
+          <div
+            className="hidden items-center gap-1.5 sm:flex"
+            title="Ấn triện nghệ nhân Thiên Đức"
+          >
             <img
               src={BRAND_PUBLIC_CONFIG.assets.sealPrinted}
-              alt={`Triện ${BRAND_PUBLIC_CONFIG.sealText}`}
+              alt="Ấn triện nghệ nhân Thiên Đức"
               width={740}
               height={705}
               decoding="async"
               className="h-7 w-7 rounded-sm object-contain opacity-95"
             />
             <span className="font-serif text-[13px] font-semibold leading-none tracking-wide text-crimsonAccent">
-              {BRAND_PUBLIC_CONFIG.sealText}
+              Triện: {BRAND_PUBLIC_CONFIG.sealText}
             </span>
           </div>
         </Link>

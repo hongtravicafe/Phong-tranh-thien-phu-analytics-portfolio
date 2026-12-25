@@ -9,5 +9,5 @@ sqlglot>=25.0.0
 # Optional: Live PostgreSQL 16 Docker connection
 # psycopg[binary]>=3.2.0
 
-# Optional: Live LLM mode for Mini-MOAT Text-to-SQL (offline semantic_baseline needs 0 extra deps)
+# Optional: Live LLM adapter for Read-Only SQL Query Router (offline semantic_baseline needs 0 extra deps)
 # openai>=1.50.0

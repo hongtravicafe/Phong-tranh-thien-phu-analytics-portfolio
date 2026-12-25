@@ -67,13 +67,13 @@ export const CHAPTER_NAV_ITEMS: ChapterNavItem[] = [
   {
     id: 'chuong-3',
     num: '03',
-    shortTitle: 'SCM Lab & A/B Memo',
+    shortTitle: 'Experimentation Lab & HTE',
     sourceTag: 'analytics-engine/',
   },
   {
     id: 'chuong-4',
     num: '04',
-    shortTitle: 'Text-to-SQL AI Eval',
+    shortTitle: 'SQL Router & AST Guardrail',
     sourceTag: 'mini_moat/',
   },
 ];
@@ -164,7 +164,7 @@ export const WAREHOUSE_TIERS = [
     accent: 'border-amber-700/30 bg-white',
     badge: 'bg-amber-800 text-ricePaper',
     description:
-      'Tầng view chuẩn hóa 14 chỉ số dùng chung cho BI Dashboard và Text-to-SQL AI Agent (tránh lệch định nghĩa giữa các truy vấn).',
+      'Tầng view chuẩn hóa 14 chỉ số dùng chung cho BI Dashboard và Read-Only SQL Query Router (tránh lệch định nghĩa giữa các truy vấn).',
     objects: [
       'Conversion Funnel & Room Visualizer Uplift',
       '7d/30d Web Return & 90d Order Cohort Retention',

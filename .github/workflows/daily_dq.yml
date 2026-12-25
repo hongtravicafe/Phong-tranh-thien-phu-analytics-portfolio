@@ -1,4 +1,4 @@
-name: Daily Analytics DQ, Anti-Bias & Mini-MOAT CI
+name: Daily Analytics DQ, Anti-Bias & SQL Router CI
 
 on:
   schedule:
@@ -29,7 +29,7 @@ jobs:
       - name: Install analytics-engine dependencies
         run: python -m pip install --upgrade pip && pip install -r analytics-engine/requirements.txt
 
-      - name: Generate Adversarial SCM Sandbox dataset
+      - name: Generate simulated e-commerce sandbox dataset (Seed 2027)
         run: python analytics-engine/generator/generate_sandbox_data.py
 
       - name: Run Automated Data Quality, Zero-PII & SRM Alerts
@@ -38,11 +38,11 @@ jobs:
       - name: Run Experimentation Readout & Decision Memo
         run: python analytics-engine/experiments/run_ab_analysis.py
 
-      - name: Run Mini-MOAT 30-Question Benchmark
+      - name: Run Read-Only SQL Query Router & sqlglot AST Benchmark
         run: python analytics-engine/mini_moat/run_eval.py
 
       - name: Run pytest verification suite
-        run: pytest -v analytics-engine/tests/test_analytics_engine.py
+        run: python -m pytest -v analytics-engine/tests/test_analytics_engine.py
 
       - name: Upload generated reports
         uses: actions/upload-artifact@v4

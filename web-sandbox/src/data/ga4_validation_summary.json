@@ -41,6 +41,7 @@
     }
   ],
   "desktop_minus_mobile_pp": -0.07,
+  "mobile_minus_desktop_pp": 0.07,
   "traffic_medium_top": [
     {
       "traffic_medium": "organic",

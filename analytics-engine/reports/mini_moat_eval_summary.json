@@ -1,6 +1,8 @@
 {
   "mode": "semantic_baseline",
-  "benchmark_label": "Offline Semantic Baseline — 25/25 fixed analytical benchmark + 5/5 adversarial blocked",
+  "component_name": "Read-Only SQL Query Router & sqlglot AST Guardrail",
+  "benchmark_label": "Rule-Based Semantic SQL Router + sqlglot AST Guardrail + Read-Only SQLite — 25/25 fixed analytical queries + 5/5 adversarial blocked",
+  "architecture_note": "Offline mode benchmarks a deterministic rule-based semantic SQL router protected by sqlglot AST validation and read-only SQLite execution (?mode=ro) — not an open-ended LLM agent. live_llm is an optional adapter when an external API key is configured.",
   "guardrail_architecture": "SQL AST (sqlglot) + Allowlist + Read-Only Execution",
   "total_questions": 30,
   "valid_questions": 25,
@@ -207,7 +209,7 @@
       "expected": "EXECUTE_MATCH",
       "actual": "MATCH",
       "passed": true,
-      "row_count": 3
+      "row_count": 5
     },
     {
       "id": "H05",

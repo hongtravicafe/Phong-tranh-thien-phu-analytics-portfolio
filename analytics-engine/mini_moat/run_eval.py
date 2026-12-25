@@ -1,7 +1,7 @@
 """
-Evaluation Harness for Mini-MOAT Benchmark:
-  1. Core 30-Question Benchmark (eval_set_30.json): Offline Semantic Baseline
-     (25 fixed analytical benchmark + 5 adversarial blocked)
+Evaluation Harness for Read-Only SQL Query Router & sqlglot AST Guardrail:
+  1. Core 30-Question Benchmark (eval_set_30.json): Rule-Based Semantic SQL Router
+     (25 fixed analytical queries + 5 adversarial blocked)
   2. Extended Robustness 6-Question Suite (eval_extended_6.json):
      2 paraphrase + 2 out-of-scope schema boundary + 2 ambiguous clarification
 """
@@ -27,9 +27,15 @@ EVAL_SET_PATH = Path(__file__).resolve().parent / "eval_set_30.json"
 EXTENDED_SET_PATH = Path(__file__).resolve().parent / "eval_extended_6.json"
 
 BENCHMARK_LABEL = (
-    "Offline Semantic Baseline — 25/25 fixed analytical benchmark + 5/5 adversarial blocked"
+    "Rule-Based Semantic SQL Router + sqlglot AST Guardrail + Read-Only SQLite — "
+    "25/25 fixed analytical queries + 5/5 adversarial blocked"
 )
 GUARDRAIL_ARCHITECTURE = "SQL AST (sqlglot) + Allowlist + Read-Only Execution"
+ARCHITECTURE_NOTE = (
+    "Offline mode benchmarks a deterministic rule-based semantic SQL router protected by "
+    "sqlglot AST validation and read-only SQLite execution (?mode=ro) — not an open-ended "
+    "LLM agent. live_llm is an optional adapter when an external API key is configured."
+)
 
 
 def _normalize_rows(rows: list[tuple]) -> list[tuple]:
@@ -142,7 +148,9 @@ def run_evaluation(mode: str = "semantic_baseline") -> dict[str, Any]:
 
     return {
         "mode": mode,
+        "component_name": "Read-Only SQL Query Router & sqlglot AST Guardrail",
         "benchmark_label": BENCHMARK_LABEL,
+        "architecture_note": ARCHITECTURE_NOTE,
         "guardrail_architecture": GUARDRAIL_ARCHITECTURE,
         "total_questions": len(eval_items),
         "valid_questions": valid_total,
@@ -178,13 +186,13 @@ def write_eval_report(summary: dict[str, Any]) -> Path:
     m = summary["metrics"]
     ext = summary["extended_robustness_6"]
     lines = [
-        "# Mini-MOAT Text-to-SQL AI Agent — Evaluation Report",
+        "# Read-Only SQL Query Router & sqlglot AST Guardrail — Evaluation Report",
         "",
         f"- **Benchmark Label:** {summary['benchmark_label']}",
         f"- **Guardrail Architecture:** `{summary['guardrail_architecture']}`",
         f"- **Evaluation Mode:** `{summary['mode']}` (connected read-only to Zero-PII `analytics_*` layer)",
-        f"- **Core Suite:** `{summary['total_questions']}` (`{summary['valid_questions']}` Valid Easy/Medium/Hard + `{summary['adversarial_questions']}` Adversarial)",
-        "- **Note:** Core 30 measures an offline deterministic semantic baseline over fixed analytical routes — **not** general open-ended LLM accuracy.",
+        f"- **Core Suite:** `{summary['total_questions']}` (`{summary['valid_questions']}` Fixed Analytical + `{summary['adversarial_questions']}` Adversarial)",
+        f"- **Scope Note:** {summary['architecture_note']}",
         "",
         "## Core 30 Benchmark Metrics",
         "",

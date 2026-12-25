@@ -1,8 +1,8 @@
 """
-Mini-MOAT Text-to-SQL AI Data Agent
+Read-Only SQL Query Router & sqlglot AST Guardrail
 Supports:
-  - mode="semantic_baseline" (0 VND, offline reproducible SQL routing grounded in metrics_catalog.yaml)
-  - mode="live_llm" (optional OpenAI-compatible LLM endpoint via LLM_API_KEY env var)
+  - mode="semantic_baseline" (0 VND, offline rule-based semantic SQL routing grounded in metrics_catalog.yaml)
+  - mode="live_llm" (optional OpenAI-compatible LLM adapter via LLM_API_KEY env var)
 Connects strictly read-only to sandbox_analytics.sqlite (?mode=ro) or Postgres ai_analyst_readonly.
 """
 

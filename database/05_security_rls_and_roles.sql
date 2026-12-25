@@ -3,7 +3,7 @@
 -- Bảo mật nhiều lớp & Least Privilege Roles:
 --   Phần A: Áp dụng cho MỌI PostgreSQL 15+ (Supabase lẫn VPS Việt Nam)
 --           -> Khóa schema private/analytics khỏi PUBLIC
---           -> Tạo role ai_analyst_readonly cho Mini-MOAT Phase 2
+--           -> Tạo role ai_analyst_readonly cho Read-Only SQL Query Router
 --   Phần B: Tự động áp dụng RLS & Phân quyền 1 Owner + 2 Staff ngang hàng
 --           khi chạy trên Supabase (tự bỏ qua an toàn nếu chạy Postgres thuần)
 -- ============================================================================
@@ -22,9 +22,9 @@ REVOKE ALL ON ALL FUNCTIONS IN SCHEMA private FROM PUBLIC;
 REVOKE ALL ON SCHEMA analytics FROM PUBLIC;
 REVOKE ALL ON ALL TABLES IN SCHEMA analytics FROM PUBLIC;
 
--- 2. Tạo role read-only cho Mini-MOAT Text-to-SQL AI Data Agent (Phase 2)
+-- 2. Tạo role read-only cho Read-Only SQL Query Router & sqlglot AST Guardrail
 -- Lưu ý: Mặc định tạo NOLOGIN để không lưu mật khẩu yếu trong repo.
--- Khi dựng Mini-MOAT ở Phase 2, chạy lệnh sau để kích hoạt đăng nhập:
+-- Khi kích hoạt kết nối PostgreSQL live, chạy lệnh sau để mở đăng nhập:
 --   ALTER ROLE ai_analyst_readonly WITH LOGIN PASSWORD '<mat-khau-manh-ngau-nhien>';
 DO $$
 BEGIN

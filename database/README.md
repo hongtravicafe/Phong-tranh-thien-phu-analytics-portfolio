@@ -1,8 +1,8 @@
 # Kiến Trúc Database PostgreSQL — Phòng Tranh Thư Pháp Thiên Phú
 
 > [!IMPORTANT]
-> **Vai trò của thư mục `database/` trong Mạch Kể Chuyện 4 Chương (Phương án A — Non-Commercial Portfolio Sandbox):**
-> - **Toàn bộ kiến trúc SQL (`01`–`05` + `metrics_catalog.yaml`)** là **Chương 2 (Nền tảng Dữ liệu Zero-PII)** nối tiếp các bài toán từ Chương 1 (`real-world-validation/`) và cấp nguồn trực tiếp cho **Chương 3–4 (`analytics-engine/` + Mini-MOAT)** trên **Docker PostgreSQL 16 Local** (`0đ`, **`0% PII người thật`**).
+> **Vai trò của thư mục `database/` trong Mạch Kể Chuyện 4 Chương (Non-Commercial Portfolio Sandbox):**
+> - **Toàn bộ kiến trúc SQL (`01`–`05` + `metrics_catalog.yaml`)** là **Chương 2 (Nền tảng Dữ liệu Zero-PII)** nối tiếp các bài toán từ Chương 1 (`real-world-validation/`) và cấp nguồn trực tiếp cho **Chương 3–4 (`analytics-engine/` + Read-Only SQL Query Router)** trên **Docker PostgreSQL 16 Local** (`0đ`, **`0% PII người thật`**).
 > - **Website Demo (`web-sandbox/` — mặt tiền Chương 2 & 4)** hoạt động hoàn toàn phi thương mại trên trình duyệt (0-PII) và phát sự kiện JSON khớp đặc tả `web_events` của schema này — **KHÔNG kết nối tới dữ liệu người dùng thật**.
 > - **Lưu ý Power-Scaling 5× trong Phòng Lab Chương 3:** Để giữ nguyên `02_seed_catalog_v1.sql` đúng quy tắc gốc `monthly_capacity_cap = 25` của xưởng boutique, script nạp dữ liệu Sandbox (`analytics-engine/data/load_generated.sql`) sẽ cập nhật `store_settings.monthly_capacity_cap = 120` và `capacity_warning_threshold = 96` (giữ nguyên tỷ lệ cảnh báo 80%) nhằm tạo đủ cỡ mẫu cho kiểm định A/B Test.
 
@@ -30,7 +30,7 @@ Thư mục này chứa toàn bộ mã SQL và Semantic Catalog thiết kế sẵ
                                   |  Single Source of Truth
                                   v
 +-------------------------------------------------------------------+
-|  LỚP 3: SEMANTIC LAYER & MINI-MOAT (schema: analytics)            |
+|  LỚP 3: SEMANTIC LAYER & SQL QUERY ROUTER (schema: analytics)       |
 |  - sem_funnel_daily, sem_cohort_retention_web / _orders           |
 |  - sem_unit_economics_monthly, sem_risk_sla_monthly               |
 |  - sem_experiment_readout + metrics_catalog.yaml                  |
@@ -76,6 +76,6 @@ Chạy lần lượt đúng thứ tự từ `01` đến `05` trong **Supabase SQ
 **Dự án chạy 100% cục bộ / Docker — KHÔNG cần đăng ký trả phí Cloud Database hay VPS.**
 
 - **Cách khởi chạy nhanh cùng `analytics-engine/`:**
-  1. Bật **Docker Desktop** và chạy `docker compose up -d` trong thư mục `analytics-engine/` — PostgreSQL 16 tự động chạy `01` → `05`, kích hoạt `ai_analyst_readonly` và nạp bộ dữ liệu **Adversarial SCM Data Engine** (`load_generated.sql`).
+  1. Bật **Docker Desktop** và chạy `docker compose up -d` trong thư mục `analytics-engine/` — PostgreSQL 16 tự động chạy `01` → `05`, kích hoạt `ai_analyst_readonly` và nạp bộ dữ liệu **Simulated E-Commerce Experimentation Lab** (`load_generated.sql`).
   2. Nếu chưa bật Docker, toàn bộ bộ công cụ `analytics-engine/` vẫn chạy và kiểm chứng 100% qua bản **SQLite Read-Only Analytics Mirror (`analytics-engine/data/sandbox_analytics.sqlite`)** khớp cấu trúc Star Schema & Semantic Layer của `03`–`04`.
-- **Tài liệu phương pháp luận chống Bias:** Xem [METHODOLOGY_ANTI_BIAS.md](file:///c:/material%20for%20learning/Build%20sth%20crazy/METHODOLOGY_ANTI_BIAS.md) để hiểu cơ chế mô hình nhân quả SCM, Power-Scaling 5× và 4 bẫy dữ liệu bẩn chống Hiệu ứng Hào Quang.
+- **Tài liệu phương pháp luận chống thiên lệch:** Xem [METHODOLOGY_ANTI_BIAS.md](../METHODOLOGY_ANTI_BIAS.md) để hiểu cơ chế mô hình nhân quả, Power-Scaling 5× và 4 kịch bản kiểm thử ngăn thiên lệch tự chứng minh.

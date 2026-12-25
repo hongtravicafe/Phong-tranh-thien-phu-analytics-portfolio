@@ -1,5 +1,5 @@
 """
-SQL & Prompt Safety Guardrails for Mini-MOAT Text-to-SQL AI Data Agent.
+SQL & Prompt Safety Guardrails for Read-Only SQL Query Router & sqlglot AST Guardrail.
 Architecture: SQL AST (sqlglot) + Allowlist + Read-Only Execution.
 Enforces read-only access strictly on analytics_* (SQLite) / analytics.* (PostgreSQL),
 blocks PII columns, cost/margin queries, artist_id, multi-statement/comments,

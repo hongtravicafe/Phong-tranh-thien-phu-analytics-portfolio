@@ -31,7 +31,7 @@ Thư mục này là **Chương 1 trong mạch kể chuyện 4 Chương** cho **P
 Google lưu trữ dữ liệu clickstream thật của Google Merchandise Store (`01/11/2020 – 31/01/2021`, 92 ngày) trong **BigQuery Public Dataset**: `` `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` ``. Bạn dùng **BigQuery Sandbox miễn phí** để chạy 3 câu SQL `UNNEST` có sẵn và tải về 3 file CSV nhỏ (<50KB):
 
 1. Mở **BigQuery Console**: https://console.cloud.google.com/bigquery (đăng nhập bằng Gmail cá nhân; nếu chưa có Project thì bấm **Create Project** -> đặt tên bất kỳ -> dùng luôn chế độ **Sandbox 0đ** có sẵn 1 TB query miễn phí/tháng, 3 query dưới đây chỉ tốn ~1–2 GB).
-2. Mở file [sql/ga4_bigquery_extract.sql](file:///c:/material%20for%20learning/Build%20sth%20crazy/real-world-validation/sql/ga4_bigquery_extract.sql) trên máy bạn.
+2. Mở file [sql/ga4_bigquery_extract.sql](./sql/ga4_bigquery_extract.sql) trên máy bạn.
 3. Chạy lần lượt từng Query (`Query 1`, `Query 2`, `Query 3`) → sau mỗi query, bấm **Save Results → CSV (local file)** và đặt đúng 3 tên file sau vào thư mục `real-world-validation/data/ga4/`:
    1. `ga4_funnel_by_device.csv` *(từ Query 1 — Phễu theo thiết bị & kênh `UNNEST(event_params)`)*
    2. `ga4_cohort_retention_weekly.csv` *(từ Query 2 — 7d & 30d Web Return Retention theo `cohort_week`)*

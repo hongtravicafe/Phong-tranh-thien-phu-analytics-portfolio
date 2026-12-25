@@ -1,39 +1,39 @@
-# Phương Pháp Luận Chống Bias & Hiệu Ứng Hào Quang (Anti-Bias Methodology)
+# Phương Pháp Luận Ngăn Thiên Lệch Tự Chứng Minh (Anti-Bias Methodology)
 
-> **Tài liệu này dùng để công khai minh bạch trên GitHub README và trả lời trực diện khi phỏng vấn Data Analyst / Product Analyst:** Làm sao ghép **dữ liệu thị trường thật (Chương 1)** và **hệ thống tự thiết kế + dữ liệu mô phỏng (Chương 2–4)** thành một câu chuyện liền mạch mà không mắc lỗi "tự sinh dữ liệu rồi tự khen đẹp"?
+> **Tài liệu này công khai minh bạch cách kết hợp dữ liệu thị trường thật (Chương 1) và hệ thống tự thiết kế + dữ liệu mô phỏng (Chương 2–4) mà không rơi vào bẫy tự sinh dữ liệu rồi tự kết luận đẹp.**
 
 ---
 
 ## 1. Ranh giới tuyên bố trung thực theo 4 Chương
 
-Phần lớn các project dùng mock data bị nhà tuyển dụng đánh giá thấp vì mắc lỗi **Circular Reasoning** (*tự viết `if treatment: conv += 0.15` rồi chạy A/B test kết luận tính năng thắng lớn*). Dự án giải quyết triệt để bằng mạch đi **Thật làm Cơ sở (Chương 1) → Thiết kế Hệ thống (Chương 2) → Phòng Lab Kiểm thử Kỹ thuật & Bẫy Thống kê (Chương 3) → AI Agent (Chương 4)**:
+Nhiều dự án dùng mock data bị đánh giá thấp vì mắc lỗi **Circular Reasoning** (*tự gán uplift cố định rồi kết luận tính năng thắng*). Dự án giải quyết bằng mạch đi **Dữ liệu thật làm cơ sở (Chương 1) → Thiết kế hệ thống (Chương 2) → Simulated E-Commerce Experimentation Lab (Chương 3) → Read-Only SQL Query Router & `sqlglot` AST Guardrail (Chương 4)**:
 
-| Hạng mục năng lực | **Chương 1: Real Public Datasets**<br>*(GA4 BigQuery + Olist ~100k đơn thật)* | **Chương 2–4: Thiên Phú Sandbox & Mini-MOAT**<br>*(Web Demo + Postgres + Adversarial SCM Lab)* |
+| Hạng mục năng lực | **Chương 1: Real Public Datasets**<br>*(GA4 BigQuery + Olist 99,441 đơn thật)* | **Chương 2–4: Thiên Phú Sandbox**<br>*(Web Demo + Postgres + Simulated E-Commerce Experimentation Lab)* |
 | :--- | :--- | :--- |
-| **Vai trò trong câu chuyện** | **Điểm xuất phát (Real-World Anchor):** Khám phá các điểm đau có thật trên hành trình mua hàng (*Mobile funnel tụt hơn Desktop*, *Trễ SLA làm sập review 1⭐*, *Repeat rate thấp*, *dữ liệu bẩn thật*). | **Giải pháp & Phòng Lab Kiểm thử (Test Harness):** Tự thiết kế kiến trúc tracking, Star Schema Zero-PII, Semantic Layer (Ch.2), rồi cài **4 bẫy mô phỏng đúng các điểm đau Ch.1** để test code ETL, A/B Test (Ch.3) và AI Text-to-SQL (Ch.4). |
-| **Được phép khẳng định (Claim)** | • Năng lực **khám phá Business Insight thật** từ thị trường thật 100% (*SLA Delivery Delay Cliff*, hủy đơn/thanh toán, Clickstream Funnel, 7d/30d Web Retention).<br>• Năng lực **làm sạch dữ liệu bẩn ngoài đời thực** không do mình tạo ra (duplicate reviews, missing timestamp, bẫy `customer_unique_id`, `UNNEST` GA4 `ga_session_id`). | • Năng lực **tự thiết kế hệ thống End-to-End** (`web_events` → OLTP → Star Schema Zero-PII → 14 Metrics Semantic Layer).<br>• Năng lực **Statistical Rigor & Guardrail Detection**: tự viết pipeline bắt *SRM bug*, *Guardrail LCP Mobile*, *Simpson's Paradox/HTE*, *duplicate webhooks*.<br>• Năng lực **Workflow Automation (`GitHub Actions`)** & **Mini-MOAT Text-to-SQL** (30-question Eval, 100% Safety Guardrail). |
-| **TUYỆT ĐỐI KHÔNG khẳng định** | Không bị phụ thuộc vào quy mô nhỏ của một phòng tranh mới mở *(và ghi rõ Olist không có bảng tồn kho/HTK)*. | **KHÔNG** tuyên bố *"đã khám phá hành vi mua tranh thư pháp thật của thị trường Việt Nam"* hay *"Olist/GA4 kiểm chứng tính chính xác của dữ liệu mô phỏng"*. |
+| **Vai trò** | **Cơ sở thực nghiệm đầu vào:** Khám phá tín hiệu thật trên hành trình mua hàng (*Mobile chiếm gần 40% traffic và CVR nhỉnh hơn Desktop*, *trễ SLA làm rơi mạnh review 1⭐*, *Repeat rate thấp*, *dữ liệu bẩn ngoài đời thực*). | **Thiết kế hệ thống & Phòng lab kiểm thử:** Xây dựng tracking, Star Schema Zero-PII, Semantic Layer (Ch.2); chạy **4 kịch bản kiểm thử** trong môi trường mô phỏng (Ch.3); đánh giá **Read-Only SQL Query Router & `sqlglot` AST Guardrail** (Ch.4). |
+| **Được phép khẳng định** | • Phân tích Insight thật từ GA4 BigQuery & Olist (*SLA Delivery Delay Cliff*, hủy đơn/thanh toán, Clickstream Funnel, 7d/30d Web Retention).<br>• Làm sạch dữ liệu bẩn thật (duplicate reviews, missing timestamp, `customer_unique_id`, `UNNEST` GA4 `ga_session_id`). | • Tự thiết kế hệ thống End-to-End (`web_events` → OLTP → Star Schema Zero-PII → 14 Metrics Semantic Layer).<br>• Tự viết pipeline bắt *SRM*, *Guardrail LCP Mobile*, *Heterogeneous Treatment Effect (HTE)*, *duplicate webhooks*.<br>• Đánh giá `Rule-Based Semantic SQL Router + sqlglot AST Guardrail + Read-Only SQLite` (Core 30 + Extended 6). |
+| **KHÔNG được phép khẳng định** | Không bị giới hạn bởi quy mô nhỏ của một phòng tranh mới mở *(ghi rõ Olist không có bảng tồn kho/HTK)*. | **KHÔNG** tuyên bố đã khám phá hành vi mua tranh thư pháp thật ở Việt Nam, và **KHÔNG** gọi router offline là *"AI Agent đúng 100%"*. |
 
 ---
 
 ## 2. Lý do Power-Scaling 5× Trong Môi Trường Sandbox
 
-* **Quy mô vận hành thực tế gốc của phòng tranh boutique:** Trần viết mới **`25 đơn/tháng`** (ngưỡng cảnh báo 80% = `20 đơn/tháng`). Nếu chỉ sinh đúng 25 đơn/tháng, sau 4 tháng chạy A/B test chỉ thu được ~100 đơn sản xuất — **Statistical Power gần như dưới 15%**, không đủ cỡ mẫu để phát hiện mức thay đổi thực tế `MDE = 1.5 – 2.5 điểm phần trăm` ($\alpha = 0.05$, $\text{Power} \ge 0.80$).
-* **Giải pháp minh bạch:** File gốc `database/02_seed_catalog_v1.sql` vẫn giữ nguyên `monthly_capacity_cap = 25`. Riêng khi chạy **Adversarial Sandbox (`analytics-engine/`)**, script nạp dữ liệu (`load_generated.sql`) cấu hình **Power-Scaling 5×**:
-  * `monthly_capacity_cap = 120` đơn viết mới/tháng (vẫn giữ nguyên tỷ lệ ngưỡng cảnh báo **80% = `96` đơn/tháng**).
-  * Sinh **18 tháng (`2027-01-01` → `2028-06-30`)** với **`44,078` phiên truy cập (`118,053 web_events`)** và **`3,346` đơn hàng** (gồm cả `catalog` sẵn hàng không tính vào trần công suất viết) — khớp trực tiếp từ `analytics-engine/reports/daily_dq_summary.json`.
+* **Quy mô gốc của xưởng boutique:** Trần viết mới **`25 đơn/tháng`** (ngưỡng cảnh báo 80% = `20 đơn/tháng`). Nếu chỉ sinh 25 đơn/tháng thì cỡ mẫu quá nhỏ để kiểm định các thay đổi nhỏ.
+* **Giải pháp minh bạch:** File gốc `database/02_seed_catalog_v1.sql` giữ nguyên `monthly_capacity_cap = 25`. Riêng trong môi trường sandbox (`analytics-engine/`), script `load_generated.sql` cấu hình **Power-Scaling 5×**:
+  * `monthly_capacity_cap = 120` đơn viết mới/tháng (giữ nguyên tỷ lệ ngưỡng cảnh báo **80% = `96` đơn/tháng**).
+  * Sinh **18 tháng (`2027-01-01` → `2028-06-30`, Seed 2027)** với **`44,813` phiên truy cập (`119,923 web_events`)**, **`3,453` đơn hàng**, doanh thu thực thu **`2,896,130,000 VNĐ`** — khớp trực tiếp từ `analytics-engine/reports/daily_dq_summary.json`.
 
 ---
 
-## 3. Đồ Thị Nhân Quả — Structural Causal Model (SCM)
+## 3. Đồ Thị Nhân Quả (Structural Causal Model)
 
-Thay vì dùng `random.choice()` sinh từng cột độc lập với thị trường, bộ sinh dữ liệu (`analytics-engine/generator/generate_sandbox_data.py`) mô hình hóa **chuỗi nhân quả liên kết chéo** giữa mùa vụ, nguồn truy cập, thiết bị, tải sản xuất và rủi ro:
+Bộ sinh dữ liệu (`analytics-engine/generator/generate_sandbox_data.py`) mô hình hóa chuỗi phụ thuộc giữa mùa vụ, nguồn truy cập, thiết bị, tải sản xuất và rủi ro thanh toán:
 
 ```mermaid
 flowchart LR
-    S["Mùa vụ VN (vn_season_tag)\nCận Tết • Khai Trương • Tân Gia"] --> Traffic["Lưu lượng & Nhu cầu\n(2.2x vào Cận Tết)"]
-    UTM["Kênh vào (utm_source)\nGoogle SEO • Zalo • QR • Community"] --> Device["Thiết bị (device_type)\nMobile yếu vs Desktop"]
-    UTM --> Intent["Mức độ tin tưởng & Ý định\n(First-time vs Returning)"]
+    S["Mùa vụ VN (vn_season_tag)\nCận Tết • Khai Trương • Tân Gia"] --> Traffic["Lưu lượng & Nhu cầu\n(2.45x vào Cận Tết)"]
+    UTM["Kênh vào (utm_source)\nGoogle • Zalo • QR • Community"] --> Device["Thiết bị (device_type)\nLow-end Mobile vs Non-low-end"]
+    UTM --> Intent["Trạng thái khách\n(New vs Returning)"]
     Device --> Viz["Room Visualizer Mode\n(user_wall_photo vs preset vs none)"]
     Viz --> LCP["Tốc độ tải trang (lcp_ms)\n+ Bounce Guardrail"]
     Device --> LCP
@@ -41,7 +41,7 @@ flowchart LR
     Zone["Khu vực giao (shipping_zone)\nHCM nội bộ vs Ngoại tỉnh 3PL"] --> Pay
     Pay --> CODRisk["COD Refusal & QR Abandonment"]
     Traffic --> Load["Tải sản xuất trong tháng\n(active_production_orders / 120)"]
-    Load --> SLA["Thời gian viết & đóng khung\n(SLA > 96h domino cascade)"]
+    Load --> SLA["Thời gian viết & đóng khung\n(SLA > 96h khi quá tải)"]
     LCP --> Conv["Tỷ lệ đặt đơn (Conversion)"]
     Intent --> Conv
     Viz --> Conv
@@ -49,30 +49,30 @@ flowchart LR
 
 ---
 
-## 4. Bốn Cơ Chế "Adversarial" Chống Hiệu Ứng Hào Quang (Halo Effect)
+## 4. Bốn Kịch Bản Kiểm Thử Trong Simulated E-Commerce Experimentation Lab
 
-Dữ liệu mô phỏng được cố tình cài **4 khiếm khuyết & đánh đổi giống thực tế sản xuất** để kiểm chứng xem pipeline ETL và quy trình đọc A/B Test có thực sự phát hiện ra chúng hay không:
+> **Đơn vị ngẫu nhiên hóa & phân tích:** Cả hai thí nghiệm đều chạy **visitor-level randomization (`randomization_unit = anonymous_user_id`)**. Kết quả kiểm chứng trực tiếp trên SQLite cho thấy **`0` trường hợp đổi biến thể trong cùng `anonymous_user_id`**. Ghi chú giới hạn: *nhất quán biến thể giữa các session cùng `anonymous_user_id` (không khẳng định nhiễm chéo tuyệt đối 0% ngoài đời thực vì một người vẫn có thể đổi thiết bị hoặc trình duyệt khi chưa đăng nhập)*.
+>
+> **Nguồn gốc kết luận rollout:** Mọi khuyến nghị (`CONDITIONAL SHIP`, `TARGETED ROLLOUT`) đều là **`author_recommendation` (kết luận phân tích của tác giả dựa trên kiểm định thống kê & guardrail, không phải quyết định tự động của hệ thống)**.
 
-| # | Tên bẫy cài sẵn | Vị trí & Cơ chế trong dữ liệu | Yêu cầu bắt buộc đối với ETL & Analyst |
+| # | Kịch bản kiểm thử | Cơ chế & số liệu thực tế từ JSON (`Seed 2027`) | Yêu cầu đối với ETL & Analyst |
 | :--- | :--- | :--- | :--- |
-| **1** | **SRM Bug (Sample Ratio Mismatch)** | Trong **3 ngày đầu (`2027-03-01` → `2027-03-03`)** của `exp_visualizer_cta_v1`, giả lập lỗi cache trên Safari iOS đẩy tỷ lệ chia nhóm thành **~62% `control` / 38% `treatment`** ($\chi^2$ $p < 0.001$). Từ `2027-03-04` trở đi vá lỗi, chia chuẩn **50/50**. | Script `etl/dq_and_alerts.py` phải tự động chạy kiểm định $\chi^2$, phát cảnh báo đỏ **SRM FAIL** cho toàn kỳ/cửa sổ lỗi; Analyst phải khoanh vùng theo ngày và loại 3 ngày đầu trước khi tính Uplift. |
-| **2** | **Guardrail Trade-off (Đánh đổi tốc độ & thoát trang)** | `exp_visualizer_cta_v1` ở nhóm `treatment` giúp tăng chuyển đổi đặt hàng rõ hơn ở phân khúc tranh khung lớn `L/XL`, **NHƯNG** thuộc tính `lcp_ms` trên thiết bị `low_end_mobile` bị chậm thêm trung bình **~`+620ms`** kéo Bounce Rate tăng ~4–6 điểm phần trăm. | **Không được kết luận "Ship toàn bộ" một cách mù quáng.** Decision Memo phải ghi nhận vi phạm Guardrail trên mobile yếu và đề xuất **Conditional Rollout** (chỉ ship khi bật lazy-loading ảnh/canvas). |
-| **3** | **Simpson's Paradox & Heterogeneous Treatment Effect (HTE)** | `exp_prepaid_freeship_copy_v1` (`2027-07-01` → `2027-11-30`) tăng mạnh tỷ lệ chọn `prepaid_100` & giảm `COD Refusal Rate` ở ngoại tỉnh. **Tuy nhiên:** nhóm *Khách quen (Returning)* tăng hoàn tất đơn, còn nhóm *Khách mới lần đầu (First-time)* giảm hoàn tất checkout vì ngại chuyển khoản trước 100% — và vì khách mới chiếm ~75% lưu lượng, chỉ số gộp tổng thể bị kéo phẳng hoặc âm nhẹ! | Nếu chỉ nhìn số tổng hợp sẽ bỏ sót insight hoặc kết luận sai. Analyst bắt buộc phân rã theo **2 chiều (`New vs Returning` × `HCM vs External`)** để đề xuất bật copy có chọn lọc kèm huy hiệu bảo chứng (Trust Badges). |
-| **4** | **Real-World Data Messiness (Dữ liệu bẩn & Điểm gãy SLA)** | • **`31 / 2,162 = 1.43%` duplicate payment webhook retries** ghi nhận tại `webhook_audit_events.csv` (bị ràng buộc `provider_tx_id UNIQUE` chặn ghi trùng tiền nhưng cần ETL đối soát cảnh báo).<br>• **`1,551 / 44,078 = 3.52%` null `utm_source`** (untagged traffic).<br>• **SLA Domino Cascade:** Tháng cao điểm vượt ngưỡng `96/120` đơn sản xuất (`2027-01`, `2027-03`, `2028-01`) làm `sla_breach_rate (>96h)` nhảy vọt lên `18.3%–30.2%`.<br>• **B2B Outliers:** Một số ít đơn `b2b_bulk` 10–30 khung kéo lệch Mean AOV so với Median AOV. | ETL phải phát hiện đủ webhook retries, null UTM và cảnh báo vượt trần công suất; báo cáo đơn giá phải dùng cả Median/IQR bên cạnh Mean AOV. |
+| **1** | **SRM — Lệch tỷ lệ chia nhóm 3 ngày đầu** | Trong `exp_visualizer_cta_v1`, toàn kỳ bị **SRM FAIL** (`3,360` Control vs `2,982` Treatment visitors, `p = 2.07e-06`). Kiểm định $\chi^2$ theo ngày **không hardcode ngày** tự động phát hiện 3 ngày lệch liên tiếp đầu kỳ (**`2027-03-01` → `2027-03-03`**: `736` vs `429`, `p = 2.37e-19`, tỷ trọng Control `62.59%–63.77%`). Cắt cửa sổ sạch từ **`2027-03-04`** đạt **SRM PASS** (`2,624` vs `2,553` visitors, `p = 0.3238`). *(Ở cỡ mẫu visitor-level `n ≈ 2,553/nhóm`, Statistical Power cho `MDE = 2.0pp` là **`62.23%`**, được báo cáo trung thực thay vì phóng đại.)* | Pipeline tự động quét $\chi^2$ theo từng ngày (`alpha = 0.001`), cô lập cửa sổ lỗi trước khi tính uplift. |
+| **2** | **Guardrail Trade-off (LCP trên `low_end_mobile`)** | Trên cửa sổ sạch (visitor-level): Visualizer Adoption tăng `18.14% → 29.34%` (**`+11.20 pp`**, `p < 1e-12`); Order Conversion tổng thể tăng `10.14% → 13.12%` (**`+2.98 pp`**, `p = 0.0008`); nhóm **`non-low-end mobile`** tăng `11.00% → 13.93%` (**`+2.93 pp`**, `p = 0.0057`). **Tuy nhiên**, trên `low_end_mobile`, Mean LCP tăng **`+612.9 ms`** (`2124.5ms → 2737.4ms`, `p = 4.47e-298`, có ý nghĩa thống kê); Bounce Rate thay đổi `30.34% → 33.23%` (`+2.89 pp`, `p = 0.2615`, **chưa có ý nghĩa thống kê** ở `alpha = 0.05`). | Không bật toàn bộ một cách mù quáng. `author_recommendation`: **Conditional Ship** sau khi lazy-load canvas để xử lý `+612.9 ms` LCP. |
+| **3** | **Heterogeneous Treatment Effect (HTE — Opposite Subgroup Effects)** | `exp_prepaid_freeship_copy_v1` (`SRM PASS`: `3,733` vs `3,683` visitors, `p = 0.5615`): tỷ trọng trả trước ngoại tỉnh (`external_prepaid_100_share`) tăng `34.62% → 57.24%` (**`+22.62 pp`**, `p = 6.78e-05`). `external_cod_refusal_rate` giảm `4.49% → 0.66%` (`-3.83 pp`, `p = 0.0347`, có ý nghĩa thống kê ở `alpha = 0.05` nhưng cỡ mẫu sự kiện nhỏ: `7/156` vs `1/152` — cần theo dõi thêm). Ở `Checkout → Order` (`1,740` visitors gồm **`58.28%` New [`1,014`]** và **`41.72%` Returning [`726`]**): tổng thể `48.87% → 47.67%` (`-1.20 pp`, `p = 0.6173`, không có ý nghĩa thống kê); **New Visitors** giảm `47.58% → 40.24%` (**`-7.34 pp`**, `p = 0.0186`, có ý nghĩa thống kê); **Returning Visitors** tăng `50.68% → 57.89%` (`+7.21 pp`, `p = 0.0512`, sát ngưỡng — chưa đạt `alpha = 0.05`). | Bắt buộc phân rã theo trạng thái khách (`New` vs `Returning` tính từ **toàn bộ lịch sử `page_view`**) và báo cáo trung thực `p`-value của từng phân nhóm. `author_recommendation`: **Targeted Rollout**. |
+| **4** | **Simulated Data Messiness & Điểm gãy SLA (`>96h`)** | • **`40 / 2,261 = 1.77%` duplicate payment webhook retries** ghi nhận tại `webhook_audit_events.csv` (bị `provider_tx_id UNIQUE` chặn ghi trùng).<br>• **`1,553 / 44,813 = 3.47%` null `utm_source`** (untagged traffic).<br>• **5 tháng đạt/vượt ngưỡng 80% công suất (`>= 96/120` đơn sản xuất):** `2027-01` (`133`, trễ `28.74%`), `2027-03` (`141`, trễ `21.45%`), `2027-12` (`98`, trễ `8.52%`), `2028-01` (`163`, trễ `35.88%`), `2028-03` (`111`, trễ `16.92%`).<br>• Đơn `catalog` sẵn hàng không tính vào trần công suất viết. | ETL phát hiện đủ webhook retries, null UTM và cảnh báo vượt ngưỡng 80% công suất / SLA `>96h`. |
 
 ---
 
-## 5. Bảo mật, Pseudonymization & Randomization Scope
+## 5. Bảo mật, Pseudonymization & Phạm vi Zero-PII
 
-* **Deterministic Demo Pseudonymization:** Hằng số salt trong `analytics-engine/generator/generate_sandbox_data.py` chỉ dùng để tạo dữ liệu giả lập có thể tái lập (*Seed 2027*). Trong môi trường production thật, salt bắt buộc đọc từ khóa bí mật ngoài repo qua `private.app_secrets` / biến môi trường được quản lý quyền truy cập chặt chẽ.
-* **Định nghĩa Zero-PII chính xác trên Web Sandbox:** Không thu tên, số điện thoại, email, địa chỉ hay ảnh chân dung. Demo chỉ lưu mã ẩn danh (`anonymous_user_id`, `session_id`) trong `localStorage`/`sessionStorage` của trình duyệt để minh họa telemetry.
-* **Đơn vị ngẫu nhiên hóa A/B Test:** Cả hai thí nghiệm trong `run_ab_analysis.py` đều là **session-level experiment (`randomization_unit = session_id`)**; việc nâng cấp lên *visitor-level randomization* theo `anonymous_user_id` là hạng mục tách riêng. Phân loại `New` vs `Returning` được tính trên **toàn bộ lịch sử `page_view` của `analytics_fact_events`** (không lọc trước `experiment_id`).
+* **Deterministic Demo Pseudonymization:** Hằng số salt trong `analytics-engine/generator/generate_sandbox_data.py` chỉ phục vụ tái lập dữ liệu giả lập *Seed 2027*. Bản production bắt buộc đọc khóa bí mật ngoài repo qua `private.app_secrets` / biến môi trường.
+* **Định nghĩa Zero-PII chính xác trên Web Sandbox:** Không thu tên, SĐT, email, địa chỉ hay ảnh chân dung. Demo chỉ lưu mã ẩn danh (`anonymous_user_id`, `session_id`) trong `localStorage`/`sessionStorage` để minh họa telemetry. Tính năng ướm tường **chọn ảnh tường cục bộ; ảnh không rời trình duyệt** (giữ trên bộ nhớ RAM qua `URL.createObjectURL()`).
 
 ---
 
-## 6. Cách Chương 1 (GA4 & Olist) Nối Mạch Với Chương 2–4
+## 6. Mạch nối Chương 1 (GA4 & Olist) → Chương 2–4
 
-Thay vì hiểu nhầm rằng "dùng Olist/GA4 để kiểm tra xem dữ liệu giả lập có giống thật không", vai trò chính xác của **Chương 1 (`real-world-validation/`)** là **Cơ sở Thực nghiệm Đầu vào (Real-World Anchor)** trước khi bắt tay thiết kế hệ thống cho Thiên Phú:
-* **GA4 BigQuery (nửa đầu phễu — Pre-purchase):** Cho thấy khoảng cách tỷ lệ chuyển đổi thật giữa Desktop và Mobile cùng mức `7d/30d` Web Return Retention thực tế → lý do **Chương 2–3** thiết kế Room Visualizer 2D nhẹ trên trình duyệt và đặt **Guardrail `lcp_ms` trên Mobile** (Trap 2).
-* **Olist Kaggle (nửa sau phễu — Fulfillment & Post-purchase):** Cho thấy điểm gãy thật khi giao trễ hạn (sụt review 1⭐), độ lệch AOV Mean vs Median, tỷ lệ hủy đơn và mức repeat mua lặp thấp → lý do **Chương 2–3** theo dõi **SLA `>96h` theo tải công suất**, cảnh báo quá tải 80%, và bóc tách rủi ro thanh toán / **Simpson's Paradox** (Trap 3 & Trap 4).
-* **Nguyên tắc trả lời phỏng vấn:** Mọi con số **Business Insight** về hành vi khách hàng thật đều trích dẫn từ **Chương 1 (GA4 & Olist)**; mọi năng lực **Data Engineering, Schema Zero-PII, Statistical Rigor (SRM/HTE) và Mini-MOAT Text-to-SQL** đều chứng minh trực tiếp trên **Chương 2–4 (Thiên Phú Sandbox)**.
+* **GA4 BigQuery (Pre-purchase, `359,847` phiên thật):** Mobile chiếm **`39.76%` traffic (`143,071` phiên)** và có tỷ lệ chuyển đổi nhỉnh hơn Desktop (**`1.39%` vs `1.32%`**, **`+0.07 pp`**; Checkout→Purchase **`44.59%` vs `43.01%`**), trong khi `30d Web Return Retention` giảm mạnh vào mùa cao điểm (`16.81% → 6.62%`). Vì Mobile là kênh chuyển đổi chủ lực gần 40% traffic, mọi độ trễ tốc độ tải trang (LCP) trên Mobile sẽ đánh thẳng vào nhóm khách có hiệu suất tốt nhất — đây là lý do đặt **Mobile LCP làm guardrail** ở Chương 3.
+* **Olist Kaggle (Post-purchase, `99,441` đơn thật — không có HTK):** Giao trễ `4–7 ngày` kéo điểm review sụp từ `4.294★` (`6.59%` 1★) xuống `2.316★` (`53.02%` 1★); tỷ lệ mua lại thật qua `customer_unique_id` chỉ `3.04%`; AOV lệch phải mạnh (Mean `160.27` vs Median `105.28` BRL) — cơ sở theo dõi **SLA `>96h`**, cảnh báo công suất 80% và phân tách `HTE` ở Chương 2–3.
+* **Chương 4 (`analytics-engine/mini_moat/`):** Định vị đúng là **`Read-Only SQL Query Router & sqlglot AST Guardrail`** (offline rule-based semantic routing + `sqlglot` AST allowlist + SQLite `?mode=ro`; `25/25` fixed analytical + `5/5` adversarial + tách riêng `6` câu mở rộng paraphrase / out-of-scope / ambiguous); `live_llm` chỉ là adapter tùy chọn khi cấp API key.

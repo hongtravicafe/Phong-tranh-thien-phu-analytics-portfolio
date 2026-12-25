@@ -1,7 +1,7 @@
 -- ============================================================================
 -- 04_semantic_layer.sql
 -- Semantic / Metrics Layer (Single Source of Truth)
--- Mọi Dashboard, Python ETL Automation và Mini-MOAT Text-to-SQL AI Agent
+-- Mọi Dashboard, Python ETL Automation và Read-Only SQL Query Router
 -- đều đọc trực tiếp từ bộ Views chuẩn hóa này để đảm bảo 1 định nghĩa thống nhất.
 -- ============================================================================
 

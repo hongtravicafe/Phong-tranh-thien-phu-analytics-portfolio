@@ -1,6 +1,6 @@
 -- ============================================================================
 -- load_generated.sql (PostgreSQL 16 Sandbox Bulk Loader)
--- Loads Adversarial SCM generated CSVs cleanly into tables created by 01..02
+-- Loads simulated e-commerce sandbox CSVs (Seed 2027) cleanly into tables created by 01..02
 -- using OVERRIDING SYSTEM VALUE + Power-Scaling 5x (cap=120, warn=96).
 -- ============================================================================
 

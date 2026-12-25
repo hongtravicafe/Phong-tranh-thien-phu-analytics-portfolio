@@ -758,16 +758,16 @@ export function VisualizerPage() {
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/25 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-800">
               <ShieldCheck className="h-3.5 w-3.5" />
-              0 byte ảnh tường rời trình duyệt
+              Chọn ảnh tường cục bộ · Ảnh không rời trình duyệt
             </span>
           </div>
           <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Ướm thử trên tường — Phòng tranh tỷ lệ thật
           </h1>
           <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-ink/75">
-            Đặt tranh thư pháp lên <strong>7 không gian mẫu đã căn tỷ lệ</strong> hoặc tải ảnh
-            tường nhà bạn và kéo <strong>thanh căn tỷ lệ 2 giây kiểu Apple</strong> để kiểm chứng
-            kích thước phủ bì thật trước khi đặt khung.
+            Đặt tranh thư pháp lên <strong>7 không gian mẫu đã căn tỷ lệ</strong> hoặc chọn ảnh
+            tường cục bộ (ảnh không rời trình duyệt) và kéo <strong>thanh căn tỷ lệ 2 giây kiểu Apple</strong>{' '}
+            để kiểm chứng kích thước phủ bì thật trước khi đặt khung.
           </p>
         </div>
 
@@ -851,7 +851,7 @@ export function VisualizerPage() {
                 : 'text-ink/75 hover:bg-ricePaper hover:text-ink'
             }`}
           >
-            Tải ảnh tường nhà bạn (0 byte rời trình duyệt)
+            Chọn ảnh tường cục bộ (ảnh không rời trình duyệt)
           </button>
         </div>
 
@@ -1017,11 +1017,11 @@ export function VisualizerPage() {
                   <ImagePlus className="h-7 w-7" />
                 </div>
                 <h3 className="mt-4 font-serif text-2xl font-semibold text-ink">
-                  Tải ảnh tường nhà bạn để ướm thử theo tỷ lệ thật
+                  Chọn ảnh tường cục bộ để ướm thử theo tỷ lệ thật
                 </h3>
                 <p className="mt-2 max-w-md text-xs leading-relaxed text-ink/70 sm:text-sm">
                   Ảnh được mở cục bộ bằng <code className="rounded bg-white px-1 py-0.5 text-[11px]">URL.createObjectURL()</code>{' '}
-                  ngay trong RAM trình duyệt. <strong>0 byte tải lên máy chủ</strong> và không ghi tên
+                  ngay trong bộ nhớ trình duyệt. <strong>Ảnh không rời trình duyệt</strong> và không ghi tên
                   tệp vào telemetry.
                 </p>
 
@@ -1290,7 +1290,7 @@ export function VisualizerPage() {
                   className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ink px-3 py-2 text-xs font-semibold text-ricePaper transition hover:bg-ink/90"
                 >
                   <Upload className="h-3.5 w-3.5" />
-                  {userPhotoObjectUrl ? 'Đổi ảnh tường' : 'Tải ảnh tường'}
+                  {userPhotoObjectUrl ? 'Đổi ảnh tường' : 'Chọn ảnh tường cục bộ'}
                 </button>
                 <button
                   type="button"

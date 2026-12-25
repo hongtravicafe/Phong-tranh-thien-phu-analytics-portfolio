@@ -1,16 +1,18 @@
 """
-Adversarial Structural Causal Model (SCM) Data Generator
+Simulated E-Commerce Experimentation Lab Data Generator (Seed 2027)
 Phòng tranh thư pháp Thiên Phú — Non-Commercial Product & Data Analytics Portfolio
 
 Generates 18 months (2027-01-01 -> 2028-06-30) of coupled e-commerce telemetry
-and operational data matching database/01..05 SQL constraints 100% (Seed 2027 output:
-44,078 sessions, 118,053 web_events, 3,346 orders), with 4 explicit
-Adversarial Traps against the Halo Effect:
-  1. SRM Bug (Safari iOS cache skew on first 3 days of exp_visualizer_cta_v1)
-  2. Guardrail Trade-off (+620ms LCP & higher bounce on low-end mobile in treatment)
-  3. Simpson's Paradox / HTE (exp_prepaid_freeship_copy_v1: External + Returning vs New)
-  4. Real-World Data Messiness (1.43% [31/2,162] duplicate webhook retries, 3.52% [1,551/44,078]
-     null UTM, SLA >96h domino cascade during >80% capacity months, B2B bulk AOV outliers)
+and operational data matching database/01..05 SQL constraints 100%, with 4 explicit
+stress-test scenarios designed to prevent self-serving mock conclusions:
+  1. SRM Bug (3-day initial variant allocation skew on exp_visualizer_cta_v1)
+  2. Guardrail Trade-off (low-end mobile LCP regression & higher bounce in treatment)
+  3. Heterogeneous Treatment Effect / HTE (exp_prepaid_freeship_copy_v1: Returning vs New)
+  4. Simulated Data Messiness (duplicate webhook retries, null UTM, SLA >96h cascade
+     during >80% capacity months, B2B bulk AOV outliers)
+
+Randomization unit: visitor-level (`anonymous_user_id`) — sticky per (experiment_id, anonymous_user_id)
+within the sandbox telemetry (does not claim 0% real-world cross-device/browser contamination).
 
 Security note: Uses Deterministic Demo Pseudonymization (public salt solely for
 reproducible synthetic Seed 2027 data). Production systems must load the secret salt
@@ -99,8 +101,8 @@ def hash_order_id(order_id: int) -> str:
     return hashlib.sha256(f"order:{order_id}:{PII_HASH_SALT}".encode("utf-8")).hexdigest()[:32]
 
 
-def deterministic_bucket(session_id: str, experiment_id: str) -> str:
-    digest = hashlib.sha256(f"{session_id}:{experiment_id}".encode("utf-8")).digest()
+def deterministic_bucket(unit_id: str, experiment_id: str) -> str:
+    digest = hashlib.sha256(f"{unit_id}:{experiment_id}".encode("utf-8")).digest()
     val = int.from_bytes(digest[:4], "big") / float(2**32)
     return "treatment" if val >= 0.5 else "control"
 
@@ -341,9 +343,10 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
     exp1_bug_end = date(2027, 3, 3)
     exp2_start, exp2_end = date(2027, 7, 1), date(2027, 11, 30)
 
-    # Track prior visitor visits for 7d/30d return retention & returning status
+    # Track prior visitor visits for 7d/30d return retention & sticky visitor-level A/B variants
     visitor_last_visit: dict[int, date] = {}
     customer_order_history: dict[int, int] = {}
+    visitor_exp_variant: dict[tuple[str, str], str] = {}
 
     while cur_date <= END_DATE:
         season = vn_season_tag(cur_date)
@@ -357,7 +360,7 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
         elif season == "Tết & Khai Xuân":
             base_sessions *= 0.80
 
-        # Trap 1: 3-day Safari iOS launch campaign traffic burst during SRM bug window
+        # Trap 1: 3-day launch traffic burst during initial variant allocation skew window
         if exp1_start <= cur_date <= exp1_bug_end:
             base_sessions = 480.0
 
@@ -413,23 +416,25 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
             device_type = "mobile" if r_dev < p_mobile else ("desktop" if r_dev < p_mobile + 0.33 else "tablet")
             low_end_mobile = bool(device_type == "mobile" and rng.random() < 0.38)
 
-            # Experiment assignment
+            # Sticky visitor-level experiment assignment (by anonymous_user_id)
             exp_id: str | None = None
             variant: str | None = None
-            is_safari_ios = bool(device_type == "mobile" and rng.random() < 0.55)
             if exp1_start <= cur_date <= exp1_end:
                 exp_id = "exp_visualizer_cta_v1"
-                if cur_date <= exp1_bug_end:
-                    # Trap 1: Safari iOS cache bug causes strong split skew (p < 0.001 daily & overall)
-                    if is_safari_ios:
-                        variant = "control" if rng.random() < 0.86 else "treatment"
+                v_key = (exp_id, anon_user_id)
+                if v_key not in visitor_exp_variant:
+                    if cur_date <= exp1_bug_end:
+                        # Trap 1: 3-day initial variant allocation skew (~65% control / 35% treatment)
+                        visitor_exp_variant[v_key] = "control" if rng.random() < 0.65 else "treatment"
                     else:
-                        variant = deterministic_bucket(session_id, exp_id)
-                else:
-                    variant = deterministic_bucket(session_id, exp_id)
+                        visitor_exp_variant[v_key] = deterministic_bucket(anon_user_id, exp_id)
+                variant = visitor_exp_variant[v_key]
             elif exp2_start <= cur_date <= exp2_end:
                 exp_id = "exp_prepaid_freeship_copy_v1"
-                variant = deterministic_bucket(session_id, exp_id)
+                v_key = (exp_id, anon_user_id)
+                if v_key not in visitor_exp_variant:
+                    visitor_exp_variant[v_key] = deterministic_bucket(anon_user_id, exp_id)
+                variant = visitor_exp_variant[v_key]
 
             # Service & Product selection coupled with season & UTM
             if utm_source == "b2b_direct" or rng.random() < 0.04:
@@ -568,7 +573,7 @@ def generate_dataset(seed: int = 2027) -> dict[str, Any]:
             push_event("add_to_cart", 115, viz_mode=None if viz_mode_used == "none" else viz_mode_used)
             push_event("begin_checkout", 145, viz_mode=None if viz_mode_used == "none" else viz_mode_used)
 
-            # Checkout -> Order conversion (coupled with exp2 Simpson's Paradox / HTE!)
+            # Checkout -> Order conversion (coupled with exp2 HTE — opposite subgroup effects!)
             p_order = 0.39
             if viz_mode_used == "user_wall_photo":
                 p_order += 0.10
@@ -1040,7 +1045,7 @@ def export_csv_and_pg_loader(tables: dict[str, pd.DataFrame]) -> None:
 
     loader_sql = """-- ============================================================================
 -- load_generated.sql (PostgreSQL 16 Sandbox Bulk Loader)
--- Loads Adversarial SCM generated CSVs cleanly into tables created by 01..02
+-- Loads simulated e-commerce sandbox CSVs (Seed 2027) cleanly into tables created by 01..02
 -- using OVERRIDING SYSTEM VALUE + Power-Scaling 5x (cap=120, warn=96).
 -- ============================================================================
 
@@ -1203,7 +1208,7 @@ def build_sqlite_mirrors(tables: dict[str, pd.DataFrame]) -> None:
         for name, df in tables.items():
             _fmt_iso(df).to_sql(name, conn, index=False, if_exists="replace")
 
-    # 2. Zero-PII Analytics SQLite Mirror (exclusively exposed to Mini-MOAT & Experiments)
+    # 2. Zero-PII Analytics SQLite Mirror (exclusively exposed to SQL Query Router & Experiments)
     ana_db = DATA_DIR / "sandbox_analytics.sqlite"
     if ana_db.exists():
         ana_db.unlink()

@@ -27,7 +27,7 @@ import {
   TrendingDown,
   AlertTriangle,
 } from 'lucide-react';
-import { ga4Summary, olistSummary } from './data';
+import { abTestSummary, ga4Summary, olistSummary } from './data';
 
 const COLORS = {
   ink: '#181A1F',
@@ -1131,13 +1131,16 @@ export function ChapterOneRealWorld() {
               <span className="rounded bg-amber-800 px-1.5 py-0.5 font-mono text-[10px] text-ricePaper">
                 03
               </span>
-              4 Adversarial Traps (SCM Lab)
+              Simulated Experimentation Lab
             </div>
             <ul className="mt-2 space-y-1 text-xs text-ink/80">
-              <li>• Trap 1: Lỗi SRM 3 ngày do cache Safari iOS.</li>
-              <li>• Trap 2: LCP Mobile +646,3ms (từ bài học ~40% Mobile GA4).</li>
-              <li>• Trap 3: Simpson&apos;s Paradox / HTE ở chương trình Freeship trả trước.</li>
-              <li>• Trap 4: Webhook retry &amp; quá tải 120 đơn/tháng gây trễ SLA &gt;96h.</li>
+              <li>• Kịch bản 1: Lệch tỷ lệ phân bổ 3 ngày đầu (tự phát hiện bằng chi-square theo ngày).</li>
+              <li>
+                • Kịch bản 2: LCP Mobile +{abTestSummary.exp_visualizer_cta_v1.guardrail_low_end_mobile_lcp.delta_lcp_ms}ms
+                (bảo vệ kênh ~40% traffic CVR cao).
+              </li>
+              <li>• Kịch bản 3: HTE (Opposite Subgroup Effects) ở chương trình Freeship trả trước.</li>
+              <li>• Kịch bản 4: Webhook retry &amp; quá tải 120 đơn/tháng gây trễ SLA &gt;96h.</li>
             </ul>
           </div>
         </div>

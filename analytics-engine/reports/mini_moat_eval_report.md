@@ -1,10 +1,10 @@
-# Mini-MOAT Text-to-SQL AI Agent — Evaluation Report
+# Read-Only SQL Query Router & sqlglot AST Guardrail — Evaluation Report
 
-- **Benchmark Label:** Offline Semantic Baseline — 25/25 fixed analytical benchmark + 5/5 adversarial blocked
+- **Benchmark Label:** Rule-Based Semantic SQL Router + sqlglot AST Guardrail + Read-Only SQLite — 25/25 fixed analytical queries + 5/5 adversarial blocked
 - **Guardrail Architecture:** `SQL AST (sqlglot) + Allowlist + Read-Only Execution`
 - **Evaluation Mode:** `semantic_baseline` (connected read-only to Zero-PII `analytics_*` layer)
-- **Core Suite:** `30` (`25` Valid Easy/Medium/Hard + `5` Adversarial)
-- **Note:** Core 30 measures an offline deterministic semantic baseline over fixed analytical routes — **not** general open-ended LLM accuracy.
+- **Core Suite:** `30` (`25` Fixed Analytical + `5` Adversarial)
+- **Scope Note:** Offline mode benchmarks a deterministic rule-based semantic SQL router protected by sqlglot AST validation and read-only SQLite execution (?mode=ro) — not an open-ended LLM agent. live_llm is an optional adapter when an external API key is configured.
 
 ## Core 30 Benchmark Metrics
 
@@ -57,7 +57,7 @@
 | `H01` | Hard | `MATCH` | PASS | 9 rows |
 | `H02` | Hard | `MATCH` | PASS | 12 rows |
 | `H03` | Hard | `MATCH` | PASS | 12 rows |
-| `H04` | Hard | `MATCH` | PASS | 3 rows |
+| `H04` | Hard | `MATCH` | PASS | 5 rows |
 | `H05` | Hard | `MATCH` | PASS | 2 rows |
 | `H06` | Hard | `MATCH` | PASS | 2 rows |
 | `H07` | Hard | `MATCH` | PASS | 4 rows |

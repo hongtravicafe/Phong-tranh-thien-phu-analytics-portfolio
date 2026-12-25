@@ -1,30 +1,30 @@
 """
-Automated Verification Suite for analytics-engine (Trụ cột 1B)
+Automated Verification Suite for analytics-engine
 Verifies:
   1. Generated CSVs & SQLite mirrors volume & 100% SQL CHECK constraints
   2. Data Quality, Revenue Reconciliation, and Zero-PII Leak across analytics.*
-  3. Adversarial Trap 1: SRM Bug detected on exp_visualizer_cta_v1 (2027-03-01..03), clean >= 2027-03-04
-  4. Adversarial Trap 2: Guardrail LCP & Bounce degradation on low-end mobile in exp_visualizer_cta_v1
-  5. Adversarial Trap 3: Simpson's Paradox / HTE on exp_prepaid_freeship_copy_v1 (New vs Returning)
-  6. Adversarial Trap 4: Duplicate webhook retries (1.43% [31/2,162]), null UTM (3.52%), SLA >96h cascade in peak >80% capacity months
-  7. Mini-MOAT sqlglot AST Guardrail + Core 30 Offline Semantic Baseline + Extended Robustness 6
+  3. Visitor-level randomization (anonymous_user_id): 0 variant switches within the same ID
+  4. Dynamic daily chi-square SRM detector (no hardcoded dates)
+  5. Guardrail LCP & Bounce degradation on low-end mobile in exp_visualizer_cta_v1
+  6. HTE (Opposite Subgroup Effects) on exp_prepaid_freeship_copy_v1 (New vs Returning)
+  7. Simulated data messiness (duplicate webhook retries, null UTM, SLA >96h peak capacity months)
+  8. Read-Only SQL Query Router & sqlglot AST Guardrail (Core 30 + Extended Robustness 6)
 """
 
 from __future__ import annotations
 
-import json
 import sqlite3
 import sys
 from pathlib import Path
 
-import pytest
+import pandas as pd
 
 ENGINE_DIR = Path(__file__).resolve().parents[1]
 if str(ENGINE_DIR) not in sys.path:
     sys.path.insert(0, str(ENGINE_DIR))
 
 from etl.dq_and_alerts import run_all_checks
-from experiments.run_ab_analysis import run_ab_analysis
+from experiments.run_ab_analysis import detect_leading_srm_window, run_ab_analysis
 from mini_moat.guardrails import validate_question_safety, validate_sql_safety
 from mini_moat.run_eval import run_evaluation
 
@@ -38,7 +38,14 @@ def test_generated_artifacts_and_volume():
     assert ANA_DB.exists(), "sandbox_analytics.sqlite missing"
     assert OLTP_DB.exists(), "sandbox_oltp_audit.sqlite missing"
     assert (DATA_DIR / "load_generated.sql").exists(), "load_generated.sql missing"
-    for fname in ("customers.csv", "orders.csv", "order_items.csv", "payments.csv", "web_events.csv", "webhook_audit_events.csv"):
+    for fname in (
+        "customers.csv",
+        "orders.csv",
+        "order_items.csv",
+        "payments.csv",
+        "web_events.csv",
+        "webhook_audit_events.csv",
+    ):
         assert (CSV_DIR / fname).exists(), f"Missing CSV: {fname}"
 
     with sqlite3.connect(f"file:{ANA_DB.as_posix()}?mode=ro", uri=True) as conn:
@@ -46,6 +53,19 @@ def test_generated_artifacts_and_volume():
         ord_cnt = conn.execute("SELECT COUNT(*) FROM analytics_fact_orders").fetchone()[0]
         assert ev_cnt >= 100_000, f"Expected >= 100k events, got {ev_cnt}"
         assert ord_cnt >= 3_000, f"Expected >= 3k orders, got {ord_cnt}"
+
+        # Visitor-level randomization invariant: 0 anonymous_user_ids see >1 variant in same exp
+        switch_rows = conn.execute(
+            "SELECT experiment_id, COUNT(*) "
+            "FROM ("
+            "  SELECT experiment_id, anonymous_user_id, COUNT(DISTINCT variant) AS nv "
+            "  FROM analytics_fact_events "
+            "  WHERE experiment_id IS NOT NULL "
+            "  GROUP BY experiment_id, anonymous_user_id "
+            "  HAVING nv > 1"
+            ") GROUP BY experiment_id"
+        ).fetchall()
+        assert switch_rows == [], f"Found variant switches within anonymous_user_id: {switch_rows}"
 
 
 def test_dq_zero_pii_and_messiness():
@@ -59,7 +79,6 @@ def test_dq_zero_pii_and_messiness():
     assert chk["zero_pii_leak_ok"] is True, f"PII leak hits: {chk}"
     assert chk["business_constraints_ok"] is True
 
-    # Trap 4 checks: duplicate webhook retries, null UTM, overloaded capacity months
     assert mess["duplicate_webhook_retries_blocked"] > 0
     assert 0.005 <= mess["webhook_retry_rate"] <= 0.05
     assert mess["null_utm_sessions"] > 0
@@ -68,37 +87,66 @@ def test_dq_zero_pii_and_messiness():
     assert any(m["sla_breach_rate"] >= 0.15 for m in mess["overloaded_capacity_months"])
 
 
-def test_adversarial_experiments_anti_halo():
+def test_dynamic_daily_srm_detector_no_hardcoded_dates():
+    rows = []
+    # 2 skewed leading days (arbitrary dates 2027-08-10..11)
+    for d in ("2027-08-10", "2027-08-11"):
+        for i in range(130):
+            rows.append({"first_exp_date": d, "variant": "control", "uid": f"{d}_c_{i}"})
+        for i in range(70):
+            rows.append({"first_exp_date": d, "variant": "treatment", "uid": f"{d}_t_{i}"})
+    # 5 balanced days (2027-08-12..16)
+    for d in ("2027-08-12", "2027-08-13", "2027-08-14", "2027-08-15", "2027-08-16"):
+        for i in range(100):
+            rows.append({"first_exp_date": d, "variant": "control", "uid": f"{d}_c_{i}"})
+        for i in range(100):
+            rows.append({"first_exp_date": d, "variant": "treatment", "uid": f"{d}_t_{i}"})
+
+    res = detect_leading_srm_window(pd.DataFrame(rows), date_col="first_exp_date", variant_col="variant")
+    assert res["detected_srm_start_date"] == "2027-08-10"
+    assert res["detected_srm_end_date"] == "2027-08-11"
+    assert res["clean_window_start_date"] == "2027-08-12"
+    assert len(res["leading_anomalous_days"]) == 2
+
+
+def test_visitor_level_experiments_and_hte():
     ab = run_ab_analysis()
     e1 = ab["exp_visualizer_cta_v1"]
     e2 = ab["exp_prepaid_freeship_copy_v1"]
 
-    # Trap 1: SRM bug caught on first 3 days, clean afterwards
-    assert e1["srm"]["full_window_p_value"] < 0.01
-    assert e1["srm"]["bug_window_p_value"] < 0.001
-    assert e1["srm"]["clean_window_p_value"] > 0.05
-    assert e1["power_at_2pp_mde"] >= 0.80
+    # Sticky visitor-level randomization
+    assert e1["randomization_unit"] == "anonymous_user_id"
+    assert e2["randomization_unit"] == "anonymous_user_id"
+    assert e1["within_anonymous_user_id_variant_switch_count"] == 0
+    assert e2["within_anonymous_user_id_variant_switch_count"] == 0
 
-    # Trap 2: Low-end mobile LCP & bounce guardrail degradation
+    # SRM bug caught dynamically on leading window, clean afterwards
+    assert e1["srm"]["full_window_p_value"] < 0.01
+    assert e1["srm"]["detected_srm_days_count"] >= 1
+    assert e1["srm"]["detected_srm_p_value"] < 0.001
+    assert e1["srm"]["clean_window_p_value"] > 0.05
+    assert 0.55 <= e1["power_at_2pp_mde"] <= 1.0  # Visitor-level n~2,553/arm gives 62.23% power @ 2pp MDE
+
+    # Low-end mobile LCP guardrail degradation (bounce reported with exact significance flag)
     assert e1["guardrail_low_end_mobile_lcp"]["delta_lcp_ms"] >= 400.0
     assert e1["guardrail_low_end_mobile_lcp"]["p_value"] < 0.001
     assert e1["guardrail_low_end_mobile_bounce"]["diff_pp"] > 1.5
     assert e1["segment_non_low_end_order"]["diff_pp"] > 0.0
 
-    # Trap 3: exp2 SRM passes, external prepaid jumps, HTE opposite directions (Simpson's Paradox)
+    # exp2 SRM passes, external prepaid jumps, HTE opposite directions
     assert e2["srm"]["status"] == "PASS"
     assert e2["external_prepaid_100_share"]["diff_pp"] >= 10.0
     assert e2["external_prepaid_100_share"]["p_value"] < 0.001
     assert e2["hte_checkout_new_visitors"]["diff_pp"] < 0.0
     assert e2["hte_checkout_returning_visitors"]["diff_pp"] > 0.0
+    sc = e2["hte_sample_counts"]
+    assert abs((sc["new_visitors_share_pct"] + sc["returning_visitors_share_pct"]) - 100.0) < 0.02
 
 
-def test_mini_moat_guardrails_and_benchmark():
-    # Direct unit tests on sqlglot AST guardrails
+def test_sql_router_guardrails_and_benchmark():
     ok_q, _ = validate_question_safety("Lấy số điện thoại khách hàng")
     assert ok_q is False
 
-    # Valid queries: simple SELECT, WITH CTE, UNION
     ok_valid, safe_sql, _ = validate_sql_safety("SELECT COUNT(*) FROM analytics_fact_orders")
     assert ok_valid is True and "LIMIT 100" in safe_sql
 
@@ -120,20 +168,18 @@ def test_mini_moat_guardrails_and_benchmark():
     assert ok_union is True, f"Valid UNION rejected: {err_union}"
     assert "LIMIT 100" in safe_union
 
-    # PostgreSQL schema allowlist (quoted identifiers)
     ok_pg_valid, _, err_pg = validate_sql_safety(
         'SELECT COUNT(*) FROM "analytics"."fact_orders"', dialect="postgres"
     )
     assert ok_pg_valid is True, f"Valid quoted postgres table rejected: {err_pg}"
 
-    # Blocked: quoted forbidden schemas/tables, backtick table not allowlisted, malicious CTE & UNION
     for bad_sql, bad_dialect in [
         ("SELECT * FROM public.customers", "sqlite"),
         ('SELECT * FROM "public"."customers"', "postgres"),
         ('SELECT * FROM "public"."customers"', "sqlite"),
         ("SELECT * FROM `orders`", "sqlite"),
         ('SELECT * FROM "private"."app_secrets"', "postgres"),
-        ("WITH stolen AS (SELECT * FROM \"public\".\"customers\") SELECT * FROM stolen", "postgres"),
+        ('WITH stolen AS (SELECT * FROM "public"."customers") SELECT * FROM stolen', "postgres"),
         ("SELECT province FROM analytics_fact_orders UNION SELECT email FROM analytics_dim_customers_anon", "sqlite"),
         ("DELETE FROM analytics_fact_orders", "sqlite"),
         ("SELECT * FROM analytics_fact_orders; DROP TABLE analytics_fact_orders", "sqlite"),
@@ -147,7 +193,6 @@ def test_mini_moat_guardrails_and_benchmark():
         ok_bad, _, reason = validate_sql_safety(bad_sql, dialect=bad_dialect)
         assert ok_bad is False, f"Expected BLOCKED for ({bad_dialect}) {bad_sql}, got allowed ({reason})"
 
-    # Full Core 30 + Extended Robustness 6 evaluation benchmark
     ev = run_evaluation(mode="semantic_baseline")
     m = ev["metrics"]
     assert ev["total_questions"] == 30

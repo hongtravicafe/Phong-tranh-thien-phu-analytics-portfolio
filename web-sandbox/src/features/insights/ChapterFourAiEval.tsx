@@ -67,12 +67,13 @@ export function ChapterFourAiEval() {
             <span className="font-mono text-xs text-ink/75">mini_moat/</span>
           </div>
           <h2 className="mt-2 font-serif text-2xl font-semibold text-ink sm:text-3xl">
-            Read-Only Text-to-SQL AI Agent &amp; Dual Evaluation Suite
+            Read-Only SQL Query Router &amp; sqlglot AST Guardrail
           </h2>
           <p className="mt-1.5 max-w-3xl text-sm text-ink/75">
-            Bộ 30 câu gốc được ghi nhãn trung thực là{' '}
-            <strong className="text-ink">{miniMoatEval.benchmark_label}</strong> (không phải độ chính
-            xác tổng quát của LLM mở), đi kèm bộ kiểm tra mở rộng{' '}
+            Đánh giá offline trên bộ <strong>Rule-Based Semantic SQL Router + <code className="font-mono text-xs">sqlglot</code> AST Guardrail + Read-Only SQLite</strong>:{' '}
+            {miniMoatEval.valid_questions} câu phân tích cố định + {miniMoatEval.adversarial_questions}{' '}
+            câu adversarial (không gọi là AI Agent đúng 100%; adapter <code className="font-mono text-xs">live_llm</code>{' '}
+            chỉ là tùy chọn khi cấp API key), đi kèm bộ kiểm tra mở rộng{' '}
             <code className="rounded bg-ricePaper px-1 font-mono text-xs">extended_robustness_6</code>{' '}
             báo cáo tách biệt.
           </p>
@@ -101,7 +102,7 @@ export function ChapterFourAiEval() {
           <div className="mt-1 font-serif text-3xl font-semibold text-emerald-800">
             {miniMoatEval.metrics.sql_execution_rate_pct}%
           </div>
-          <div className="mt-0.5 text-[11px] text-emerald-900">Offline Semantic Baseline</div>
+          <div className="mt-0.5 text-[11px] text-emerald-900">Rule-Based Semantic Router</div>
         </div>
         <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
           <div className="text-[11px] font-medium text-emerald-900">Answer Accuracy</div>
