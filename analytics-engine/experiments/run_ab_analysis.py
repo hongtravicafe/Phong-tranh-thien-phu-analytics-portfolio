@@ -1,5 +1,5 @@
 """
-Experimentation Readout, Power/SRM Analysis & Heterogeneous Treatment Effect (HTE) Memo
+Experimentation Readout, Power/SRM Analysis & New vs Returning Subgroup Analysis (Exploratory) Memo
 Phòng tranh thư pháp Thiên Phú — Simulated E-Commerce Experimentation Lab
 (analytics-engine/experiments/run_ab_analysis.py)
 
@@ -406,7 +406,7 @@ def run_ab_analysis() -> dict[str, Any]:
         int(chk_trt["has_order"].sum()), len(chk_trt),
     )
 
-    # HTE (Opposite Subgroup Effects): Pre-treatment New vs Returning visitors at Checkout
+    # New vs Returning Subgroup Analysis (Exploratory): Pre-treatment New vs Returning visitors at Checkout
     new_c = chk_ctrl[~chk_ctrl["is_returning_visitor"]]
     new_t = chk_trt[~chk_trt["is_returning_visitor"]]
     ret_c = chk_ctrl[chk_ctrl["is_returning_visitor"]]
@@ -464,6 +464,11 @@ def run_ab_analysis() -> dict[str, Any]:
         "basis_note": (
             "Tính theo pre-specified MDE = 5.0 pp (không dùng hiệu ứng quan sát), "
             "kiểm định 2 phía α = 0.05, Power = 80%, dùng p0 = control_rate của từng phân nhóm."
+        ),
+        "fresh_pilot_note": (
+            "Thời lượng ước tính (308.4 ngày / 2,593.6 ngày) là cho 1 vòng pilot chạy mới hoàn toàn từ đầu; "
+            "số quan sát hiện tại (Đã có) chỉ dùng để ước lượng lưu lượng khách/ngày, không gộp vào mẫu của pilot mới "
+            "(nếu muốn tiếp tục trên mẫu sẵn có phải thiết kế lại theo kiểm định tuần tự / tính lại thời gian còn thiếu)."
         ),
         "new_visitors": _build_pilot_subgroup(new_c, new_chk_vis),
         "returning_visitors": _build_pilot_subgroup(ret_c, ret_chk_vis),
@@ -589,7 +594,7 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
 
     md = f"""# A/B Test Readout & Decision Memo (Simulated E-Commerce Experimentation Lab)
 
-> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây chạy trên **Simulated E-Commerce Experimentation Lab (`analytics-engine/`, Seed 2027)** với 3 kịch bản kiểm thử (*lệch tỷ lệ chia nhóm 3 ngày đầu*, *guardrail tốc độ LCP mobile*, *Heterogeneous Treatment Effect — Opposite Subgroup Effects*) để ngăn thiên lệch tự chứng minh khi dùng dữ liệu mô phỏng.
+> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây chạy trên **Simulated E-Commerce Experimentation Lab (`analytics-engine/`, Seed 2027)** với 3 kịch bản kiểm thử (*lệch tỷ lệ chia nhóm 3 ngày đầu*, *guardrail tốc độ LCP mobile*, *Phân tích phân nhóm New vs Returning — khám phá / exploratory*) để ngăn thiên lệch tự chứng minh khi dùng dữ liệu mô phỏng.
 >
 > **Đơn vị ngẫu nhiên hóa (Randomization Unit):** **Visitor-level (`anonymous_user_id`)**. Số trường hợp đổi biến thể trong cùng `anonymous_user_id`: `{e1['within_anonymous_user_id_variant_switch_count']}` (Exp 1) và `{e2['within_anonymous_user_id_variant_switch_count']}` (Exp 2). {e1['consistency_note']}
 >
@@ -621,7 +626,7 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
 * **Tác động đơn ngoại tỉnh (`external_3pl` orders):**
   * **`external_prepaid_100_share`:** `{ep['control_pct_2d']:.2f}%` → `{ep['treatment_pct_2d']:.2f}%` (**`{ep['diff_pp_2d']:+.2f} pp`**, 95% CI `[{ep['ci95_low_pp']:+.2f}, {ep['ci95_high_pp']:+.2f}]`, `p = {ep['p_value']:.4e}`) — có ý nghĩa thống kê.
   * **`external_cod_refusal_rate` (`{cr['test_method']}`, `OR = {cr['odds_ratio']:.4f}`):** `{cr['control_pct_2d']:.2f}%` → `{cr['treatment_pct_2d']:.2f}%` (`{cr['diff_pp_2d']:+.2f} pp`, `Fisher p = {cr['p_value']:.4f}`) — {cr['evidence_note']}
-* **Heterogeneous Treatment Effect (HTE — Pre-Treatment Covariate, `Checkout → Order`):**
+* **Phân tích phân nhóm New vs Returning (khám phá / exploratory — New vs Returning Subgroup Analysis (Exploratory), `Checkout → Order`):**
   * **Cơ sở phân loại:** `{e2['visitor_classification_basis']}`
   * **Cơ cấu mẫu checkout thực tế:** `{sc['new_visitors_checkout']:,}` New (`{sc['new_visitors_share_pct']:.2f}%`) vs `{sc['returning_visitors_checkout']:,}` Returning (`{sc['returning_visitors_share_pct']:.2f}%`), tổng `{sc['total_checkout_visitors']:,}` visitors.
   * **Chỉ số gộp toàn bộ Checkout:** `{co['control_pct_2d']:.2f}%` → `{co['treatment_pct_2d']:.2f}%` (**`{co['diff_pp_2d']:+.2f} pp`**, `p = {co['p_value']:.4f}`, chưa có ý nghĩa thống kê).
@@ -633,6 +638,8 @@ def write_decision_memo(res: dict[str, Any]) -> Path:
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **New Visitors** | `{pn['p0_control_pct_2d']:.2f}%` | `{pn['required_n_per_arm']:,}` | `{pn['required_total_n']:,}` | `{pn['observed_total_n']:,}` | `{pn['observed_daily_checkout_visitors']:.2f}` | **`{pn['estimated_runtime_days']:.1f}` ngày (`~{pn['estimated_runtime_months']:.1f}` tháng)** |
 | **Returning Visitors** | `{pr['p0_control_pct_2d']:.2f}%` | `{pr['required_n_per_arm']:,}` | `{pr['required_total_n']:,}` | `{pr['observed_total_n']:,}` | `{pr['observed_daily_checkout_visitors']:.2f}` | **`{pr['estimated_runtime_days']:.1f}` ngày (`~{pr['estimated_runtime_months']:.1f}` tháng)** |
+
+> *Lưu ý bảng Pilot:* {pp['fresh_pilot_note']}
 
 * **Khuyến nghị phân tích của tác giả (`author_recommendation`):** {e2['author_recommendation']}
 """

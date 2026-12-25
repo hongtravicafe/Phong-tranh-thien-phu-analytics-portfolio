@@ -234,6 +234,7 @@
       "power": 0.8,
       "experiment_duration_days": 153,
       "basis_note": "Tính theo pre-specified MDE = 5.0 pp (không dùng hiệu ứng quan sát), kiểm định 2 phía α = 0.05, Power = 80%, dùng p0 = control_rate của từng phân nhóm.",
+      "fresh_pilot_note": "Thời lượng ước tính (308.4 ngày / 2,593.6 ngày) là cho 1 vòng pilot chạy mới hoàn toàn từ đầu; số quan sát hiện tại (Đã có) chỉ dùng để ước lượng lưu lượng khách/ngày, không gộp vào mẫu của pilot mới (nếu muốn tiếp tục trên mẫu sẵn có phải thiết kế lại theo kiểm định tuần tự / tính lại thời gian còn thiếu).",
       "new_visitors": {
         "p0_control_rate": 0.49176,
         "p0_control_pct_2d": 49.18,

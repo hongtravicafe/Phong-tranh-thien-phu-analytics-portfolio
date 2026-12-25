@@ -67,7 +67,7 @@ export const CHAPTER_NAV_ITEMS: ChapterNavItem[] = [
   {
     id: 'chuong-3',
     num: '03',
-    shortTitle: 'Experimentation Lab & HTE',
+    shortTitle: 'Experimentation Lab & Subgroups',
     sourceTag: 'analytics-engine/',
   },
   {

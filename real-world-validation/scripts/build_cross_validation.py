@@ -51,7 +51,7 @@ def build_benchmark(
         if dq else "*Run dq_and_alerts*"
     )
     sb_pay = (
-        f"HTE (Opposite Subgroup Effects) trên `exp_prepaid_freeship_copy_v1`: "
+        f"Phân tích phân nhóm New vs Returning (khám phá / exploratory) trên `exp_prepaid_freeship_copy_v1`: "
         f"New `{ab['exp_prepaid_freeship_copy_v1']['hte_checkout_new_visitors'].get('diff_pp_2d', ab['exp_prepaid_freeship_copy_v1']['hte_checkout_new_visitors']['diff_pp']):+.2f}pp` "
         f"vs Returning `{ab['exp_prepaid_freeship_copy_v1']['hte_checkout_returning_visitors'].get('diff_pp_2d', ab['exp_prepaid_freeship_copy_v1']['hte_checkout_returning_visitors']['diff_pp']):+.2f}pp`"
         if ab else "*Run ab_test_summary*"
@@ -63,8 +63,7 @@ def build_benchmark(
         late_gt14 = buckets.get("Late >14d", {})
         ol_sla = (
             f"Trễ toàn kỳ `{olist['sla_delivery_cliff']['overall_late_delivery_share_pct']}%`; "
-            f"Điểm review rơi từ `{on_time.get('avg_review_score')}` (Đúng hạn, `{on_time.get('pct_1_star')}%` 1⭐) "
-            f"xuống `{late_gt14.get('avg_review_score')}` (Trễ >14d, `{late_gt14.get('pct_1_star')}%` 1⭐)"
+            f"Giao trễ gắn liền với mức điểm đánh giá thấp hơn: `{late_gt14.get('avg_review_score')}` (Trễ >14d, `{late_gt14.get('pct_1_star')}%` 1⭐) so với `{on_time.get('avg_review_score')}` (Đúng hạn, `{on_time.get('pct_1_star')}%` 1⭐)"
         )
         ol_rep = (
             f"`{olist['cohort_repeat_purchase']['overall_repeat_customer_pct']}%` tổng kỳ "
@@ -107,7 +106,7 @@ def build_benchmark(
     lines = [
         "# Bảng Tổng Hợp 4 Chương: Từ Thị Trường Thật (GA4 & Olist) đến Hệ Thống Thiên Phú",
         "",
-        "> **Mạch kể chuyện 4 Chương (Product & Data Analytics Portfolio):** **Chương 1 (GA4 & Olist thật)** rút ra các tín hiệu thực tế (*Mobile là kênh chủ lực gần 40% traffic với CVR nhỉnh hơn Desktop*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và kiểm chứng năng lực phát hiện SRM, Guardrail LCP và Heterogeneous Treatment Effect (HTE).",
+        "> **Mạch kể chuyện 4 Chương (Product & Data Analytics Portfolio):** **Chương 1 (GA4 & Olist thật)** rút ra các tín hiệu thực tế (*Mobile là kênh chủ lực gần 40% traffic với CVR nhỉnh hơn Desktop*, *SLA Delivery Delay Cliff*, *Repeat thấp*, *dữ liệu bẩn*); **Chương 2–3 (Thiên Phú & Phòng Lab)** thiết kế hệ thống Zero-PII và kiểm chứng năng lực phát hiện SRM, Guardrail LCP và Phân tích phân nhóm New vs Returning (khám phá / exploratory).",
         "",
         "| Chiều bài toán | Chương 1A: GA4 BigQuery (Clickstream thật) | Chương 1B: Olist (~100k đơn thật) | Chương 2–3: Hệ thống Thiên Phú & Phòng Lab Kiểm thử |",
         "| :--- | :--- | :--- | :--- |",

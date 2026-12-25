@@ -1,6 +1,6 @@
 # A/B Test Readout & Decision Memo (Simulated E-Commerce Experimentation Lab)
 
-> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây chạy trên **Simulated E-Commerce Experimentation Lab (`analytics-engine/`, Seed 2027)** với 3 kịch bản kiểm thử (*lệch tỷ lệ chia nhóm 3 ngày đầu*, *guardrail tốc độ LCP mobile*, *Heterogeneous Treatment Effect — Opposite Subgroup Effects*) để ngăn thiên lệch tự chứng minh khi dùng dữ liệu mô phỏng.
+> **Lưu ý phương pháp luận:** Các thí nghiệm dưới đây chạy trên **Simulated E-Commerce Experimentation Lab (`analytics-engine/`, Seed 2027)** với 3 kịch bản kiểm thử (*lệch tỷ lệ chia nhóm 3 ngày đầu*, *guardrail tốc độ LCP mobile*, *Phân tích phân nhóm New vs Returning — khám phá / exploratory*) để ngăn thiên lệch tự chứng minh khi dùng dữ liệu mô phỏng.
 >
 > **Đơn vị ngẫu nhiên hóa (Randomization Unit):** **Visitor-level (`anonymous_user_id`)**. Số trường hợp đổi biến thể trong cùng `anonymous_user_id`: `0` (Exp 1) và `0` (Exp 2). Nhất quán biến thể giữa các session cùng anonymous_user_id (0 lần đổi biến thể trong cùng ID); không khẳng định nhiễm chéo tuyệt đối 0% ngoài đời thực vì một người chưa đăng nhập vẫn có thể đổi thiết bị hoặc trình duyệt.
 >
@@ -32,7 +32,7 @@
 * **Tác động đơn ngoại tỉnh (`external_3pl` orders):**
   * **`external_prepaid_100_share`:** `34.62%` → `57.24%` (**`+22.62 pp`**, 95% CI `[+11.78, +33.47]`, `p = 6.7783e-05`) — có ý nghĩa thống kê.
   * **`external_cod_refusal_rate` (`fisher_exact_two_sided`, `OR = 0.1410`):** `4.49%` → `0.66%` (`-3.83 pp`, `Fisher p = 0.0670`) — Fisher's exact test chưa đạt ngưỡng ý nghĩa α = 0.05 (p = 0.0670, cỡ mẫu sự kiện nhỏ 7/156 vs 1/152) — chưa đủ bằng chứng thống kê kết luận giảm tỷ lệ từ chối COD.
-* **Heterogeneous Treatment Effect (HTE — Pre-Treatment Covariate, `Checkout → Order`):**
+* **Phân tích phân nhóm New vs Returning (khám phá / exploratory — New vs Returning Subgroup Analysis (Exploratory), `Checkout → Order`):**
   * **Cơ sở phân loại:** `pre_treatment_first_exposure (first_exp_ts > global_first_page_view_ts; phân loại New/Returning dựa trên lịch sử page_view trước lần đầu tiếp xúc thí nghiệm)`
   * **Cơ cấu mẫu checkout thực tế:** `1,555` New (`89.37%`) vs `185` Returning (`10.63%`), tổng `1,740` visitors.
   * **Chỉ số gộp toàn bộ Checkout:** `48.87%` → `47.67%` (**`-1.20 pp`**, `p = 0.6173`, chưa có ý nghĩa thống kê).
@@ -44,5 +44,7 @@
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **New Visitors** | `49.18%` | `1,567` | `3,134` | `1,555` | `10.16` | **`308.4` ngày (`~10.3` tháng)** |
 | **Returning Visitors** | `46.24%` | `1,568` | `3,136` | `185` | `1.21` | **`2593.6` ngày (`~86.5` tháng)** |
+
+> *Lưu ý bảng Pilot:* Thời lượng ước tính (308.4 ngày / 2,593.6 ngày) là cho 1 vòng pilot chạy mới hoàn toàn từ đầu; số quan sát hiện tại (Đã có) chỉ dùng để ước lượng lưu lượng khách/ngày, không gộp vào mẫu của pilot mới (nếu muốn tiếp tục trên mẫu sẵn có phải thiết kế lại theo kiểm định tuần tự / tính lại thời gian còn thiếu).
 
 * **Khuyến nghị phân tích của tác giả (`author_recommendation`):** TARGETED PILOT — Validate with Larger Sample (Khuyến nghị của tác giả) — Chỉ tỷ trọng trả trước 100% ở đơn ngoại tỉnh (+22.62 pp, p = 6.78e-05) đạt ý nghĩa thống kê rõ rệt; còn chênh lệch Checkout→Order giữa nhóm New (-2.18 pp, p = 0.3900) vs Returning (+7.02 pp, p = 0.3394) theo phân loại pre-treatment và tỷ lệ từ chối COD (Fisher exact p = 0.0670) mới dừng ở mức giả thuyết định hướng, cần kiểm chứng bằng vòng Pilot cỡ mẫu lớn hơn theo kế hoạch cỡ mẫu MDE 5 pp.

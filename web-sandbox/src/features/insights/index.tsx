@@ -37,7 +37,7 @@ export function InsightsPage() {
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/80 sm:text-base">
             Case study 4 chương nối tiếp từ dữ liệu thị trường công khai thật (GA4 BigQuery &amp; Olist),
-            kiến trúc kho dữ liệu 3 tầng Zero-PII, phòng lab thử nghiệm A/B visitor-level (HTE) cho đến{' '}
+            kiến trúc kho dữ liệu 3 tầng Zero-PII, phòng lab thử nghiệm A/B visitor-level (kèm phân tích phân nhóm khám phá) cho đến{' '}
             <strong>Read-Only SQL Query Router &amp; <code className="rounded bg-ricePaper px-1 font-mono text-xs">sqlglot</code> AST Guardrail</strong>.
           </p>
 

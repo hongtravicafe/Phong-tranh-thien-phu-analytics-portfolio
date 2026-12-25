@@ -762,7 +762,8 @@ export function ChapterOneRealWorld() {
                 Ngưỡng gãy chất lượng giao hàng (SLA Delivery Delay Cliff)
               </div>
               <h4 className="mt-1 font-serif text-lg font-semibold text-ink sm:text-xl">
-                Trễ từ 4–7 ngày trở lên: điểm sao rơi tự do 4,29★ → 2,32★ và tỷ lệ 1★ vọt lên 53,02%
+                Dữ liệu quan sát Olist: đơn trễ 4–7 ngày gắn liền với mức điểm đánh giá thấp hơn
+                (2,32★ vs 4,29★ đúng hạn; 53,02% đánh giá 1★)
               </h4>
             </div>
             <span className="rounded bg-ricePaper px-2 py-0.5 font-mono text-[10px] font-semibold text-ink/80">
@@ -1101,7 +1102,7 @@ export function ChapterOneRealWorld() {
             <ul className="mt-2 space-y-1 text-xs text-ink/80">
               <li>• Mobile chiếm 39,76% phiên (CVR nhỉnh hơn Desktop).</li>
               <li>• Web retention 30d rớt mạnh mùa cao điểm (16,81% → 6,62%).</li>
-              <li>• Trễ giao 4–7d làm 1★ vọt từ 6,59% → 53,02%.</li>
+              <li>• Đơn trễ giao 4–7d gắn liền với mức điểm đánh giá thấp hơn (2,32★ vs 4,29★; 53,02% vs 6,59% 1★).</li>
               <li>• Mua lại thật Olist chỉ 3,04% · AOV lệch phải mạnh.</li>
             </ul>
           </div>
@@ -1139,7 +1140,7 @@ export function ChapterOneRealWorld() {
                 • Kịch bản 2: LCP Mobile +{abTestSummary.exp_visualizer_cta_v1.guardrail_low_end_mobile_lcp.delta_lcp_ms}ms
                 (bảo vệ kênh ~40% traffic CVR cao).
               </li>
-              <li>• Kịch bản 3: HTE (Opposite Subgroup Effects) ở chương trình Freeship trả trước.</li>
+              <li>• Kịch bản 3: Phân tích phân nhóm New vs Returning (khám phá / exploratory) ở thí nghiệm Freeship trả trước.</li>
               <li>• Kịch bản 4: Webhook retry &amp; quá tải 120 đơn/tháng gây trễ SLA &gt;96h.</li>
             </ul>
           </div>

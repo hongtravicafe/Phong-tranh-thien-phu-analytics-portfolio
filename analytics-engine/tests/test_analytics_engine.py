@@ -163,6 +163,7 @@ def test_visitor_level_experiments_and_hte():
     assert plan["alpha"] == 0.05
     assert plan["power"] == 0.80
     assert plan["experiment_duration_days"] == 153
+    assert "chạy mới hoàn toàn từ đầu" in plan["fresh_pilot_note"]
     for subgroup in ("new_visitors", "returning_visitors"):
         sub = plan[subgroup]
         assert sub["required_n_per_arm"] == required_sample_size_two_prop(

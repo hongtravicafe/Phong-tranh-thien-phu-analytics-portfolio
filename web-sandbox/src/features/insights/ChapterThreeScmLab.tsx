@@ -94,7 +94,7 @@ export function ChapterThreeScmLab() {
     },
   ];
 
-  // Scenario 3: HTE — Opposite Subgroup Effects
+  // Scenario 3: New vs Returning Subgroup Analysis (Exploratory)
   const hteChartData = [
     {
       metric: 'External Prepaid 100%',
@@ -408,13 +408,13 @@ export function ChapterThreeScmLab() {
         </div>
       </article>
 
-      {/* Scenario 3: HTE — Opposite Subgroup Effects */}
+      {/* Scenario 3: New vs Returning Subgroup Analysis (Exploratory) */}
       <article className="mt-6 rounded-xl border border-cloudBorder bg-white p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink">
               <FlaskConical className="h-4 w-4 text-sealVermilion" />
-              Kịch bản 3 — Hiệu ứng không đồng nhất giữa các phân nhóm (HTE — Opposite Subgroup Effects)
+              Kịch bản 3 — Phân tích phân nhóm New vs Returning (khám phá / exploratory)
             </div>
             <h3 className="mt-1 break-words font-serif text-xl font-semibold text-ink">
               exp_prepaid_freeship_copy_v1: Trả trước ngoại tỉnh tăng{' '}
@@ -544,6 +544,10 @@ export function ChapterThreeScmLab() {
               </div>
             ))}
           </div>
+
+          <p className="mt-2.5 rounded-lg border border-cloudBorder/80 bg-white/80 px-3 py-2 text-[11px] leading-relaxed text-ink/80">
+            <strong>Lưu ý thời lượng Pilot:</strong> {pilotPlan.fresh_pilot_note}
+          </p>
         </div>
 
         <div className="mt-4 flex flex-col gap-2 rounded-lg border border-ink/15 bg-ricePaper/80 p-3.5 text-xs text-ink">
