@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Activity, Menu, X } from 'lucide-react';
 import { BRAND_PUBLIC_CONFIG } from '../../data/brandPublicConfig';
 import { eventBus, useEventBus } from '../../lib/eventBus';
@@ -9,6 +9,55 @@ import { NAV_ITEMS } from './labels';
 export function StorefrontHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { events } = useEventBus();
+  const location = useLocation();
+  const navRef = useRef<HTMLElement | null>(null);
+  const tabRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicator, setIndicator] = useState<{
+    left: number;
+    width: number;
+    visible: boolean;
+  }>({ left: 0, width: 0, visible: false });
+
+  const activeNavItem = NAV_ITEMS.find((item) =>
+    item.to === '/'
+      ? location.pathname === '/'
+      : location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+  );
+
+  const updateIndicator = useCallback(() => {
+    if (!activeNavItem) {
+      setIndicator((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+    const el = tabRefs.current[activeNavItem.to];
+    if (!el || el.offsetWidth === 0) {
+      setIndicator((prev) => ({ ...prev, visible: false }));
+      return;
+    }
+    setIndicator({
+      left: el.offsetLeft + 10,
+      width: Math.max(0, el.offsetWidth - 20),
+      visible: true,
+    });
+  }, [activeNavItem]);
+
+  useLayoutEffect(() => {
+    updateIndicator();
+  }, [updateIndicator, location.pathname]);
+
+  useEffect(() => {
+    window.addEventListener('resize', updateIndicator);
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) updateIndicator();
+      });
+    }
+    return () => {
+      cancelled = true;
+      window.removeEventListener('resize', updateIndicator);
+    };
+  }, [updateIndicator]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-cloudBorder bg-ricePaper/95 backdrop-blur-md">
@@ -49,14 +98,18 @@ export function StorefrontHeader() {
 
         {/* Desktop Navigation */}
         <nav
+          ref={navRef}
           aria-label="Điều hướng chính"
-          className="hidden items-center gap-1 xl:flex"
+          className="relative hidden items-center gap-1 xl:flex"
         >
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.to === '/'}
+              ref={(node) => {
+                tabRefs.current[item.to] = node;
+              }}
               className={({ isActive }) =>
                 `relative rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sealVermilion ${
                   isActive
@@ -65,19 +118,18 @@ export function StorefrontHeader() {
                 }`
               }
             >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-2.5 -bottom-[11px] h-[2px] rounded-full bg-sealVermilion"
-                    />
-                  )}
-                </>
-              )}
+              {item.label}
             </NavLink>
           ))}
+          <span
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${indicator.left}px)`,
+              width: `${indicator.width}px`,
+              opacity: indicator.visible ? 1 : 0,
+            }}
+            className="pointer-events-none absolute -bottom-[11px] left-0 h-[2px] rounded-full bg-sealVermilion transition-[transform,width,opacity] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+          />
         </nav>
 
         {/* Right Controls: Dual-Tone + Event Inspector + Mobile Toggle */}

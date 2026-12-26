@@ -42,7 +42,7 @@ export function BlindboxSection({
       <div className="rounded-xl border border-sealVermilion/25 bg-sealVermilion/5 p-3.5 text-xs text-ink/85">
         <div className="flex items-center gap-2 font-semibold text-sealVermilion">
           <Sparkles className="h-4 w-4" />
-          Nhìn người cho chữ — +0đ phụ phí
+          Nhìn người tặng chữ — +0đ phụ phí
         </div>
         <p className="mt-1 leading-relaxed text-ink/75">
           Nghệ nhân đọc 4 câu hỏi brief (và chân dung nếu bạn tự nguyện chọn) để đề xuất con chữ mang năng lượng phù hợp nhất. Giá tranh áp dụng đúng biểu giá v1.

@@ -678,7 +678,7 @@ export function ConfiguratorPage() {
               Cấu hình &amp; Báo giá Real-Time v1
             </div>
             <h1 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-              Đặt tranh thư pháp &amp; Nhìn người cho chữ
+              Đặt tranh thư pháp &amp; Nhìn người tặng chữ
             </h1>
             <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-ink/70 sm:text-sm">
               Chọn 1 trong 4 luồng dịch vụ dưới đây để tính giá tức thì, kiểm tra ràng buộc vận chuyển 3PL, thử A/B experiment và tạo đơn mô phỏng sang bảng điều vận{' '}
@@ -752,7 +752,7 @@ export function ConfiguratorPage() {
                   {serviceType === 'catalog'
                     ? 'Chọn tác phẩm / vật phẩm có sẵn'
                     : serviceType === 'blindbox_reading'
-                      ? 'Cấu hình khổ tranh & Brief Nhìn người cho chữ'
+                      ? 'Cấu hình khổ tranh & Brief Nhìn người tặng chữ'
                       : serviceType === 'b2b_bulk'
                         ? 'Thông tin đơn sự kiện / Hợp tác B2B'
                         : 'Thông số kích thước, giấy, khung & nội dung chữ'}

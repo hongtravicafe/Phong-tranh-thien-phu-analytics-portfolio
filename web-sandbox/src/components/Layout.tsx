@@ -30,7 +30,9 @@ export function Layout() {
       <StorefrontHeader />
 
       <main className="flex-1">
-        <Outlet />
+        <div key={location.pathname} className="tp-page-enter">
+          <Outlet />
+        </div>
       </main>
 
       <StorefrontFooter />

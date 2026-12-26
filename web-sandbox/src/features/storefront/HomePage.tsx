@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -68,6 +68,12 @@ export function HomePage() {
   const [tone] = useGalleryTone();
   const [heroSlug, setHeroSlug] = useState<string>(HERO_SLUGS[0]);
   const [selectedArtwork, setSelectedArtwork] = useState<ArtworkItem | null>(null);
+  const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
+  const featuredTrackRef = useRef<HTMLDivElement | null>(null);
+  const featuredCardRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const scrollEndTimerRef = useRef<number | null>(null);
+  const rafScrollRef = useRef<number | null>(null);
+  const pointerDownRef = useRef(false);
 
   const heroArtworks = useMemo(
     () =>
@@ -87,6 +93,96 @@ export function HomePage() {
       ),
     []
   );
+
+  const findNearestFeaturedIndex = useCallback((track: HTMLDivElement): number => {
+    const trackRect = track.getBoundingClientRect();
+    const trackCenterX = trackRect.left + trackRect.width / 2;
+    let bestIdx = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
+    featuredCardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const cardCenterX = rect.left + rect.width / 2;
+      const dist = Math.abs(cardCenterX - trackCenterX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
+  }, []);
+
+  const scrollFeaturedToIndex = useCallback((idx: number) => {
+    const track = featuredTrackRef.current;
+    const card = featuredCardRefs.current[idx];
+    if (!track || !card) return;
+    const targetLeft = Math.max(
+      0,
+      card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2
+    );
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    track.scrollTo({
+      left: targetLeft,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+    setActiveFeaturedIndex(idx);
+  }, []);
+
+  const scheduleSnapLock = useCallback(() => {
+    if (scrollEndTimerRef.current !== null) {
+      window.clearTimeout(scrollEndTimerRef.current);
+    }
+    scrollEndTimerRef.current = window.setTimeout(() => {
+      if (pointerDownRef.current) return;
+      const track = featuredTrackRef.current;
+      if (!track || window.innerWidth >= 640) return;
+      const nearestIdx = findNearestFeaturedIndex(track);
+      const card = featuredCardRefs.current[nearestIdx];
+      setActiveFeaturedIndex(nearestIdx);
+      if (card) {
+        const targetLeft = Math.max(
+          0,
+          card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2
+        );
+        if (Math.abs(track.scrollLeft - targetLeft) > 2) {
+          const prefersReduced =
+            window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          track.scrollTo({
+            left: targetLeft,
+            behavior: prefersReduced ? 'auto' : 'smooth',
+          });
+        }
+      }
+    }, 140);
+  }, [findNearestFeaturedIndex]);
+
+  const handleFeaturedScroll = useCallback(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 640) return;
+    if (rafScrollRef.current !== null) {
+      window.cancelAnimationFrame(rafScrollRef.current);
+    }
+    rafScrollRef.current = window.requestAnimationFrame(() => {
+      const track = featuredTrackRef.current;
+      if (!track) return;
+      setActiveFeaturedIndex(findNearestFeaturedIndex(track));
+    });
+    if (!pointerDownRef.current) {
+      scheduleSnapLock();
+    }
+  }, [findNearestFeaturedIndex, scheduleSnapLock]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollEndTimerRef.current !== null) {
+        window.clearTimeout(scrollEndTimerRef.current);
+      }
+      if (rafScrollRef.current !== null) {
+        window.cancelAnimationFrame(rafScrollRef.current);
+      }
+    };
+  }, []);
 
   const handleB2bClick = () => {
     eventBus.track('cta_b2b_consult_click', {
@@ -420,7 +516,7 @@ export function HomePage() {
                 </span>
               </div>
               <h3 className="mt-4 font-serif text-2xl font-semibold text-ink">
-                Nhìn người cho chữ
+                Nhìn người tặng chữ
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-ink/75">
                 Chọn khung & giấy trước, trả lời 4 câu hỏi ngắn, có sẵn 3 hồ sơ mẫu và yêu cầu xác
@@ -470,7 +566,7 @@ export function HomePage() {
       </section>
 
       {/* 3. FEATURED ARTWORKS STRIP */}
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+      <section className="mx-auto max-w-7xl overflow-x-clip px-4 py-14 sm:px-6 lg:py-16">
         <ScrollReveal>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -495,17 +591,78 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {featuredArtworks.map((artwork) => (
-            <ArtworkCard
+        <div
+          ref={featuredTrackRef}
+          onScroll={handleFeaturedScroll}
+          onPointerDown={() => {
+            pointerDownRef.current = true;
+          }}
+          onPointerUp={() => {
+            pointerDownRef.current = false;
+            scheduleSnapLock();
+          }}
+          onPointerCancel={() => {
+            pointerDownRef.current = false;
+            scheduleSnapLock();
+          }}
+          onTouchStart={() => {
+            pointerDownRef.current = true;
+          }}
+          onTouchEnd={() => {
+            pointerDownRef.current = false;
+            scheduleSnapLock();
+          }}
+          className="mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 -mx-4 px-[max(11vw,calc(50%-150px))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
+        >
+          {featuredArtworks.map((artwork, idx) => (
+            <div
               key={artwork.slug}
-              artwork={artwork}
-              rooms={manifest.rooms}
-              tone={tone}
-              onSelect={setSelectedArtwork}
-              compact
-            />
+              ref={(el) => {
+                featuredCardRefs.current[idx] = el;
+              }}
+              className={`w-[78vw] max-w-[300px] shrink-0 snap-center snap-always transition-[transform,opacity] duration-200 ease-out sm:w-auto sm:max-w-none sm:shrink sm:scale-100 sm:opacity-100 ${
+                idx === activeFeaturedIndex
+                  ? 'scale-100 opacity-100'
+                  : 'scale-[0.96] opacity-85'
+              }`}
+            >
+              <ArtworkCard
+                artwork={artwork}
+                rooms={manifest.rooms}
+                tone={tone}
+                onSelect={setSelectedArtwork}
+                compact
+              />
+            </div>
           ))}
+        </div>
+
+        {/* Mobile dot indicators */}
+        <div
+          role="tablist"
+          aria-label="Chọn tác phẩm tiêu biểu"
+          className="mt-2 flex items-center justify-center gap-1 sm:hidden"
+        >
+          {featuredArtworks.map((artwork, idx) => {
+            const isActive = idx === activeFeaturedIndex;
+            return (
+              <button
+                key={artwork.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Tác phẩm tiêu biểu ${idx + 1}: ${artwork.display_title}`}
+                onClick={() => scrollFeaturedToIndex(idx)}
+                className="inline-flex items-center justify-center rounded-full p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sealVermilion"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-200 ${
+                    isActive ? 'w-5 bg-sealVermilion' : 'w-1.5 bg-ink/25 hover:bg-ink/45'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
         </ScrollReveal>
       </section>

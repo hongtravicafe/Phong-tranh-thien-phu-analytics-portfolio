@@ -30,7 +30,7 @@ export const SERVICE_OPTIONS: Array<{
   },
   {
     id: 'blindbox_reading',
-    label: 'Nhìn người cho chữ',
+    label: 'Nhìn người tặng chữ',
     badge: '+0đ phụ phí',
     summary: 'Nghệ nhân đọc thần thái & brief để chọn chữ phù hợp nhất.',
   },
@@ -175,7 +175,7 @@ export const SANDBOX_PROVINCES_EXTERNAL = [
 export const SERVICE_LABEL_MAP: Record<ServiceType, string> = {
   catalog: 'Tranh/vật phẩm có sẵn',
   custom_text: 'Đặt chữ theo yêu cầu',
-  blindbox_reading: 'Nhìn người cho chữ',
+  blindbox_reading: 'Nhìn người tặng chữ',
   b2b_bulk: 'Đặt khung B2B',
 };
 

@@ -78,7 +78,7 @@ export function OrderSummaryPanel({
             </div>
             {serviceType === 'blindbox_reading' && (
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-ink/70">Phụ phí Nhìn người cho chữ</dt>
+                <dt className="text-ink/70">Phụ phí Nhìn người tặng chữ</dt>
                 <dd className="font-semibold text-emerald-700">+0đ</dd>
               </div>
             )}
